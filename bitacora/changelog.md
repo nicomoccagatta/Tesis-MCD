@@ -2,6 +2,8 @@
 
 Un ítem por avance, con su fecha. "Trabajo desde la entrega anterior" sale de acá: se agrega el ítem en la entrega que corresponde y después se corre `analisis/.venv/bin/python bitacora/armar_bitacora.py`. No se redacta esa lista en el HTML. En la página el orden es cronológico descendente: lo aplica `armar_bitacora.py`, aunque acá queden anotados en otro orden.
 
+## Entrega 6
+
 ## Entrega 5
 
 - **19/11/2026.** ΔLCP de cada tecnología del grafo en toda la cohorte y dentro de cada framework (`analisis/grafo_tecnologias.py`), para ver cuánto de la diferencia de LCP viene del framework.

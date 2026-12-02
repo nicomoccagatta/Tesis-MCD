@@ -30,7 +30,7 @@ Los ítems salen de `bitacora/changelog.md`. Cada avance se anota ahí, en la en
 
 ## Estilo
 
-Cada bloque: título, una descripción de una o dos líneas, subtítulos y, bajo cada uno, una lista de bullets con el dato. Sin párrafos de procedimiento. El detalle está en `CLAUDE.md`.
+Cada bloque: título, una descripción de una o dos líneas, subtítulos y, bajo cada uno, una lista de bullets con el dato. Sin párrafos de procedimiento. El dato va con el contexto para leerlo, sin desarrollo largo. El detalle está en `CLAUDE.md`.
 
 ## Badge
 

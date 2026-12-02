@@ -361,7 +361,7 @@
     </header>
 
     <!-- ============================== ESTADO ACTUAL ============================== -->
-    <section id="estado" class="fija" data-titulo="Estado actual" data-actualizado="2026-11-19">
+    <section id="estado" class="fija" data-titulo="Estado actual" data-actualizado="2026-12-02">
       <h2>Estado actual</h2>
       <div class="sec-meta">semanas 5–16 de 48 (construcción del panel y detección de eventos, en paralelo)</div>
       <div class="tiles">
@@ -388,6 +388,35 @@
         </tbody>
       </table></div>
       <div class="nota">Verde: cerrado · amarillo: en curso (construcción del panel y detección de eventos van en paralelo) · rayado: adicional al plan. Cronograma del documento escrito (<code>TP Latex/Project/main.tex</code>).</div>
+    </section>
+
+    <!-- ============================== ENTREGA 6 ============================== -->
+    <section id="entrega-6" class="entrega" data-titulo="Entrega 6" data-fecha="2026-12-03" data-estado="En curso">
+      <div class="entrega-cab"></div>
+      <h2>Panel y detección de eventos</h2>
+      <div class="sec-meta">Formato de entrega: esta bitácora</div>
+      <details class="trabajo">
+        <summary>Trabajo desde la entrega anterior</summary>
+        <ul>
+
+        </ul>
+      </details>
+
+      <h3 id="tramo" data-nav="Tramo en curso">Tramo en curso</h3>
+      <p>Mismo tramo del cronograma: semanas 5–16 de 48. La construcción del panel y la detección de eventos siguen en paralelo.</p>
+      <h4>Cohorte fija, top 10k de enero 2025</h4>
+      <ul>
+        <li><b>Sitios.</b> Móvil: <span data-dato="panel_piloto.mobile.sitios_cohorte"></span>. Escritorio: <span data-dato="panel_piloto.desktop.sitios_cohorte"></span>.</li>
+        <li><b>Con algún cambio frontend en 2025.</b> Móvil: <span data-dato="cambios_frontend_aurora.mobile.resumen.sitios_con_cambio"></span>. Escritorio: <span data-dato="cambios_frontend_aurora.desktop.resumen.sitios_con_cambio"></span>. Wappalyzer + aurora, sin regla de persistencia.</li>
+        <li><b>jQuery → React persistente (≥ 3 meses).</b> Móvil: <span data-dato="panel_piloto.mobile.eventos.0.sitios_persistente_3m"></span>. Escritorio: <span data-dato="panel_piloto.desktop.eventos.0.sitios_persistente_3m"></span>. Panel balanceado.</li>
+        <li><b>BigQuery, octubre 2026.</b> <span data-dato="cuota_por_mes_gb.2026-10" data-fmt="gb"></span> de 1.024 GB de cuota gratuita mensual.</li>
+      </ul>
+      <h4>Filas abiertas</h4>
+      <ul>
+        <li><b>Semanas 5–10</b> (28/09–06/11/2026). Construcción del panel HTTP Archive + CrUX. En curso.</li>
+        <li><b>Adicional</b> (24/09–02/10/2026). Librerías asociadas a cada versión de framework y grafo bipartito sitio ↔ librería. Exploración inicial.</li>
+        <li><b>Semanas 11–16</b> (09/11–18/12/2026). Detección de eventos de migración y validación manual de una muestra contra Wayback Machine. En curso.</li>
+      </ul>
     </section>
 
     <!-- ============================== ENTREGA 5 ============================== -->
