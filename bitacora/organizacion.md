@@ -32,7 +32,7 @@ Los ítems salen de `bitacora/changelog.md`. Cada avance se anota ahí, en la en
 
 Cada bloque: título, una descripción de una o dos líneas, subtítulos y, bajo cada uno, una lista de bullets con el dato. Sin párrafos de procedimiento. El dato va con el contexto para leerlo, sin desarrollo largo. El detalle está en `CLAUDE.md`.
 
-La grilla de cambios de la entrega 6 es la de la entrega 5, fija en Wappalyzer + aurora, sin el selector de fuente. El resto de los controles queda.
+La grilla de cambios de la entrega 6 es la de la entrega 5, fija en Wappalyzer + aurora, sin el selector de fuente. El resto de los controles queda. «Qué tecnologías entran y salen», las migraciones, las tecnologías asociadas y el ΔLCP van plegados: el título y una flecha, el mismo contenido que en la entrega 5.
 
 ## Badge
 

@@ -93,6 +93,12 @@
   details.trabajo summary::after{ content: ""; flex: none; width: 0; height: 0; border: 4px solid transparent; border-left: 5px solid var(--text-muted); }
   details.trabajo[open] summary::after{ margin-top: 4px; border: 4px solid transparent; border-top: 5px solid var(--text-muted); }
   details.trabajo ul{ margin-top: 8px; }
+  details.bloque{ margin: 30px 0 8px; padding-top: 14px; border-top: 1px dashed var(--border); }
+  details.bloque summary{ cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  details.bloque summary::-webkit-details-marker{ display: none; }
+  details.bloque summary::after{ content: ""; flex: none; width: 0; height: 0; border: 4px solid transparent; border-left: 5px solid var(--text-muted); }
+  details.bloque[open] summary::after{ margin-top: 4px; border: 4px solid transparent; border-top: 5px solid var(--text-muted); }
+  details.bloque summary h3{ margin: 0; padding: 0; border: 0; flex: 1; }
   h4{ font-size: 14.5px; margin: 20px 0 6px; color: var(--text-primary); }
   .entrega-cab{ display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-family: var(--font-mono); font-size: 13px; color: var(--accent); margin-bottom: 4px; }
   .entrega-cab .num{ font-weight: 600; }
@@ -126,41 +132,41 @@
 
   .red-wrap{ border: 1px solid var(--border); border-radius: 10px; background: var(--surface); margin: 10px 0 6px; }
   .red-wrap svg{ display: block; width: 100%; height: auto; }
-  #mg-red path.flecha{ fill: none; stroke-opacity: .8; cursor: pointer; transition: opacity .15s; }
-  #mg-red.foco path.flecha:not(.on){ opacity: .1; }
-  #mg-red circle{ fill: var(--surface-2); stroke: var(--accent); stroke-width: 2; cursor: pointer; }
-  #mg-red text{ fill: var(--text-primary); font: 600 15px var(--font-display); pointer-events: none; paint-order: stroke; stroke: var(--surface); stroke-width: 5px; }
-  #mg-red text.n{ font: 600 11.5px var(--font-mono); paint-order: stroke; stroke: var(--surface); stroke-width: 4px; }
-  #mg-red.foco text.n:not(.on){ opacity: .1; }
-  #mg-lista .li{ grid-template-columns: 12px 1fr 52px 72px; cursor: default; padding: 2px 4px; border-radius: 5px; }
-  #mg-lista .li.on{ background: var(--surface-2); }
-  #gt-tipo{ margin-left: 8px; }
-  #gt-red line{ stroke-opacity: .6; }
-  #gt-red.foco line:not(.on), #gt-red.foco circle.t:not(.on){ opacity: .08; }
-  #gt-red.foco circle.f:not(.on), #gt-red.foco text.f:not(.on){ opacity: .2; }
-  #gt-red.foco line.on{ stroke-opacity: .95; }
-  #gt-red circle{ cursor: pointer; }
-  #gt-red circle.f{ fill: var(--surface-2); stroke: var(--accent); stroke-width: 2.5; }
-  #gt-red circle.t{ stroke: var(--surface); stroke-width: 1; }
-  #gt-red text{ fill: var(--text-primary); pointer-events: none; paint-order: stroke; stroke: var(--surface); stroke-width: 4px; }
-  #gt-red text.f{ font: 600 14px var(--font-display); }
-  #gt-red text.t{ font: 11px var(--font-mono); fill: var(--text-secondary); display: none; }
-  #gt-red text.t.grande, #gt-red.foco text.t.on{ display: inline; }
-  #gt-red.foco text.t.grande:not(.on){ display: none; }
+  .mg-red path.flecha{ fill: none; stroke-opacity: .8; cursor: pointer; transition: opacity .15s; }
+  .mg-red.foco path.flecha:not(.on){ opacity: .1; }
+  .mg-red circle{ fill: var(--surface-2); stroke: var(--accent); stroke-width: 2; cursor: pointer; }
+  .mg-red text{ fill: var(--text-primary); font: 600 15px var(--font-display); pointer-events: none; paint-order: stroke; stroke: var(--surface); stroke-width: 5px; }
+  .mg-red text.n{ font: 600 11.5px var(--font-mono); paint-order: stroke; stroke: var(--surface); stroke-width: 4px; }
+  .mg-red.foco text.n:not(.on){ opacity: .1; }
+  .mg-lista .li{ grid-template-columns: 12px 1fr 52px 72px; cursor: default; padding: 2px 4px; border-radius: 5px; }
+  .mg-lista .li.on{ background: var(--surface-2); }
+  .gt-tipo{ margin-left: 8px; }
+  .gt-red line{ stroke-opacity: .6; }
+  .gt-red.foco line:not(.on), .gt-red.foco circle.t:not(.on){ opacity: .08; }
+  .gt-red.foco circle.f:not(.on), .gt-red.foco text.f:not(.on){ opacity: .2; }
+  .gt-red.foco line.on{ stroke-opacity: .95; }
+  .gt-red circle{ cursor: pointer; }
+  .gt-red circle.f{ fill: var(--surface-2); stroke: var(--accent); stroke-width: 2.5; }
+  .gt-red circle.t{ stroke: var(--surface); stroke-width: 1; }
+  .gt-red text{ fill: var(--text-primary); pointer-events: none; paint-order: stroke; stroke: var(--surface); stroke-width: 4px; }
+  .gt-red text.f{ font: 600 14px var(--font-display); }
+  .gt-red text.t{ font: 11px var(--font-mono); fill: var(--text-secondary); display: none; }
+  .gt-red text.t.grande, .gt-red.foco text.t.on{ display: inline; }
+  .gt-red.foco text.t.grande:not(.on){ display: none; }
   .gt-cab{ font-size: 13px; color: var(--text-secondary); margin-bottom: 8px; }
   .gt-cab select{ background: var(--surface-2); color: var(--text-primary); border: 1px solid var(--border); border-radius: 6px; padding: 3px 6px; font: inherit; }
-  #tecnologias-frameworks ~ .net-grid{ align-items: start; grid-template-columns: 1.9fr 1fr; }
-  #gt-lista{ max-height: 560px; overflow-y: auto; padding-right: 4px; }
-  #gt-lista .li:first-child{ position: sticky; top: 0; background: var(--bg); }
-  #gt-lista .li{ grid-template-columns: 12px 1fr 48px 46px 72px; padding: 2px 4px; border-radius: 5px; }
-  #gt-lista .li.on{ background: var(--surface-2); }
+  .net-tecnologias{ align-items: start; grid-template-columns: 1.9fr 1fr; }
+  .gt-lista{ max-height: 560px; overflow-y: auto; padding-right: 4px; }
+  .gt-lista .li:first-child{ position: sticky; top: 0; background: var(--bg); }
+  .gt-lista .li{ grid-template-columns: 12px 1fr 48px 46px 72px; padding: 2px 4px; border-radius: 5px; }
+  .gt-lista .li.on{ background: var(--surface-2); }
   .tf-wrap{ max-height: 520px; overflow-y: auto; }
   .tf-wrap thead th{ position: sticky; top: 0; z-index: 1; background: var(--surface-2); cursor: pointer; user-select: none; }
   .tf-wrap thead th.on, .tf-wrap thead th:hover{ color: var(--accent); }
   .tf-wrap td.pf{ font-size: 12px; color: var(--text-secondary); }
-  #gt-lista .fw{ color: var(--text-muted); font-size: 12px; }
-  #gt-lista .orden, #mg-lista .orden{ cursor: pointer; user-select: none; }
-  #gt-lista .orden:hover, #gt-lista .orden.on, #mg-lista .orden:hover, #mg-lista .orden.on{ color: var(--accent); }
+  .gt-lista .fw{ color: var(--text-muted); font-size: 12px; }
+  .gt-lista .orden, .mg-lista .orden{ cursor: pointer; user-select: none; }
+  .gt-lista .orden:hover, .gt-lista .orden.on, .mg-lista .orden:hover, .mg-lista .orden.on{ color: var(--accent); }
   #g-red line{ stroke: #5f7093; stroke-width: 1; }
   #g-red circle{ stroke: var(--surface); stroke-width: 2; cursor: pointer; }
   #g-red text{ fill: var(--text-primary); font: 13px var(--font-mono); paint-order: stroke; stroke: var(--surface); stroke-width: 3; pointer-events: none; }
@@ -461,8 +467,71 @@
       <ul>
         <li>«Tecnologías presentes»: el sitio las tiene en algún mes de 2025, no necesariamente el mismo.</li>
       </ul>
-      <h3>Qué tecnologías entran y salen</h3>
-      <div class="tabla-wrap" id="e6-t-entran-salen"></div>
+      <details class="bloque">
+        <summary><h3 id="e6-entran-salen" data-nav="Qué tecnologías entran y salen">Qué tecnologías entran y salen</h3></summary>
+        <div class="tabla-wrap" id="e6-t-entran-salen"></div>
+      </details>
+
+      <details class="bloque">
+        <summary><h3 id="e6-migraciones" data-nav="Migraciones entre frameworks">Migraciones entre frameworks</h3></summary>
+        <p>Cohorte fija, 2025, Wappalyzer + aurora. Cada flecha va del framework principal de un sitio antes de un cambio sostenido al de después.</p>
+        <div class="seg-btn" id="e6-mg-cliente"><button data-v="mobile" class="on">Móvil</button><button data-v="desktop">Escritorio</button></div>
+        <div class="net-grid">
+          <div class="red-wrap"><svg id="e6-mg-red" class="mg-red" viewBox="0 0 640 540" role="img" aria-label="Migraciones sostenidas entre frameworks frontend"></svg></div>
+          <div class="leyenda-stack mg-lista" id="e6-mg-lista"></div>
+        </div>
+        <div class="leyenda"><span>Grosor y número: sitios</span><span>Tamaño del nodo: sitios que entran o salen</span><span><span class="sw" style="background:var(--good)"></span>LCP baja ≥ 100 ms</span><span><span class="sw" style="background:#5f7093"></span>Cambia menos de 100 ms</span><span><span class="sw" style="background:var(--crit)"></span>LCP sube ≥ 100 ms</span></div>
+        <h4>Cómo se lee</h4>
+        <ul class="datos">
+          <li><b>Framework principal.</b> jQuery solo cuenta si el sitio no tiene otro framework. WordPress no es un framework.</li>
+          <li><b>Cambio sostenido.</b> 3 meses observados con el framework anterior y 3 con el nuevo.</li>
+          <li><b>Color.</b> Mediana del LCP en los 3 meses después menos la de los 3 antes. Descriptivo, sin grupo de control.</li>
+          <li>Se dibujan los pares con 10 sitios o más. Nuxt, Angular y Svelte no tienen ninguno.</li>
+        </ul>
+        <h4>Migraciones</h4>
+        <ul class="datos" id="e6-mg-nota"></ul>
+      </details>
+
+      <details class="bloque">
+        <summary><h3 id="e6-tecnologias-frameworks" data-nav="Tecnologías y frameworks">Tecnologías asociadas a cada framework</h3></summary>
+        <p>Cohorte fija, diciembre 2025, Wappalyzer + aurora. Cada tecnología se une a los frameworks con los que aparece al menos el doble de lo esperable.</p>
+        <div class="seg-btn" id="e6-gt-cliente"><button data-v="mobile" class="on">Móvil</button><button data-v="desktop">Escritorio</button></div>
+        <div class="seg-btn gt-tipo" id="e6-gt-tipo"></div>
+        <div class="net-grid net-tecnologias">
+          <div class="red-wrap"><svg id="e6-gt-red" class="gt-red" viewBox="0 0 760 640" role="img" aria-label="Tecnologías asociadas a cada framework"></svg></div>
+          <div>
+            <div class="gt-cab">Tecnologías asociadas a <select id="e6-gt-framework"></select></div>
+            <div class="leyenda-stack gt-lista" id="e6-gt-lista"></div>
+          </div>
+        </div>
+        <div class="leyenda" id="e6-gt-leyenda"></div>
+        <h4>Cómo se lee</h4>
+        <ul class="datos">
+          <li><b>Framework.</b> El principal del sitio, como en las migraciones.</li>
+          <li><b>Tecnologías.</b> Las de Wappalyzer con 30 sitios o más. El tipo sale de su categoría en Wappalyzer.</li>
+          <li><b>Asociación.</b> Lift ≥ 2 y 15 sitios o más: la tecnología aparece en el framework al menos el doble que en toda la cohorte.</li>
+          <li><b>Color de la arista y ΔLCP de la lista.</b> Mediana del LCP de los sitios del framework con la tecnología menos la de los que no la tienen, en diciembre 2025. Compara sitios distintos en un mismo mes: no es un cambio al adoptar la tecnología. Descriptivo, sin grupo de control.</li>
+          <li>No cuentan los pares que Wappalyzer infiere por reglas implies (Next.js → Node.js y Webpack).</li>
+        </ul>
+        <h4>Asociaciones</h4>
+        <ul class="datos" id="e6-gt-nota"></ul>
+      </details>
+
+      <details class="bloque">
+        <summary><h3 id="e6-tecnologia-o-framework" data-nav="¿Tecnología o framework?">ΔLCP de cada tecnología, con y sin separar por framework</h3></summary>
+        <p>Mismas tecnologías y mes que el grafo anterior. Compara la diferencia de LCP en toda la cohorte con la diferencia dentro de cada framework.</p>
+        <div class="seg-btn" id="e6-tf-cliente"><button data-v="mobile" class="on">Móvil</button><button data-v="desktop">Escritorio</button></div>
+        <div class="tabla-wrap tf-wrap"><table class="t" id="e6-t-tec-framework"></table></div>
+        <h4>Cómo se lee</h4>
+        <ul class="datos">
+          <li><b>Δ bruto.</b> Mediana del LCP de todos los sitios con la tecnología menos la de todos los sitios sin ella.</li>
+          <li><b>Δ dentro del framework.</b> La misma resta dentro de cada framework, promediada según los sitios con la tecnología. Entran los frameworks con 10 sitios o más con y sin la tecnología.</li>
+          <li><b>Por framework.</b> Δ en cada framework que entra, con sus sitios con la tecnología.</li>
+          <li>Si el Δ dentro del framework es mucho menor que el bruto, la diferencia bruta viene en buena parte de los frameworks donde está la tecnología. Descriptivo: el resto de las diferencias entre sitios queda sin controlar.</li>
+        </ul>
+        <h4>Resumen</h4>
+        <ul class="datos" id="e6-tf-nota"></ul>
+      </details>
     </section>
 
     <!-- ============================== ENTREGA 5 ============================== -->
@@ -702,8 +771,8 @@
       <p>Cohorte fija, 2025, Wappalyzer + aurora. Cada flecha va del framework principal de un sitio antes de un cambio sostenido al de después.</p>
       <div class="seg-btn" id="mg-cliente"><button data-v="mobile" class="on">Móvil</button><button data-v="desktop">Escritorio</button></div>
       <div class="net-grid">
-        <div class="red-wrap"><svg id="mg-red" viewBox="0 0 640 540" role="img" aria-label="Migraciones sostenidas entre frameworks frontend"></svg></div>
-        <div class="leyenda-stack" id="mg-lista"></div>
+        <div class="red-wrap"><svg id="mg-red" class="mg-red" viewBox="0 0 640 540" role="img" aria-label="Migraciones sostenidas entre frameworks frontend"></svg></div>
+        <div class="leyenda-stack mg-lista" id="mg-lista"></div>
       </div>
       <div class="leyenda"><span>Grosor y número: sitios</span><span>Tamaño del nodo: sitios que entran o salen</span><span><span class="sw" style="background:var(--good)"></span>LCP baja ≥ 100 ms</span><span><span class="sw" style="background:#5f7093"></span>Cambia menos de 100 ms</span><span><span class="sw" style="background:var(--crit)"></span>LCP sube ≥ 100 ms</span></div>
       <h4>Cómo se lee</h4>
@@ -719,12 +788,12 @@
       <h3 id="tecnologias-frameworks" data-nav="Tecnologías y frameworks">Tecnologías asociadas a cada framework</h3>
       <p>Cohorte fija, diciembre 2025, Wappalyzer + aurora. Cada tecnología se une a los frameworks con los que aparece al menos el doble de lo esperable.</p>
       <div class="seg-btn" id="gt-cliente"><button data-v="mobile" class="on">Móvil</button><button data-v="desktop">Escritorio</button></div>
-      <div class="seg-btn" id="gt-tipo"></div>
-      <div class="net-grid">
-        <div class="red-wrap"><svg id="gt-red" viewBox="0 0 760 640" role="img" aria-label="Tecnologías asociadas a cada framework"></svg></div>
+      <div class="seg-btn gt-tipo" id="gt-tipo"></div>
+      <div class="net-grid net-tecnologias">
+        <div class="red-wrap"><svg id="gt-red" class="gt-red" viewBox="0 0 760 640" role="img" aria-label="Tecnologías asociadas a cada framework"></svg></div>
         <div>
           <div class="gt-cab">Tecnologías asociadas a <select id="gt-framework"></select></div>
-          <div class="leyenda-stack" id="gt-lista"></div>
+          <div class="leyenda-stack gt-lista" id="gt-lista"></div>
         </div>
       </div>
       <div class="leyenda" id="gt-leyenda"></div>
@@ -1546,7 +1615,8 @@ function lineas(el, { etiquetas, series, yMin, yMax, paso, yFmt, sombra, umbrale
 })();
 
 // ---------- Migraciones entre frameworks ----------
-(function migraciones() {
+function migraciones(pref) {
+  const $ = id => document.getElementById(pref + id);
   const M = DATOS.migraciones_frontend, MINIMO = 10;
   let ordenLista = ["sitios", -1];
   const POS = {
@@ -1557,10 +1627,10 @@ function lineas(el, { etiquetas, series, yMin, yMax, paso, yFmt, sombra, umbrale
   const COLOR = { mejora: "#0ca30c", empeora: "#d03b3b", igual: "#5f7093" };
   const tono = d => d == null ? "igual" : d <= -100 ? "mejora" : d >= 100 ? "empeora" : "igual";
   const ms = d => d == null ? "–" : (d > 0 ? "+" : "") + num(d) + " ms";
-  const svg = document.getElementById("mg-red"), lista = document.getElementById("mg-lista");
+  const svg = $("mg-red"), lista = $("mg-lista");
   const par = (c, a, b) => M[c].migraciones.find(m => m.desde === a && m.hacia === b)?.sitios ?? 0;
   const ambos = (txt, f) => `<li><b>${txt}</b>: móvil ${num(f("mobile"))} · escritorio ${num(f("desktop"))}</li>`;
-  document.getElementById("mg-nota").innerHTML = [
+  $("mg-nota").innerHTML = [
     ambos("Migraciones sostenidas", c => M[c].migraciones_sostenidas),
     ambos("jQuery → React", c => par(c, "jQuery", "React")),
     ambos("React → Next.js", c => par(c, "React", "Next.js")),
@@ -1587,12 +1657,12 @@ function lineas(el, { etiquetas, series, yMin, yMax, paso, yFmt, sombra, umbrale
       return { d: `M${a.x.toFixed(1)},${a.y.toFixed(1)} Q${c.x.toFixed(1)},${c.y.toFixed(1)} ${b.x.toFixed(1)},${b.y.toFixed(1)}`, medio };
     };
     const marcas = Object.entries(COLOR).map(([k, v]) =>
-      `<marker id="mg-punta-${k}" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="${v}"/></marker>`).join("");
+      `<marker id="${pref}mg-punta-${k}" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="${v}"/></marker>`).join("");
     const orden = [...visibles].sort((a, b) => a.sitios - b.sitios), curvas = orden.map(curva);
     svg.innerHTML = `<defs>${marcas}</defs>` +
       `<g>${orden.map((m, i) => {
         const t = tono(m.delta_lcp_mediana_ms);
-        return `<path class="flecha" data-i="${todas.indexOf(m)}" d="${curvas[i].d}" stroke="${COLOR[t]}" stroke-width="${grosor(m.sitios).toFixed(1)}" marker-end="url(#mg-punta-${t})"/>`;
+        return `<path class="flecha" data-i="${todas.indexOf(m)}" d="${curvas[i].d}" stroke="${COLOR[t]}" stroke-width="${grosor(m.sitios).toFixed(1)}" marker-end="url(#${pref}mg-punta-${t})"/>`;
       }).join("")}</g>` +
       `<g>${orden.map((m, i) => `<text class="n" data-i="${todas.indexOf(m)}" x="${curvas[i].medio.x.toFixed(1)}" y="${(curvas[i].medio.y + 4).toFixed(1)}" text-anchor="middle">${num(m.sitios)}</text>`).join("")}</g>` +
       `<g>${Object.entries(POS).map(([g, p]) => `<circle data-g="${esc(g)}" cx="${p.x}" cy="${p.y}" r="${radio(g).toFixed(1)}"/>`).join("")}</g>` +
@@ -1639,27 +1709,29 @@ function lineas(el, { etiquetas, series, yMin, yMax, paso, yFmt, sombra, umbrale
     };
     svg.onmouseleave = lista.onmouseleave = limpiar;
   }
-  document.querySelectorAll("#mg-cliente button").forEach(b => b.addEventListener("click", () => {
-    document.querySelectorAll("#mg-cliente button").forEach(x => x.classList.toggle("on", x === b));
+  document.querySelectorAll("#" + pref + "mg-cliente button").forEach(b => b.addEventListener("click", () => {
+    document.querySelectorAll("#" + pref + "mg-cliente button").forEach(x => x.classList.toggle("on", x === b));
     dibujar(b.dataset.v);
   }));
   dibujar("mobile");
-})();
-
+}
+migraciones("");
+migraciones("e6-");
 // ---------- Tecnologías asociadas a cada framework ----------
-(function tecnologiasFrameworks() {
+function tecnologiasFrameworks(pref) {
+  const $ = id => document.getElementById(pref + id);
   const T = DATOS.grafo_tecnologias;
   const COLOR_TIPO = ["#3987e5", "#c98500", "#9085e9", "#d55181", "#22b8cf", "#a0aec0"];
   const COLOR = { mejora: "#0ca30c", empeora: "#d03b3b", igual: "#5f7093" };
   const tono = d => d == null ? "igual" : d <= -100 ? "mejora" : d >= 100 ? "empeora" : "igual";
   const ms = d => d == null ? "–" : (d > 0 ? "+" : "") + num(d) + " ms";
   const W = 760, H = 640, PAD = 34, ETIQUETAS = 16;
-  const svg = document.getElementById("gt-red"), lista = document.getElementById("gt-lista"), sel = document.getElementById("gt-framework");
+  const svg = $("gt-red"), lista = $("gt-lista"), sel = $("gt-framework");
   const tipos = T.mobile.tipos, colorTipo = Object.fromEntries(tipos.map((t, i) => [t, COLOR_TIPO[i]]));
   let cliente = "mobile", tipoSel = null, orden = ["tecnologia", 1];
 
-  document.getElementById("gt-tipo").innerHTML = `<button class="on" data-v="">Todas</button>` + tipos.map(t => `<button data-v="${esc(t)}">${esc(t)}</button>`).join("");
-  document.getElementById("gt-leyenda").innerHTML = `<span>Tamaño: sitios</span>` +
+  $("gt-tipo").innerHTML = `<button class="on" data-v="">Todas</button>` + tipos.map(t => `<button data-v="${esc(t)}">${esc(t)}</button>`).join("");
+  $("gt-leyenda").innerHTML = `<span>Tamaño: sitios</span>` +
     tipos.map(t => `<span><span class="sw" style="background:${colorTipo[t]};border-radius:50%"></span>${esc(t)}</span>`).join("") +
     `<span>Arista:</span><span><span class="sw" style="background:${COLOR.mejora}"></span>LCP baja ≥ 100 ms</span><span><span class="sw" style="background:${COLOR.igual}"></span>Cambia menos de 100 ms</span><span><span class="sw" style="background:${COLOR.empeora}"></span>LCP sube ≥ 100 ms</span>`;
   const TODOS = "Todos los frameworks";
@@ -1670,7 +1742,7 @@ function lineas(el, { etiquetas, series, yMin, yMax, paso, yFmt, sombra, umbrale
     const a = T[c].aristas.find(x => x.tecnologia === t && x.framework === g);
     return a ? `${num(a.sitios)} sitios (${pct(a.pct_del_framework, 0)} de ${g}), LCP ${ms(a.delta_lcp_ms)}` : "sin asociación";
   };
-  document.getElementById("gt-nota").innerHTML = [
+  $("gt-nota").innerHTML = [
     ambos("Tecnologías con 30 sitios o más", c => num(T[c].tecnologias_con_min_sitios)),
     ambos("Con alguna asociación", c => num(T[c].tecnologias.length)),
     ambos("Asociaciones", c => num(T[c].aristas.length)),
@@ -1757,26 +1829,28 @@ function lineas(el, { etiquetas, series, yMin, yMax, paso, yFmt, sombra, umbrale
     sel.onchange = panel;
     panel();
   }
-  document.querySelectorAll("#gt-cliente button").forEach(b => b.addEventListener("click", () => {
-    document.querySelectorAll("#gt-cliente button").forEach(x => x.classList.toggle("on", x === b));
+  document.querySelectorAll("#" + pref + "gt-cliente button").forEach(b => b.addEventListener("click", () => {
+    document.querySelectorAll("#" + pref + "gt-cliente button").forEach(x => x.classList.toggle("on", x === b));
     cliente = b.dataset.v;
     dibujar();
   }));
-  document.querySelectorAll("#gt-tipo button").forEach(b => b.addEventListener("click", () => {
-    document.querySelectorAll("#gt-tipo button").forEach(x => x.classList.toggle("on", x === b));
+  document.querySelectorAll("#" + pref + "gt-tipo button").forEach(b => b.addEventListener("click", () => {
+    document.querySelectorAll("#" + pref + "gt-tipo button").forEach(x => x.classList.toggle("on", x === b));
     tipoSel = b.dataset.v || null;
     dibujar();
   }));
   dibujar();
-})();
-
+}
+tecnologiasFrameworks("");
+tecnologiasFrameworks("e6-");
 // ---------- ΔLCP de cada tecnología, con y sin separar por framework ----------
-(function tecnologiaOFramework() {
+function tecnologiaOFramework(pref) {
+  const $ = id => document.getElementById(pref + id);
   const T = DATOS.grafo_tecnologias;
   const COLOR = { mejora: "#0ca30c", empeora: "#d03b3b" };
   const tono = d => d == null ? null : d <= -100 ? "mejora" : d >= 100 ? "empeora" : null;
   const ms = d => d == null ? "–" : `<span style="color:${COLOR[tono(d)] || "inherit"}">${(d > 0 ? "+" : "") + num(d)} ms</span>`;
-  const tabla = document.getElementById("t-tec-framework");
+  const tabla = $("t-tec-framework");
   const COLS = [
     { k: "tecnologia", t: "Tecnología" }, { k: "sitios", t: "Sitios", n: 1 },
     { k: "delta_bruto_ms", t: "Δ bruto", n: 1 }, { k: "delta_dentro_ms", t: "Δ dentro del framework", n: 1 },
@@ -1789,7 +1863,7 @@ function lineas(el, { etiquetas, series, yMin, yMax, paso, yFmt, sombra, umbrale
     const x = T[c].estratificado.find(e => e.tecnologia === t);
     return x ? `bruto ${(x.delta_bruto_ms > 0 ? "+" : "") + num(x.delta_bruto_ms)} ms, dentro del framework ${(x.delta_dentro_ms > 0 ? "+" : "") + num(x.delta_dentro_ms)} ms` : "–";
   };
-  document.getElementById("tf-nota").innerHTML = [
+  $("tf-nota").innerHTML = [
     `<li><b>Tecnologías con Δ bruto ≥ +200 ms</b>: móvil ${num(conBruto("mobile").length)} · escritorio ${num(conBruto("desktop").length)}</li>`,
     `<li><b>…con Δ dentro del framework de la mitad o menos</b>: móvil ${num(mitad("mobile").length)} · escritorio ${num(mitad("desktop").length)}</li>`,
     `<li><b>Lodash</b>: móvil ${fila("mobile", "Lodash")} · escritorio ${fila("desktop", "Lodash")}</li>`,
@@ -1807,14 +1881,15 @@ function lineas(el, { etiquetas, series, yMin, yMax, paso, yFmt, sombra, umbrale
       dibujar();
     });
   }
-  document.querySelectorAll("#tf-cliente button").forEach(b => b.addEventListener("click", () => {
-    document.querySelectorAll("#tf-cliente button").forEach(x => x.classList.toggle("on", x === b));
+  document.querySelectorAll("#" + pref + "tf-cliente button").forEach(b => b.addEventListener("click", () => {
+    document.querySelectorAll("#" + pref + "tf-cliente button").forEach(x => x.classList.toggle("on", x === b));
     cliente = b.dataset.v;
     dibujar();
   }));
   dibujar();
-})();
-
+}
+tecnologiaOFramework("");
+tecnologiaOFramework("e6-");
 // ---------- Auditoría de Wappalyzer ----------
 (function wappalyzer() {
   const A = DATOS.auditoria_wappalyzer;
@@ -2396,6 +2471,7 @@ cambiosPorSitio({ pref: "e6-", fuente: "aurora", selector: false, comparar: fals
   const mostrar = () => {
     const destino = document.getElementById(decodeURIComponent(location.hash.slice(1)));
     const nueva = (destino && destino.closest("main section")) || secciones[0];
+    destino?.closest("details.bloque") && (destino.closest("details.bloque").open = true);
     // Al cambiar de página se salta directo; dentro de la misma página el desplazamiento es suave.
     const comportamiento = nueva === pagina ? "smooth" : "instant";
     pagina = nueva;
