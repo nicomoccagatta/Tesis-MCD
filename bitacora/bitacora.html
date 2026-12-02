@@ -401,6 +401,65 @@
 
         </ul>
       </details>
+
+      <h3 id="cambios-base" data-nav="Cambios de tecnología por sitio">Cambios de tecnología frontend sitio por sitio</h3>
+      <div class="sec-meta">cohorte fija top 10k, ene–dic 2025 · Wappalyzer + aurora · <code>analisis/cambios_frontend.py</code></div>
+      <p>Sitios con al menos un cambio entre dos meses observados consecutivos. Sin regla de persistencia.</p>
+      <h4>Qué cuenta como cambio</h4>
+      <ul>
+        <li>Entra o sale una tecnología.</li>
+        <li>Cambia la versión mayor, si se detecta en los dos meses.</li>
+      </ul>
+      <h4>Cada celda</h4>
+      <ul>
+        <li>Un mes.</li>
+        <li>Arriba, las tecnologías, una por renglón y siempre en el mismo renglón. Vacío si ese mes no se detecta.</li>
+        <li>Abajo, el p75 de LCP (segundos), CLS e INP (milisegundos) del mismo dispositivo.</li>
+        <li>En cian, el dato de aurora.</li>
+      </ul>
+      <div class="tiles" id="e6-tiles-cambios"></div>
+      <div class="leyenda" id="e6-leyenda-familias"></div>
+      <div class="leyenda">
+        <span><span class="sw" style="background:var(--good)"></span>Bueno</span><span><span class="sw" style="background:var(--warn)"></span>A mejorar</span><span><span class="sw" style="background:var(--crit)"></span>Malo</span>
+        <span><span class="sw" style="background:var(--accent);width:4px"></span>Mes con cambio respecto del mes observado anterior, marcado en el renglón de cada tecnología: <span class="mono" style="color:var(--accent)">+ entra</span> · <span class="mono" style="color:var(--accent)">− sale</span> · <span class="mono" style="color:var(--accent)">versión 6→7</span></span>
+        <span><span class="sw" style="border:1px dashed #3a4766;background:transparent"></span>Mes sin tecnologías: sin visita de HTTP Archive o lista de Wappalyzer vacía (las métricas de CrUX se muestran igual)</span>
+        <span><span class="pa">React 19</span> dato de aurora (presencia o versión)</span>
+      </div>
+      <div>
+      <div class="controles">
+        <div class="seg-btn" id="e6-c-cliente"><button data-v="mobile" class="on">Móvil</button><button data-v="desktop">Escritorio</button></div>
+        <label>Buscar <input type="search" id="e6-c-buscar" placeholder="dominio"></label>
+        <details class="multi" id="e6-c-tec">
+          <summary>Tecnologías presentes <span id="e6-c-tec-n"></span></summary>
+          <div class="multi-panel">
+            <input type="search" id="e6-c-tec-buscar" placeholder="filtrar la lista">
+            <div class="multi-lista" id="e6-c-tec-lista"></div>
+          </div>
+        </details>
+        <span class="chips" id="e6-c-tec-chips"></span>
+        <label>Tipo <select id="e6-c-tipo"><option value="todos">Todos los cambios</option><option value="tecnologia">Entra o sale una tecnología</option><option value="version">Solo cambio de versión</option></select></label>
+        <label><input type="checkbox" id="e6-c-sostenidos"> Solo cambios sostenidos</label>
+        <label>Orden <select id="e6-c-orden"><option value="rank">Rank de enero</option><option value="cambios">Más cambios</option><option value="alfa">Alfabético</option>
+          <optgroup label="Métrica alrededor del cambio"><option value="lcp-mejora">Mayor mejora de LCP</option><option value="lcp-empeora">Mayor empeoramiento de LCP</option><option value="inp-mejora">Mayor mejora de INP</option><option value="inp-empeora">Mayor empeoramiento de INP</option><option value="cls-mejora">Mayor mejora de CLS</option><option value="cls-empeora">Mayor empeoramiento de CLS</option></optgroup></select></label>
+        <label>Zoom <input type="range" id="e6-c-zoom" min="0.6" max="1.8" step="0.1" value="1"></label>
+        <span class="contador" id="e6-c-contador"></span>
+      </div>
+      <div class="grilla-wrap" id="e6-wrap-cambios"><div class="grilla" id="e6-grilla"></div></div>
+      </div>
+      <h4>Δ alrededor de un cambio</h4>
+      <ul>
+        <li>Cuánto se movió el LCP, el INP o el CLS de ese sitio entre los meses de antes y los de después.</li>
+        <li><b>Antes:</b> hasta 3 meses con tecnologías, sin contar el mes del cambio y sin pasar el cambio anterior. Un cambio en abril usa enero, febrero y marzo.</li>
+        <li><b>Después:</b> el mes del cambio y hasta 2 meses siguientes, sin llegar al cambio siguiente. El mismo cambio usa abril, mayo y junio.</li>
+        <li><b>Δ</b> = mediana de después − mediana de antes. Hacen falta al menos 2 meses con dato de cada lado.</li>
+        <li><b>Sostenido:</b> 3 meses con tecnologías de cada lado. Un valor negativo es una mejora. Sirve para ordenar y encontrar ejemplos.</li>
+      </ul>
+      <h4>Filtros</h4>
+      <ul>
+        <li>«Tecnologías presentes»: el sitio las tiene en algún mes de 2025, no necesariamente el mismo.</li>
+      </ul>
+      <h3>Qué tecnologías entran y salen</h3>
+      <div class="tabla-wrap" id="e6-t-entran-salen"></div>
     </section>
 
     <!-- ============================== ENTREGA 5 ============================== -->
@@ -1889,15 +1948,17 @@ function lineas(el, { etiquetas, series, yMin, yMax, paso, yFmt, sombra, umbrale
 })();
 
 // ---------- Cambios por sitio ----------
-(function cambiosPorSitio() {
+// opt.pref vacía en la entrega 5. La entrega 6 usa el mismo panel, fijo en aurora.
+function cambiosPorSitio(opt) {
+  const $ = suf => document.getElementById(opt.pref + suf);
   const C = DATOS.cambios_frontend;
   const FUENTES = { wappalyzer: DATOS.cambios_frontend, aurora: DATOS.cambios_frontend_aurora };
-  let fuente = "wappalyzer";
+  let fuente = opt.fuente;
   const datos = () => FUENTES[fuente][cliente];
   const familiaDe = tec => C.mobile.tecnologias[tec] || "Otros";
   const colorFam = f => `var(--f-${f.toLowerCase()})`;
   const PRIORIDAD = ["React", "Vue", "Svelte", "Angular", "Otros", "jQuery", "WordPress"];
-  document.getElementById("leyenda-familias").innerHTML = C.mobile.familias.map(f =>
+  $("leyenda-familias").innerHTML = C.mobile.familias.map(f =>
     `<span><span class="sw" style="background:${colorFam(f)}"></span>${f}</span>`).join("") +
     `<span><span class="sw" style="background:var(--f-vacio)"></span>Sin tecnología frontend detectada</span>`;
 
@@ -1932,19 +1993,19 @@ function lineas(el, { etiquetas, series, yMin, yMax, paso, yFmt, sombra, umbrale
     const presentes = tecnologiasPresentes();
     const cuenta = {};
     presentes.forEach(set => set.forEach(t => { cuenta[t] = (cuenta[t] || 0) + 1; }));
-    const q = document.getElementById("c-tec-buscar").value.trim().toLowerCase();
+    const q = $("c-tec-buscar").value.trim().toLowerCase();
     const opciones = Object.keys(cuenta).filter(t => !q || t.toLowerCase().includes(q)).sort((a, b) =>
       C.mobile.familias.indexOf(familiaDe(a)) - C.mobile.familias.indexOf(familiaDe(b)) || cuenta[b] - cuenta[a]);
-    document.getElementById("c-tec-lista").innerHTML = opciones.map(t =>
+    $("c-tec-lista").innerHTML = opciones.map(t =>
       `<label><input type="checkbox" value="${esc(t)}"${seleccion.has(t) ? " checked" : ""}><span class="sw" style="background:${colorFam(familiaDe(t))}"></span><span>${esc(t)}</span><span class="cnt">${num(cuenta[t])}</span></label>`).join("") ||
       `<div class="nota" style="padding:6px">Ninguna tecnología coincide.</div>`;
   }
   function dibujarChips() {
-    document.getElementById("c-tec-n").textContent = seleccion.size ? `(${seleccion.size})` : "";
-    document.getElementById("c-tec-chips").innerHTML = [...seleccion].map(t =>
+    $("c-tec-n").textContent = seleccion.size ? `(${seleccion.size})` : "";
+    $("c-tec-chips").innerHTML = [...seleccion].map(t =>
       `<span class="chip"><span class="sw" style="display:inline-block;width:9px;height:9px;border-radius:2px;background:${colorFam(familiaDe(t))}"></span>${esc(t)}<button data-t="${esc(t)}" aria-label="Quitar ${esc(t)}">×</button></span>`).join("");
   }
-  const grilla = document.getElementById("grilla");
+  const grilla = $("grilla");
   const LOTE = 40;
 
   // Un mes trae [estado, lcp, inp, cls]; estado es null si HTTP Archive no registró tecnologías ese mes.
@@ -2082,11 +2143,11 @@ function lineas(el, { etiquetas, series, yMin, yMax, paso, yFmt, sombra, umbrale
   // un sitio pasa un filtro si lo cumple con alguna de las dos y se ordena por su valor extremo entre las dos.
   function aplicar() {
     const D = datos();
-    const q = document.getElementById("c-buscar").value.trim().toLowerCase();
+    const q = $("c-buscar").value.trim().toLowerCase();
     const presentes = tecnologiasPresentes();
-    const tipo = document.getElementById("c-tipo").value;
-    const orden = document.getElementById("c-orden").value;
-    const soloSostenidos = document.getElementById("c-sostenidos").checked;
+    const tipo = $("c-tipo").value;
+    const orden = $("c-orden").value;
+    const soloSostenidos = $("c-sostenidos").checked;
     const versionesDelSitio = idx => Object.entries(FUENTES).map(([f, F]) => ({ fuente: f, s: F[cliente].sitios[idx] }));
     filtrados = D.sitios.map((s, idx) => ({ s, idx })).filter(({ s, idx }) => {
       const conAlgunaFuente = cumple => versionesDelSitio(idx).some(v => cumple(v.s));
@@ -2117,9 +2178,9 @@ function lineas(el, { etiquetas, series, yMin, yMax, paso, yFmt, sombra, umbrale
       filtrados.sort((a, b) => (a.clave == null) - (b.clave == null) ||
         (a.clave && b.clave ? (sentido === "mejora" ? 1 : -1) * (a.clave.valor - b.clave.valor) : 0) || dom(a.s).localeCompare(dom(b.s)));
     }
-    document.getElementById("c-contador").textContent = `${num(filtrados.length)} de ${num(D.sitios.length)} sitios listados · cohorte ${num(D.resumen.sitios_cohorte)}`;
+    $("c-contador").textContent = `${num(filtrados.length)} de ${num(D.sitios.length)} sitios listados · cohorte ${num(D.resumen.sitios_cohorte)}`;
     grilla.innerHTML = encabezado();
-    document.getElementById("wrap-cambios").scrollTop = 0;
+    $("wrap-cambios").scrollTop = 0;
     dibujados = 0;
     dibujarLote();
   }
@@ -2134,15 +2195,15 @@ function lineas(el, { etiquetas, series, yMin, yMax, paso, yFmt, sombra, umbrale
   }
   const observador = new IntersectionObserver(entradas => {
     entradas.forEach(e => { if (e.isIntersecting) { observador.unobserve(e.target); dibujarLote(); } });
-  }, { root: document.getElementById("wrap-cambios"), rootMargin: "600px" });
+  }, { root: $("wrap-cambios"), rootMargin: "600px" });
 
   // Resumen y tabla de entradas/salidas por cliente
   function resumen() {
     const D = datos(), r = D.resumen;
     // Con aurora, cada tarjeta muestra al lado el valor de Wappalyzer solo, para ver el diferencial.
-    const w = fuente === "aurora" ? FUENTES.wappalyzer[cliente].resumen : null;
+    const w = opt.comparar && fuente === "aurora" ? FUENTES.wappalyzer[cliente].resumen : null;
     const conW = (k, txt) => w ? `${txt} · Wappalyzer solo: ${num(w[k])}` : txt;
-    document.getElementById("tiles-cambios").innerHTML = [
+    $("tiles-cambios").innerHTML = [
       ["Sitios con algún cambio", num(r.sitios_con_cambio), conW("sitios_con_cambio", `de ${num(r.sitios_cohorte)} en la cohorte`)],
       ["Con entrada o salida de una tecnología", num(r.sitios_con_cambio_de_tecnologia), conW("sitios_con_cambio_de_tecnologia", `${num(r.cambios_de_tecnologia)} cambios`)],
       ["Cambios donde sale React", num(r.cambios_sale_react), conW("cambios_sale_react", "incluye pérdidas de detección")],
@@ -2155,7 +2216,7 @@ function lineas(el, { etiquetas, series, yMin, yMax, paso, yFmt, sombra, umbrale
       Object.entries(vistos).forEach(([k, set]) => set.forEach(t => { (cuenta[t] ??= { entra: 0, sale: 0, version: 0 })[k]++; }));
     });
     const filas = Object.entries(cuenta).sort((a, b) => (b[1].entra + b[1].sale + b[1].version) - (a[1].entra + a[1].sale + a[1].version));
-    tabla("t-entran-salen", [
+    tabla(opt.pref + "t-entran-salen", [
       { t: "Tecnología", k: 1, f: ([t]) => `<span style="display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;background:${colorFam(familiaDe(t))}"></span>${esc(t)}` },
       { t: "Familia", f: ([t]) => familiaDe(t) },
       { t: "Sitios donde entra", n: 1, f: ([, c]) => num(c.entra) },
@@ -2165,32 +2226,32 @@ function lineas(el, { etiquetas, series, yMin, yMax, paso, yFmt, sombra, umbrale
     dibujarOpciones();
   }
 
-  document.querySelectorAll("#c-fuente button").forEach(b => b.addEventListener("click", () => {
+  if (opt.selector) document.querySelectorAll("#" + opt.pref + "c-fuente button").forEach(b => b.addEventListener("click", () => {
     fuente = b.dataset.v;
-    document.querySelectorAll("#c-fuente button").forEach(x => x.classList.toggle("on", x === b));
+    document.querySelectorAll("#" + opt.pref + "c-fuente button").forEach(x => x.classList.toggle("on", x === b));
     resumen(); aplicar();
   }));
-  document.querySelectorAll("#c-cliente button").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll("#" + opt.pref + "c-cliente button").forEach(b => b.addEventListener("click", () => {
     cliente = b.dataset.v;
-    document.querySelectorAll("#c-cliente button").forEach(x => x.classList.toggle("on", x === b));
+    document.querySelectorAll("#" + opt.pref + "c-cliente button").forEach(x => x.classList.toggle("on", x === b));
     resumen(); aplicar();
   }));
-  ["c-buscar", "c-tipo", "c-orden"].forEach(id => document.getElementById(id).addEventListener("input", aplicar));
-  document.getElementById("c-sostenidos").addEventListener("change", aplicar);
-  document.getElementById("c-tec-buscar").addEventListener("input", dibujarOpciones);
-  document.getElementById("c-tec-lista").addEventListener("change", e => {
+  ["c-buscar", "c-tipo", "c-orden"].forEach(id => $(id).addEventListener("input", aplicar));
+  $("c-sostenidos").addEventListener("change", aplicar);
+  $("c-tec-buscar").addEventListener("input", dibujarOpciones);
+  $("c-tec-lista").addEventListener("change", e => {
     const t = e.target.value;
     e.target.checked ? seleccion.add(t) : seleccion.delete(t);
     dibujarChips(); aplicar();
   });
-  document.getElementById("c-tec-chips").addEventListener("click", e => {
+  $("c-tec-chips").addEventListener("click", e => {
     const b = e.target.closest("button[data-t]");
     if (!b) return;
     seleccion.delete(b.dataset.t);
     dibujarOpciones(); dibujarChips(); aplicar();
   });
-  document.addEventListener("click", e => { const m = document.getElementById("c-tec"); if (m.open && !m.contains(e.target)) m.open = false; });
-  document.getElementById("c-zoom").addEventListener("input", e => grilla.style.setProperty("--z", e.target.value));
+  document.addEventListener("click", e => { const m = $("c-tec"); if (m.open && !m.contains(e.target)) m.open = false; });
+  $("c-zoom").addEventListener("input", e => grilla.style.setProperty("--z", e.target.value));
 
   grilla.addEventListener("mousemove", e => {
     const celda = e.target.closest(".celda");
@@ -2247,7 +2308,9 @@ function lineas(el, { etiquetas, series, yMin, yMax, paso, yFmt, sombra, umbrale
   addEventListener("keydown", e => { if (e.key === "Escape" && modal.classList.contains("abierto")) cerrarDetalle(); });
 
   resumen(); aplicar();
-})();
+}
+cambiosPorSitio({ pref: "", fuente: "wappalyzer", selector: true, comparar: true });
+cambiosPorSitio({ pref: "e6-", fuente: "aurora", selector: false, comparar: false });
 
 // ---------- Índice: estado actual, entregas (de la más reciente a la primera) y anexos ----------
 (function indice() {
