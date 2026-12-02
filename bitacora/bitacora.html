@@ -2218,7 +2218,7 @@ function cambiosPorSitio(opt) {
     const filas = Object.entries(cuenta).sort((a, b) => (b[1].entra + b[1].sale + b[1].version) - (a[1].entra + a[1].sale + a[1].version));
     tabla(opt.pref + "t-entran-salen", [
       { t: "Tecnología", k: 1, f: ([t]) => `<span style="display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;background:${colorFam(familiaDe(t))}"></span>${esc(t)}` },
-      { t: "Familia", f: ([t]) => familiaDe(t) },
+      { t: opt.grupo, f: ([t]) => familiaDe(t) },
       { t: "Sitios donde entra", n: 1, f: ([, c]) => num(c.entra) },
       { t: "Sitios donde sale", n: 1, f: ([, c]) => num(c.sale) },
       { t: "Sitios con cambio de versión", n: 1, f: ([, c]) => num(c.version) },
@@ -2309,8 +2309,8 @@ function cambiosPorSitio(opt) {
 
   resumen(); aplicar();
 }
-cambiosPorSitio({ pref: "", fuente: "wappalyzer", selector: true, comparar: true });
-cambiosPorSitio({ pref: "e6-", fuente: "aurora", selector: false, comparar: false });
+cambiosPorSitio({ pref: "", fuente: "wappalyzer", selector: true, comparar: true, grupo: "Familia" });
+cambiosPorSitio({ pref: "e6-", fuente: "aurora", selector: false, comparar: false, grupo: "Framework" });
 
 // ---------- Índice: estado actual, entregas (de la más reciente a la primera) y anexos ----------
 (function indice() {
