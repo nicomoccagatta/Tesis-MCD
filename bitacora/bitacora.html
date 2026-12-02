@@ -241,6 +241,9 @@
   .grilla-wrap{ overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); }
   .grilla{ --z: 1; font-size: calc(11px * var(--z)); display: grid; grid-template-columns: 17em repeat(12, 12em); gap: .45em; padding: .8em; width: max-content; }
   #wrap-cambios, #e6-wrap-cambios{ max-height: 78vh; overflow: auto; }
+  #e6-t-entran-salen{ max-height: 520px; overflow: auto; }
+  #e6-t-entran-salen thead th{ position: sticky; top: 0; z-index: 1; background: var(--surface); cursor: pointer; user-select: none; }
+  #e6-t-entran-salen thead th.on, #e6-t-entran-salen thead th:hover{ color: var(--accent); }
   .grilla .hmes, .grilla .hsitio{ font-family: var(--font-mono); font-size: 1em; color: var(--text-muted); text-align: center; position: sticky; top: 0; z-index: 3; background: var(--surface); padding: .3em 0; }
   .grilla .hsitio{ text-align: left; left: 0; z-index: 4; font-family: var(--font-display); }
   .sitio{ display: flex; flex-direction: column; justify-content: center; gap: .15em; padding-right: .6em; min-width: 0; position: sticky; left: 0; z-index: 2; background: var(--surface); box-shadow: .45em 0 0 var(--surface), .9em 0 .8em -.5em rgba(0,0,0,.55); }
@@ -1976,7 +1979,7 @@ function cambiosPorSitio(opt) {
   const etiquetaHTML = ([t, v, f]) => f === 1 ? `<span class="pa">${esc(v == null ? t : `${t} ${v}`)}</span>` :
     esc(t) + (v == null ? "" : " " + (f === 2 ? `<span class="pa">${v}</span>` : v));
 
-  let cliente = "mobile", filtrados = [], dibujados = 0;
+  let cliente = "mobile", filtrados = [], dibujados = 0, ordenTabla = null;
   const seleccion = new Set();
   // Tecnologías que aparecen en algún mes de cada sitio con alguna de las dos fuentes, por índice de sitio
   // (las dos fuentes listan los mismos sitios en el mismo orden; se calcula una vez por cliente).
@@ -2215,14 +2218,41 @@ function cambiosPorSitio(opt) {
       s.cambios.forEach(c => { c.entran.forEach(t => vistos.entra.add(t)); c.salen.forEach(t => vistos.sale.add(t)); c.version.forEach(t => vistos.version.add(t)); });
       Object.entries(vistos).forEach(([k, set]) => set.forEach(t => { (cuenta[t] ??= { entra: 0, sale: 0, version: 0 })[k]++; }));
     });
-    const filas = Object.entries(cuenta).sort((a, b) => (b[1].entra + b[1].sale + b[1].version) - (a[1].entra + a[1].sale + a[1].version));
-    tabla(opt.pref + "t-entran-salen", [
-      { t: "Tecnología", k: 1, f: ([t]) => `<span style="display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;background:${colorFam(familiaDe(t))}"></span>${esc(t)}` },
-      { t: opt.grupo, f: ([t]) => familiaDe(t) },
-      { t: "Sitios donde entra", n: 1, f: ([, c]) => num(c.entra) },
-      { t: "Sitios donde sale", n: 1, f: ([, c]) => num(c.sale) },
-      { t: "Sitios con cambio de versión", n: 1, f: ([, c]) => num(c.version) },
-    ], filas);
+    const crudas = Object.entries(cuenta).map(([t, c]) => ({ t, grupo: familiaDe(t), entra: c.entra, sale: c.sale, version: c.version }));
+    const alfa = (a, b) => a.t.localeCompare(b.t, "es", { sensitivity: "base" });
+    const filas = [...crudas].sort((a, b) => {
+      if (!ordenTabla) return (b.entra + b.sale + b.version) - (a.entra + a.sale + a.version) || alfa(a, b);
+      const { k, dir } = ordenTabla;
+      return (k === "t" || k === "grupo" ? dir * a[k].localeCompare(b[k], "es", { sensitivity: "base" }) : dir * (a[k] - b[k])) || alfa(a, b);
+    });
+    if (!opt.ordenar) {
+      tabla(opt.pref + "t-entran-salen", [
+        { t: "Tecnología", k: 1, f: f => `<span style="display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;background:${colorFam(familiaDe(f.t))}"></span>${esc(f.t)}` },
+        { t: opt.grupo, f: f => f.grupo },
+        { t: "Sitios donde entra", n: 1, f: f => num(f.entra) },
+        { t: "Sitios donde sale", n: 1, f: f => num(f.sale) },
+        { t: "Sitios con cambio de versión", n: 1, f: f => num(f.version) },
+      ], filas);
+    } else {
+      const cols = [
+        { k: "t", t: "Tecnología" }, { k: "grupo", t: opt.grupo },
+        { k: "entra", t: "Sitios donde entra", n: 1 }, { k: "sale", t: "Sitios donde sale", n: 1 },
+        { k: "version", t: "Sitios con cambio de versión", n: 1 },
+      ];
+      const wrap = $("t-entran-salen");
+      wrap.innerHTML = `<table class="t"><thead><tr>${cols.map(c => {
+        const on = ordenTabla && ordenTabla.k === c.k;
+        return `<th class="${c.n ? "n " : ""}${on ? "on" : ""}" data-k="${c.k}">${c.t}${on ? (ordenTabla.dir > 0 ? " ▲" : " ▼") : ""}</th>`;
+      }).join("")}</tr></thead><tbody>${filas.map(f =>
+        `<tr><td class="k"><span style="display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;background:${colorFam(familiaDe(f.t))}"></span>${esc(f.t)}</td>` +
+        `<td>${esc(f.grupo)}</td><td class="n">${num(f.entra)}</td><td class="n">${num(f.sale)}</td><td class="n">${num(f.version)}</td></tr>`).join("")}</tbody></table>`;
+      wrap.querySelectorAll("th[data-k]").forEach(th => th.onclick = () => {
+        const k = th.dataset.k, texto = k === "t" || k === "grupo";
+        ordenTabla = ordenTabla && ordenTabla.k === k ? { k, dir: -ordenTabla.dir } : { k, dir: texto ? 1 : -1 };
+        wrap.scrollTop = 0;
+        resumen();
+      });
+    }
     dibujarOpciones();
   }
 
@@ -2310,7 +2340,7 @@ function cambiosPorSitio(opt) {
   resumen(); aplicar();
 }
 cambiosPorSitio({ pref: "", fuente: "wappalyzer", selector: true, comparar: true, grupo: "Familia" });
-cambiosPorSitio({ pref: "e6-", fuente: "aurora", selector: false, comparar: false, grupo: "Framework" });
+cambiosPorSitio({ pref: "e6-", fuente: "aurora", selector: false, comparar: false, grupo: "Framework", ordenar: true });
 
 // ---------- Índice: estado actual, entregas (de la más reciente a la primera) y anexos ----------
 (function indice() {
