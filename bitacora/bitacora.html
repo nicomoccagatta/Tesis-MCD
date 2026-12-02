@@ -337,7 +337,9 @@
   .lcp-lista .extra{ display: block; font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); }
   .lcp-lista i{ width: 10px; height: 10px; border-radius: 2px; margin-top: 4px; }
   .lcp-lista input{ margin: 2px 0 0; accent-color: var(--accent); }
-  .lcp-svg.foco path.serie:not(.on), .lcp-svg.foco circle.marca:not(.on){ opacity: .12; }
+  .lcp-svg line.marca{ stroke-dasharray: 3 3; stroke-width: 1.25; opacity: .8; }
+  .lcp-svg.foco path.serie:not(.on), .lcp-svg.foco circle.marca:not(.on), .lcp-svg.foco line.marca:not(.on){ opacity: .12; }
+  .lcp-svg.foco line.marca.on{ opacity: 1; }
   .lcp-svg path.serie.on{ stroke-width: 3; }
 
   @media (max-width: 900px){
@@ -576,7 +578,7 @@
       <div class="leyenda">
         <span><span class="ln" style="background:var(--good)"></span>Bueno ≤ 2,5 s</span>
         <span><span class="ln" style="background:var(--crit)"></span>Malo &gt; 4 s</span>
-        <span>El punto es un mes con cambio de tecnología</span>
+        <span>La línea vertical marca el mes con cambio de tecnología</span>
       </div>
       <h4>Cómo se lee</h4>
       <ul>
@@ -594,7 +596,7 @@
       </div>
       <div class="leyenda">
         <span><span class="ln" style="background:var(--accent)"></span>1 = LCP del primer mes con dato</span>
-        <span>El punto es un mes con cambio de tecnología</span>
+        <span>La línea vertical marca el mes con cambio de tecnología</span>
       </div>
       <h4>Cómo se lee</h4>
       <ul>
@@ -2687,6 +2689,9 @@ cambiosPorSitio({ pref: "e6-", fuente: "aurora", selector: false, comparar: fals
     etiquetas.forEach((e, i) => { s += `<text x="${x(i)}" y="${H - 10}" text-anchor="middle" font-size="11" fill="#6f80a3" font-family="JetBrains Mono">${e}</text>`; });
     s += `<line x1="${mg.l}" x2="${W - mg.r}" y1="${mg.t + ih}" y2="${mg.t + ih}" stroke="#263657"/>`;
     if (!series.some(se => se.on)) s += `<text x="${W / 2}" y="${H / 2}" text-anchor="middle" fill="#6f80a3" font-size="13" font-family="Manrope">Ningún sitio marcado.</text>`;
+    series.filter(se => se.on).forEach(se => {
+      se.cambios.forEach(i => { s += `<line class="marca" data-i="${se.i}" x1="${x(i).toFixed(1)}" x2="${x(i).toFixed(1)}" y1="${mg.t}" y2="${(mg.t + ih).toFixed(1)}" stroke="${se.color}"/>`; });
+    });
     series.filter(se => se.on).forEach(se => {
       let d = "", abierto = false;
       val(se).forEach((v, i) => { if (v == null) { abierto = false; return; } d += (abierto ? "L" : "M") + x(i).toFixed(1) + " " + y(v).toFixed(1) + " "; abierto = true; });
