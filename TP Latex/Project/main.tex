@@ -1,136 +1,79 @@
 
-\documentclass[12pt, a4paper]{article}
+\documentclass[12pt,a4paper,oneside]{report}
 
-\setlength{\headheight}{14.32365pt}
-\addtolength{\topmargin}{-0.00365pt}
-
-\usepackage[a4paper, top=2.5cm, bottom=2.5cm, left=2.5cm, right=2.5cm]{geometry}
+\usepackage[a4paper,top=2.5cm,bottom=2.5cm,left=3cm,right=2.5cm]{geometry}
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
-\usepackage[spanish, es-tabla]{babel}
-\usepackage{helvet} % Tipografía sans-serif limpia estilo Helvetica/Arial
-\renewcommand{\familydefault}{\sfdefault} % Configura el documento en sans-serif
-
-
-\babelprovide[import, onchar=ids fonts]{spanish}
-\babelprovide[import, onchar=ids fonts]{english}
-
-
-\usepackage{enumitem}
-\setlist[itemize]{label=-}
+\usepackage[spanish,es-tabla]{babel}
+\addto\captionsspanish{\renewcommand{\contentsname}{Índice general}}
 
 \usepackage{xcolor}
-% Azul Oficial ITBA (#002B49)
-\definecolor{itbablue}{RGB}{0, 43, 73}
-\definecolor{itbagris}{RGB}{130, 138, 145}
+\definecolor{itbablue}{RGB}{0,43,73}
+\definecolor{itbagris}{RGB}{130,138,145}
 
 \usepackage{graphicx}
 \usepackage{tikz}
-\usetikzlibrary{calc, positioning, arrows.meta, decorations.pathreplacing}
+\usetikzlibrary{calc,positioning,arrows.meta,decorations.pathreplacing}
 \usepackage{pgfplots}
 \pgfplotsset{compat=1.18}
 \usepackage{float}
-\usepackage{titlesec}
-\usepackage{fancyhdr}
-\usepackage{setspace}
-
-% Configuración de estilo de títulos de sección
-\titleformat{\section}
-  {\normalfont\Large\bfseries\color{itbablue}}{\thesection.}{0.5em}{}
-\titleformat{\subsection}
-  {\normalfont\large\bfseries\color{itbablue}}{\thesubsection.}{0.5em}{}
-
-% Configuración de encabezados y pies de página para páginas interiores
-\pagestyle{fancy}
-\fancyhf{}
-\rhead{\small\textcolor{gray}{ITBA -- Proyecto de Tesis}}
-\lhead{\small\textcolor{gray}{\leftmark}}
-\rfoot{\thepage}
-\renewcommand{\headrulewidth}{0.4pt}
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd{\l@chapter}{1.5em}{2.6em}{}{}
+\makeatother
 
 \usepackage{hyperref}
 \hypersetup{
-    colorlinks=true,
-    linkcolor=itbablue,
-    citecolor=itbablue,
-    urlcolor=itbablue,
+    hidelinks,
     pdfauthor={Moccagatta, Nicolás},
-    pdftitle={Efecto causal de las migraciones de tecnología frontend sobre la experiencia de usuario real -- ITBA}
+    pdftitle={Efecto causal de las migraciones de tecnología frontend sobre la experiencia de usuario real}
 }
+
+\setcounter{tocdepth}{1}
+\pagestyle{plain}
 
 \begin{document}
 
 \begin{titlepage}
-    % Dibujo del marco perimetral idéntico al PDF original
-    \begin{tikzpicture}[remember picture, overlay]
-        \draw[line width=1.2pt, color=itbablue]
-            ($(current page.north west) + (1.2cm,-1.2cm)$)
-            rectangle
-            ($(current page.south east) + (-1.2cm,1.2cm)$);
-        \draw[line width=0.5pt, color=itbablue]
-            ($(current page.north west) + (1.3cm,-1.3cm)$)
-            rectangle
-            ($(current page.south east) + (-1.3cm,1.3cm)$);
-    \end{tikzpicture}
-
-    \vspace*{-0.2cm}
-
-    % Encabezado superior: Nombre de la institución a la izquierda y Logo ITBA a la derecha
-    \noindent
-    \begin{minipage}[c]{0.6\textwidth}
-        {\bfseries\large INSTITUTO TECNOLÓGICO\\DE BUENOS AIRES}
-    \end{minipage}%
-    \begin{minipage}[c]{0.4\textwidth}
-        \raggedleft
-        \IfFileExists{logo-itba.png}{%
-            \includegraphics[width=4.2cm]{logo-itba.png}%
-        }{%
-            \framebox{\parbox{3.8cm}{\centering \textbf{ITBA}\\[2pt]\small Logo Institucional}}%
-        }
-    \end{minipage}
-
-    \vfill
-
-    % Título del proyecto centrado
-    \begin{center}
-        {\fontsize{16pt}{24pt}\selectfont \textbf{EFECTO CAUSAL DE LAS MIGRACIONES DE TECNOLOGÍA FRONTEND SOBRE LA EXPERIENCIA DE USUARIO REAL: UN ESTUDIO CUASI-EXPERIMENTAL A GRAN ESCALA SOBRE CORE WEB VITALS}}
-    \end{center}
-
-    \vfill
-
-    % Información del trabajo y de la materia
-    \noindent
-    \begin{minipage}{\textwidth}
-        \setstretch{1.3}
-        \large
-        \textbf{ALUMNO:} Moccagatta, Nicolás (Leg. N.\textsuperscript{o} 106396) \\[0.3cm]
-        \textbf{DIRECTOR DE TESIS:} Salgado Corrado, Ariel Olaf \\[0.3cm]
-        \textbf{CO-DIRECTOR DE TESIS:} Sarraute, Carlos \\[0.3cm]
-        \textbf{TALLER:} Taller de Tesis 1 -- Maestría en Ciencia de Datos \\[0.3cm]
-        \textbf{PROFESORES:} Salgado Corrado, Ariel Olaf; Sarraute, Carlos
-    \end{minipage}
-
-    \vfill
-    \vspace{0.8cm}
-
-    % Pie de la carátula centrado
-    \begin{center}
-        {\large \textbf{BUENOS AIRES}} \\[0.2cm]
-        {\large \textbf{SEGUNDO CUATRIMESTRE, 2026}}
-    \end{center}
-    \vspace*{0.3cm}
+\thispagestyle{empty}
+\vspace*{1.8cm}
+\begin{center}
+{\large Instituto Tecnológico de Buenos Aires}\\[0.45cm]
+{\large Maestría en Ciencia de Datos}\\[2.4cm]
+{\Large Tesis de Maestría}\\[2.6cm]
+{\LARGE Efecto causal de las migraciones\\ de tecnología frontend\\ sobre la experiencia de usuario real\par}
+\vspace{0.9cm}
+{\large Un estudio cuasi-experimental sobre Core Web Vitals}\\[2.8cm]
+{\Large Nicolás Moccagatta}\\[0.35cm]
+{\large Legajo 106396}\\[2.4cm]
+{\large Director: Ariel Olaf Salgado Corrado}\\[0.3cm]
+{\large Co-director: Carlos Sarraute}
+\end{center}
+\vfill
+\begin{flushright}
+{\large Buenos Aires, diciembre de 2026}
+\end{flushright}
+\vspace*{0.6cm}
 \end{titlepage}
 
-\newpage
+\pagenumbering{roman}
+\chapter*{Resumen}
+\addcontentsline{toc}{chapter}{Resumen}
+
+Este trabajo estudia si una migración de tecnología frontend cambia la experiencia de usuario real de un sitio. La tecnología se lee de HTTP Archive, con Wappalyzer como base y la métrica aurora para completar los frameworks que esa detección pierde. La experiencia se lee del percentil 75 de LCP, INP y CLS que publica Chrome UX Report para el mismo dispositivo. El diseño previsto es observacional: un panel de los mismos sitios, adopción en meses distintos, y una estimación del efecto sobre los tratados con el estimador de Callaway y Sant'Anna y un grupo de control emparejado.
+
+Hasta el 2 de diciembre de 2026 están construidas la cohorte fija de 2025 y la detección de los cambios. La estimación causal no está hecha. En esa cohorte, la variación del LCP entre el principio y el final del año se concentra alrededor de cero, tanto en los sitios que cambiaron de tecnología como en los que no.
+
 \tableofcontents
-\newpage
+\clearpage
+\pagenumbering{arabic}
 
 
 
 
-\section{Introducción}
+\chapter{Introducción}
 
-\subsection{Contexto del proyecto}
+\section{Contexto del proyecto}
 
 Cuando un usuario abre un sitio web en su celular o su computadora, la velocidad con la que ese sitio responde condiciona directamente si se queda, si compra, si vuelve. Google intentó estandarizar esa noción difusa de ``velocidad percibida'' en un conjunto de tres métricas llamadas Core Web Vitals: el Largest Contentful Paint (LCP), que mide cuánto tarda en aparecer el elemento visual más grande de la pantalla; el Interaction to Next Paint (INP), que mide qué tan rápido responde la página a una interacción del usuario; y el Cumulative Layout Shift (CLS), que mide cuánto se mueve el contenido de forma inesperada mientras la página carga. Estas tres métricas se recolectan de navegadores Chrome reales, de forma agregada y anónima, y se publican mensualmente en un dataset público llamado Chrome User Experience Report (CrUX). A diferencia de un benchmark de laboratorio, CrUX refleja la experiencia efectiva de miles de millones de visitas reales.
 
@@ -142,7 +85,7 @@ La industria del desarrollo web toma constantemente decisiones de migración ent
 
 Esta pregunta viene madurando desde antes del inicio del taller. En un trabajo de la cursada de la maestría se cruzó, por curiosidad personal, el historial de escucha musical del propio alumno con su actividad de commits en GitHub, para ver si existía alguna relación entre ambos. El análisis se limitó deliberadamente a explorar co-ocurrencia y no a probar causalidad, porque el diseño disponible en ese momento (dos series de tiempo superpuestas) no alcanzaba para más. Ese límite, declarado en su momento, es el punto de partida de este trabajo: acá se dispone de un evento de tratamiento bien definido (la migración tecnológica), un grupo de sitios que no lo recibe, y una batería de métodos pensados específicamente para separar una asociación de un efecto.
 
-\subsection{Justificación del estudio}
+\section{Justificación del estudio}
 
 La justificación de este trabajo parte de tres limitaciones del conocimiento disponible hoy sobre la relación entre tecnología frontend y performance web.
 
@@ -156,58 +99,60 @@ El aporte de este trabajo se ubica exactamente en ese cruce: construir un panel 
 
 Vale mencionar, además, que la elección de este tema responde también a una razón práctica aprendida en trabajos previos de la maestría: los datos de HTTP Archive y de CrUX son completamente públicos y accesibles vía BigQuery, sin necesidad de tramitar autorizaciones institucionales ni de trabajar con datos de personas, a diferencia de otras fuentes (redes sociales) exploradas anteriormente y descartadas por restricciones de acceso.
 
-Buena parte de la ingeniería de datos que requiere este trabajo ya fue practicada, aunque sobre otro dominio, en materias previas de la maestría: la extracción de tablas particionadas por fecha desde un dataset público de BigQuery hacia un esquema dimensional propio, el versionado de atributos que cambian en el tiempo (dimensiones de cambio lento, o SCD) y la corrección de discontinuidades de medición entre sucesivas mediciones de un panel. Lo que no está cubierto por ninguna materia cursada, y constituye el aporte metodológico central de esta tesis, es el armazón de inferencia causal propiamente dicho: el diseño de diferencias en diferencias, el tratamiento de la adopción escalonada y la estimación de heterogeneidad de efectos que se detallan en la Sección \ref{sec:solucion}.
+Buena parte de la ingeniería de datos que requiere este trabajo ya fue practicada, aunque sobre otro dominio, en materias previas de la maestría: la extracción de tablas particionadas por fecha desde un dataset público de BigQuery hacia un esquema dimensional propio, el versionado de atributos que cambian en el tiempo (dimensiones de cambio lento, o SCD) y la corrección de discontinuidades de medición entre sucesivas mediciones de un panel. Lo que no está cubierto por ninguna materia cursada, y constituye el aporte metodológico central de esta tesis, es el armazón de inferencia causal propiamente dicho: el diseño de diferencias en diferencias, el tratamiento de la adopción escalonada y la estimación de heterogeneidad de efectos que se detallan en el Capítulo \ref{sec:solucion}.
 
-\subsection{Alcances del trabajo}
+\section{Alcances del trabajo}
 
 El estudio se circunscribe a un conjunto acotado de pares de migración tecnológica (por ejemplo, jQuery a React, o el abandono de WordPress), elegidos por tener volumen suficiente de casos y una detección estable en Wappalyzer a lo largo del tiempo. La ventana temporal utilizable es aproximadamente 2018-2026, período en el que el corpus de HTTP Archive ya sigue la lista de orígenes de CrUX de forma consistente. La cohorte de sitios elegibles se define de forma point-in-time (según su estado antes del evento de migración), para no introducir sesgo de supervivencia.
 
 El diseño es observacional y cuasi-experimental, no un experimento aleatorizado: se estima el efecto promedio sobre los sitios tratados (ATT, average treatment effect on the treated) y su heterogeneidad, sin pretensión de generalizar a cualquier migración imaginable ni de establecer causalidad en el sentido experimental estricto.
 
-\section{Estado de la cuestión}
+La construcción del panel y la detección de eventos, hasta el 2 de diciembre de 2026, se documentan en el Capítulo \ref{sec:avances}. Ese capítulo es descriptivo: el emparejamiento y la estimación de Callaway y Sant'Anna todavía no se ejecutaron.
+
+\chapter{Estado de la cuestión}
 
 La literatura relevante se ordena en dos bloques. El primero son los antecedentes de dominio, es decir, lo que ya se investigó sobre tecnología web y performance, y se abre en tres líneas: la evidencia industrial que cruza tecnología con Core Web Vitals, la evidencia experimental de laboratorio sobre frameworks frontend y el uso descriptivo de CrUX a gran escala. El segundo bloque son los antecedentes metodológicos: la literatura de inferencia causal sobre datos de panel con tratamiento escalonado, ajena al dominio de performance web pero central para el diseño de este trabajo.
 
-\subsection{Evidencia industrial y de laboratorio}
+\section{Evidencia industrial y de laboratorio}
 
 Una primera línea es la evidencia de tipo industrial sobre tecnología y Core Web Vitals: el Core Web Vitals Technology Report \cite{httparchive2025cwvtech} y el Web Almanac \cite{httparchive2025almanac}, ambos producidos por HTTP Archive, cruzan la tecnología detectada en cada sitio con su desempeño en CrUX. Es la fuente de datos más parecida a la que usa este trabajo, pero su análisis es descriptivo y transversal: compara sitios distintos en un mismo mes, sin seguirlos en el tiempo ni controlar por diferencias previas entre ellos.
 
 Una segunda línea es la literatura sobre frameworks frontend y su desempeño. Tong, Jikson y Gunawan \cite{tong2023comparative} comparan React, Vue y Next.js sobre aplicaciones de referencia construidas específicamente para el estudio, midiendo tiempos de respuesta y el costo de operaciones puntuales sobre el DOM; es evidencia experimental limpia, pero de pequeña escala y sin usuarios reales de por medio. Tulsyan et al. \cite{tulsyan2024impact}, en cambio, no corren un experimento propio: sintetizan literatura existente y casos reportados por la industria sobre el impacto de los frameworks de JavaScript en la performance y la experiencia de usuario, con un aporte panorámico más que cuantitativo. Ninguno de los dos trabajos sigue sitios reales en producción a lo largo del tiempo ni usa datos de usuarios.
 
-\subsection{Uso descriptivo de CrUX y vacío metodológico}
+\section{Uso descriptivo de CrUX y vacío metodológico}
 
 Una tercera línea usa CrUX a gran escala con fines descriptivos. Sengupta et al. \cite{sengupta2023crux} analizan la experiencia de navegación real de los usuarios de CrUX según el dispositivo y el país, mostrando el potencial del dataset para investigación a escala. El trabajo, sin embargo, no estudia tecnología ni migraciones: caracteriza la experiencia de navegación en general.
 
 A esto se suma la revisión sistemática de Ghattas, Odeh y Mora \cite{ghattas2025review}, que sintetiza treinta estudios de alta calidad sobre predicción de performance web publicados entre 2010 y 2024, y concluye que el campo se concentra en modelos de predicción de un puntaje de performance, mayormente sobre sitios de gobierno y educación, con escasa adopción de aprendizaje automático y sin estudios de efectos causales de decisiones de arquitectura.
 
-\subsection{Inferencia causal para datos de panel con tratamiento escalonado}
+\section{Inferencia causal para datos de panel con tratamiento escalonado}
 
 Una cuarta línea, ajena al dominio de performance web pero central para la metodología de este trabajo, es la literatura de inferencia causal sobre datos de panel con tratamiento escalonado (staggered treatment), es decir, cuando distintas unidades reciben un tratamiento (en este caso, la migración) en distintos momentos del tiempo. El diseño clásico de diferencias en diferencias (DiD) se remonta al trabajo de Card y Krueger \cite{cardkrueger1994}, que comparó el empleo en locales de comida rápida de dos estados con distinta política de salario mínimo, antes y después del cambio. Cuando el tratamiento no ocurre en un único momento sino escalonado en el tiempo, como es el caso de las migraciones tecnológicas, el estimador clásico de efectos fijos bidireccionales (TWFE) puede arrojar estimaciones sesgadas, porque termina comparando implícitamente unidades que ya recibieron el tratamiento contra otras que lo recibieron antes, en vez de contra un grupo de control no tratado; este problema fue formalizado por Goodman-Bacon \cite{goodmanbacon2021}. Callaway y Sant'Anna \cite{callawaysantanna2021} proponen un estimador robusto a ese sesgo, que identifica el efecto del tratamiento separadamente para cada cohorte de adopción y cada período, y lo agrega de forma consistente. Para estudiar si el efecto de una migración varía según las características del sitio, existe además una familia de métodos de aprendizaje automático causal, entre los que se destacan los bosques aleatorios causales (causal forests) de Wager y Athey \cite{wagerathey2018}, que permiten estimar el efecto de tratamiento condicional a covariables (CATE) sin imponer una forma funcional arbitraria.
 
 En síntesis, el vacío que aborda este trabajo se ubica en la intersección de estas líneas: existe evidencia industrial transversal sobre tecnología y Core Web Vitals, existe evidencia experimental de laboratorio sobre frameworks, existe uso descriptivo de CrUX a escala y existe un conjunto de métodos causales maduro en econometría aplicada, pero nadie combinó las cuatro cosas para estimar el efecto de las decisiones de arquitectura de software sobre la experiencia real de los usuarios.
 
-\section{Definición del problema}
+\chapter{Definición del problema}
 
-\subsection{Problema general}
+\section{Problema general}
 
 El problema que aborda este trabajo es estimar el efecto causal de las migraciones de tecnología frontend, detectadas en el panel mensual de HTTP Archive, sobre las métricas de experiencia de usuario real publicadas en CrUX, tratando cada migración como un cuasi-experimento y aplicando un diseño de diferencias en diferencias robusto a tratamiento escalonado, con un grupo de control de sitios comparables que no migraron, utilizando exclusivamente datos públicos.
 
 Se distingue de los antecedentes más cercanos en tres aspectos. Respecto del Core Web Vitals Technology Report y el Web Almanac, la diferencia es de diseño: en vez de comparar sitios distintos en un corte del tiempo, este trabajo sigue a los mismos sitios antes y después de un evento de migración. Respecto de los estudios de laboratorio, la diferencia es de escala y de validez externa: en vez de aplicaciones de prueba, se trabaja con el universo de sitios reales que cubre CrUX. Respecto del uso descriptivo de CrUX en la literatura, la diferencia es de objetivo: en vez de caracterizar la experiencia de navegación en general, se aísla el efecto de un tipo específico de decisión, la migración tecnológica.
 
-\subsection{Preguntas de investigación}
+\section{Preguntas de investigación}
 
 ¿Las migraciones desde tecnologías frontend con mayor carga de JavaScript bloqueante hacia frameworks modernos producen una mejora causal y estadísticamente significativa en la experiencia de usuario real (LCP, INP), respecto de la trayectoria que hubieran seguido los mismos sitios de no migrar? ¿Ese efecto es homogéneo entre distintos tipos de migración y niveles de tráfico, o varía sistemáticamente según las características del sitio? ¿En qué medida un estimador clásico de efectos fijos bidireccionales, ampliamente usado en la práctica, sobreestima ese efecto frente a un estimador robusto al sesgo de tratamiento escalonado?
 
-\section{Descripción del set de datos}
+\chapter{Descripción del set de datos}
 \label{sec:dataset}
 
-\subsection{Origen y contexto del dataset}
+\section{Origen y contexto del dataset}
 
 Los datos que sostienen este trabajo son en su totalidad públicos y se acceden vía BigQuery: la tabla de crawls de HTTP Archive (\texttt{httparchive.crawl.pages}), que incluye para cada origen y cada mes la tecnología detectada por Wappalyzer, y la tabla materializada de CrUX por dispositivo (\texttt{chrome-ux-report.materialized.device\_summary}), que incluye para cada origen, cada mes y cada tipo de dispositivo el percentil 75 de LCP, INP y CLS, de modo que cada cliente de HTTP Archive (móvil o escritorio) se cruza con la experiencia de usuario de ese mismo dispositivo. No se trabaja en ningún momento con datos personales: la unidad de análisis es el origen web (el dominio), no el usuario individual.
 
 El uso de ambas fuentes con fines de investigación tiene precedente en la literatura, aunque no en la combinación causal que propone este trabajo. Ruth et al. \cite{ruth2022toppling}, en un estudio publicado en la Internet Measurement Conference de ACM, evaluaron la exactitud de distintos rankings de sitios web y concluyeron que CrUX es, de las fuentes comparadas, la que mejor refleja la popularidad real de un sitio \cite{chromedev2025cruxmethodology}, lo que respalda su uso como dataset de investigación. Beugin et al. \cite{beugin2026lessons} combinaron crawls históricos de HTTP Archive con datos de CrUX para estudiar, de forma longitudinal a lo largo de siete años, la adopción y el abandono de un conjunto de APIs web, en un diseño de datos estructuralmente similar al que se usa en este trabajo, aunque con un objetivo distinto (caracterizar la adopción de una tecnología, no estimar su efecto causal sobre una métrica de resultado).
 
-\subsection{Descripción técnica}
+\section{Descripción técnica}
 
 Un relevamiento inicial contra ambas fuentes (BigQuery, agosto de 2026) confirma la viabilidad del panel, tomando julio de 2026 como mes de referencia común para ambas fuentes. El outcome de CrUX está disponible de forma mensual entre 2017-10 y 2026-07; en julio de 2026 cubre \textbf{18.059.068} origins. HTTP Archive, filtrando únicamente páginas raíz para alinear la granularidad con CrUX, releva \textbf{16.268.243} orígenes ese mismo mes. La cobertura y distribución de calidad de las tres métricas en julio de 2026 son: LCP, 97,3\,\% de cobertura, 70,8\,\% ``Good'' ($\leq$2,5\,s), 19,8\,\% ``Needs Improvement'' (2,5-4\,s), 9,4\,\% ``Poor'' ($>$4\,s); INP, 70,1\,\% de cobertura (menor porque requiere interacciones del usuario), 88,4\,\% Good ($\leq$200\,ms), 9,5\,\% Needs Improvement (200-500\,ms), 2,0\,\% Poor ($>$500\,ms); CLS, 99,4\,\% de cobertura, 87,2\,\% Good ($\leq$0,10), 6,5\,\% Needs Improvement (0,10-0,25), 6,3\,\% Poor ($>$0,25). La Figura \ref{fig:semaforo} resume esa distribución.
 
@@ -294,7 +239,7 @@ El tamaño del panel no crece de forma monótona (Figura \ref{fig:panel}): se id
 \label{fig:panel}
 \end{figure}
 
-\subsection{Chequeo exploratorio sobre dos cortes}
+\section{Chequeo exploratorio sobre dos cortes}
 \label{sec:exploratorio}
 
 Sobre los cortes de junio de 2025 y junio de 2026 se corrió un cálculo exploratorio, previo al trabajo de tesis, para ver si el dato se comporta como el diseño necesita. Para cada par de tecnologías se comparó la variación del p75 de LCP e INP entre junio de 2025 y junio de 2026 en los orígenes que migraron contra la variación en los orígenes que siguieron en la tecnología de origen. La diferencia entre ambas variaciones es un diferencias en diferencias de dos períodos, el caso más simple posible del estimador. Los resultados están en la Tabla \ref{tab:exploratorio}.
@@ -319,7 +264,7 @@ Hay dos razones para no leerlo así, y las dos son argumentos a favor del diseñ
 
 El ejercicio tampoco exige persistencia del cambio durante varios meses, con lo cual una parte de los eventos contados puede ser ruido de detección de Wappalyzer, y no permite verificar tendencias paralelas, porque con un solo período previo no hay tendencia que mirar. Su valor es otro: muestra que el cruce entre las dos fuentes produce grupos de tamaño suficiente, que la variable de resultado se mueve lo bastante como para que haya algo que estimar, y que la respuesta ingenua a la pregunta de investigación difiere de la que arroja un diseño con control adecuado. Ese contraste es, en sí mismo, parte de lo que la tesis se propone documentar.
 
-\section{Hipótesis}
+\chapter{Hipótesis}
 
 \textbf{Hipótesis principal (H1).} Las migraciones desde tecnologías frontend con mayor carga de JavaScript bloqueante hacia frameworks modernos (por ejemplo, de jQuery a React) producen una mejora estadísticamente significativa en el LCP y el INP de los sitios migrados, respecto de la trayectoria que hubieran seguido de no migrar, estimada a partir de un grupo de control emparejado. La evaluación se realiza mediante un diseño de estudio por eventos (event study) alrededor del mes de la migración, y se busca rechazar la hipótesis nula de ausencia de efecto. El chequeo exploratorio de la Sección \ref{sec:exploratorio} apunta en sentido contrario para el par jQuery a React, de modo que la hipótesis se formula sabiendo que el dato crudo no la respalda: parte del trabajo consiste en determinar si esa discrepancia se explica por la falta de emparejamiento y por la confusión entre cohortes de adopción, o si el efecto esperado sencillamente no existe.
 
@@ -327,15 +272,15 @@ El ejercicio tampoco exige persistencia del cambio durante varios meses, con lo 
 
 \textbf{Hipótesis secundaria (H3).} Parte del efecto que arrojaría un estimador clásico de efectos fijos bidireccionales (TWFE) sobre este panel está inflado por el sesgo de comparaciones entre grupos ya tratados que describe Goodman-Bacon \cite{goodmanbacon2021}; se espera que el estimador robusto de Callaway y Sant'Anna \cite{callawaysantanna2021} arroje un efecto de menor magnitud que el estimador clásico, aunque igualmente significativo.
 
-Las variables operativas de estas hipótesis, tecnología detectada y percentil 75 de LCP, INP y CLS, fueron descriptas en la Sección \ref{sec:dataset}.
+Las variables operativas de estas hipótesis, tecnología detectada y percentil 75 de LCP, INP y CLS, fueron descriptas en el Capítulo \ref{sec:dataset}.
 
-\section{Objetivos}
+\chapter{Objetivos}
 
-\subsection{Objetivo General}
+\section{Objetivo General}
 
 Estimar el efecto causal de las migraciones de tecnología frontend sobre las métricas de experiencia de usuario real (Core Web Vitals), a partir de un panel longitudinal público construido con datos de HTTP Archive y CrUX, mediante técnicas de inferencia causal para datos de panel con tratamiento escalonado.
 
-\subsection{Objetivos Específicos}
+\section{Objetivos Específicos}
 
 \begin{enumerate}
     \item \textbf{Construcción del panel:} construir un panel mensual de orígenes web con tecnología detectada y Core Web Vitals asociados, para una ventana temporal de al menos seis años.
@@ -345,7 +290,7 @@ Estimar el efecto causal de las migraciones de tecnología frontend sobre las m�
     \item \textbf{Caracterización de heterogeneidad:} caracterizar cómo varía ese efecto según el tipo de migración y las características del sitio.
 \end{enumerate}
 
-\section{Solución propuesta a desarrollar en la tesis}
+\chapter{Diseño del estudio}
 \label{sec:solucion}
 
 La solución propuesta parte de una premisa simple: cada vez que un sitio cambia de tecnología frontend, ese cambio queda registrado mes a mes en HTTP Archive, y su efecto sobre la experiencia de los usuarios queda registrado mes a mes en CrUX. Cruzando ambas fuentes es posible tratar cada migración como un experimento natural y estimar su efecto con las mismas herramientas que se usan en economía aplicada para evaluar el impacto de una política pública sobre un conjunto de unidades que la reciben en distintos momentos.
@@ -401,7 +346,7 @@ La Figura \ref{fig:diseno} esquematiza el diseño para un sitio tratado y su con
 \label{fig:diseno}
 \end{figure}
 
-\subsection{Metodología}
+\section{Metodología}
 
 \textbf{(a) Construcción del panel.} Se extrae de HTTP Archive, mes a mes, la tecnología detectada para cada origen que además tenga métricas publicadas en CrUX ese mismo mes, separando cliente móvil y de escritorio. Se releva primero el rango de fechas disponible en ambas fuentes y la cobertura del cruce entre ellas, y se define la cohorte de orígenes elegibles de forma point-in-time, según su estado en el mes anterior a cualquier posible migración, para no introducir sesgo de supervivencia.
 
@@ -413,11 +358,144 @@ La Figura \ref{fig:diseno} esquematiza el diseño para un sitio tratado y su con
 
 \textbf{(e) Heterogeneidad de efectos.} Sobre las migraciones con efecto estimado, se ajustan bosques aleatorios causales \cite{wagerathey2018} para estimar el efecto de tratamiento condicional a covariables como el tipo de migración, el nivel de tráfico previo y el país, sin imponer una forma funcional arbitraria a esa heterogeneidad, y se reporta la importancia relativa de cada covariable en explicar las diferencias de efecto.
 
-\subsection{Técnicas / Herramientas}
+\section{Técnicas / Herramientas}
 
 El procesamiento del panel se realiza en BigQuery mediante SQL, dado el volumen de datos involucrado (varios terabytes de crawls mensuales). El análisis posterior se realiza en Python, con pandas y NumPy para la manipulación de datos. El ecosistema de Python para estimadores robustos a heterogeneidad de tratamiento bajo adopción escalonada es todavía más limitado que el de R, por lo que la estimación de Callaway y Sant'Anna se implementa directamente con el paquete \texttt{did} de R, invocado desde el pipeline de Python vía \texttt{rpy2}; el estimador de Sun y Abraham, usado como verificación de robustez, sí tiene una implementación madura en Python (\texttt{pyfixest}, función \texttt{sunab}) y se corre de forma nativa ahí. \texttt{statsmodels} se usa para los modelos de referencia (TWFE) y las pruebas de hipótesis. El emparejamiento del grupo de control se realiza con \texttt{scikit-learn}, usando un modelo de gradient boosting como estimador del puntaje de propensión y búsqueda de vecinos más cercanos sobre ese puntaje. Los bosques aleatorios causales se ajustan con la librería \texttt{econml} o, alternativamente, con \texttt{grf} de R vía \texttt{rpy2}. Para la reproducibilidad se usa control de versiones con Git y semillas aleatorias fijas en cada etapa estocástica del pipeline.
 
-\section{Cronograma de actividades}
+\chapter{Avances al 2 de diciembre de 2026}
+\label{sec:avances}
+
+Hasta esta fecha el trabajo cubre la construcción del panel y la detección de eventos, que son los objetivos específicos 1 y 2, sobre la cohorte fija de 2025. No se estimó todavía el efecto causal. Las cifras de esta sección describen la cohorte, la detección y la variación del LCP. No son un ATT.
+
+\section{Cohorte fija}
+
+El rank de CrUX viene en tramos. Si se conserva solo el top 10.000 de cada mes, un sitio que baja de tramo desaparece del panel aunque siga existiendo: con ese filtro, el 26\,\% de los sitios quedaba los doce meses de 2025. La cohorte de trabajo se fija en las páginas raíz con rank menor o igual a 10.000 en enero de 2025 y se sigue durante todo el año, sin volver a filtrar por rank. El rank de enero proviene de la lista de CrUX de diciembre de 2024, anterior a la ventana.
+
+La cohorte tiene 7.717 sitios en el crawl móvil y 6.390 en el de escritorio. El cliente del crawl y el dispositivo de CrUX van juntos: el p75 de LCP, INP y CLS de cada fila es el del mismo dispositivo. Un mes sin tecnologías detectadas no se trata como abandono. Puede ser un mes sin visita de HTTP Archive o una visita con la lista de Wappalyzer vacía, y las métricas de CrUX se conservan igual.
+
+\section{Detección: Wappalyzer y aurora}
+
+Wappalyzer, en el fork que usa HTTP Archive, es la base de la detección. La métrica \texttt{aurora} de HTTP Archive lee en la página lo que ejecutan React, Next.js, Nuxt, Angular y Svelte. Esos frameworks se consideran presentes si los ve Wappalyzer o aurora. En React, la versión es la de aurora cuando corresponde a \texttt{react-dom}. La de Vue.js se completa con la que usa Nuxt.
+
+La corrección importa. En la cohorte móvil de 2025, los sitio-mes con React pasan de 15.794 a 21.565 al sumar aurora, y la versión de React conocida pasa del 12\,\% al 96\,\%. Parte de la diferencia viene de una pérdida de detección: la regla de React del fork no reconoce \texttt{hydrateRoot}, la API de React 18 que usa, por ejemplo, netflix.com desde octubre de 2025. El registro crudo de cambios, en móvil, cuenta 2.103 sitios con algún cambio una vez incorporada aurora, contra 1.900 con Wappalyzer solo.
+
+El catálogo de trabajo tiene 45 tecnologías frontend en siete familias (React, jQuery, Vue, WordPress, Svelte, Angular y Otros), armadas con la relación \texttt{implies} de Wappalyzer.
+
+\section{Qué cuenta como cambio}
+
+Un cambio, en el registro crudo, es la diferencia entre dos meses observados consecutivos del mismo sitio. Entra o sale una tecnología de la lista, o cambia la versión mayor de una tecnología presente en los dos meses. No se exige persistencia: el registro sirve para ver el dato antes de aplicar la regla de tres meses.
+
+Un cambio es sostenido cuando hay tres meses observados con tecnologías de cada lado, sin otro cambio en el medio. La migración de framework que usa el grafo es un caso más estricto: el framework principal del sitio se sostiene tres meses antes y tres meses después. jQuery solo cuenta como framework principal si el sitio no tiene otro. WordPress no es un framework.
+
+Alrededor de cada cambio se calcula, de forma descriptiva y sin grupo de control, la diferencia entre la mediana del p75 posterior y la mediana del p75 anterior. El lado anterior usa hasta tres meses con tecnologías, sin contar el mes del cambio y sin pasar el cambio previo. El lado posterior usa el mes del cambio y hasta dos meses siguientes, sin llegar al cambio siguiente. Hacen falta al menos dos meses con dato de cada lado. Un valor negativo es una baja de la métrica. Este diferencial sirve para ordenar ejemplos. No es el estimador de la tesis. La Tabla \ref{tab:cambios} resume el registro crudo de 2025 con Wappalyzer y aurora.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Cambios de tecnología frontend en la cohorte fija de 2025, con Wappalyzer y aurora. El registro no exige persistencia.}
+\label{tab:cambios}
+\begin{tabular}{|l|r|r|}
+\hline
+\textbf{} & \textbf{Móvil} & \textbf{Escritorio} \\ \hline
+Sitios de la cohorte & 7.717 & 6.390 \\ \hline
+Sitios con algún cambio & 2.103 & 1.887 \\ \hline
+Con entrada o salida de una tecnología & 1.579 & 1.376 \\ \hline
+Solo con cambio de versión mayor & 524 & 511 \\ \hline
+Cambios de tecnología & 2.784 & 2.433 \\ \hline
+Cambios solo de versión & 909 & 879 \\ \hline
+Cambios en los que sale React & 202 & 184 \\ \hline
+\end{tabular}
+\end{table}
+
+\section{Migraciones entre frameworks}
+
+Sobre ese registro, una migración sostenida va del framework principal anterior al posterior. En 2025 hay 501 migraciones sostenidas en móvil, en 55 pares, y 420 en escritorio, en 54 pares. La Tabla \ref{tab:migraciones} lista los pares de mayor volumen entre los que interesan a las hipótesis. El $\Delta$ de LCP es la mediana, en milisegundos, de la diferencia entre los tres meses posteriores y los tres anteriores. No tiene grupo de control.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Migraciones sostenidas de framework en 2025. $\Delta$LCP es la mediana del p75 posterior menos la del anterior, en milisegundos, sin grupo de control.}
+\label{tab:migraciones}
+\begin{tabular}{|l|r|r|r|r|}
+\hline
+\textbf{Par} & \textbf{Móvil} & \textbf{Escritorio} & \textbf{$\Delta$LCP móvil} & \textbf{$\Delta$LCP escritorio} \\ \hline
+jQuery $\to$ React & 31 & 27 & 0 & $+100$ \\ \hline
+React $\to$ Next.js & 29 & 31 & $-100$ & 0 \\ \hline
+jQuery $\to$ sin framework & 71 & 36 & 0 & $-100$ \\ \hline
+jQuery $\to$ Next.js & 26 & 26 & 0 & $+100$ \\ \hline
+\end{tabular}
+\end{table}
+
+Estos volúmenes no son los del cruce de junio de 2025 contra junio de 2026 de la Sección \ref{sec:exploratorio}. Allá el universo era toda página raíz presente en los dos meses. Acá es la cohorte fija, con persistencia de tres meses y con aurora. El par jQuery a React, el más cercano a la hipótesis principal, no muestra en esta mediana una mejora clara del LCP.
+
+\section{Tecnologías asociadas a cada framework}
+
+En diciembre de 2025 se cruza cada tecnología de Wappalyzer que aparece en al menos 30 sitios con el framework principal del sitio. Una asociación exige lift mayor o igual a 2 y al menos 15 sitios, y se descartan los pares que Wappalyzer infiere por \texttt{implies}. Hay 313 tecnologías elegibles en móvil y 312 en escritorio, y 153 y 113 asociaciones.
+
+La diferencia de LCP de una tecnología se mide de dos maneras, las dos en el mismo mes y sin grupo de control. El $\Delta$ bruto resta la mediana de los sitios sin la tecnología a la de los sitios con ella, en toda la cohorte. El $\Delta$ dentro del framework hace la misma resta dentro de cada framework y promedia según los sitios que tienen la tecnología. De las tecnologías cuyo $\Delta$ bruto es de al menos $+200$\,ms (80 en móvil y 65 en escritorio), 28 y 22 bajan a la mitad o menos cuando la comparación se hace dentro del framework. Una parte de la diferencia bruta viene, entonces, del framework en el que la tecnología aparece, y no de la tecnología por sí sola.
+
+\section{Variación del LCP entre el principio y el final de 2025}
+
+Para comparar sitios con cambio y sitios sin cambio se usa un mismo diferencial, distinto del que rodea a un evento. El $\Delta$ de punta a punta es la mediana del p75 de LCP en los últimos meses con dato menos la mediana en los primeros. Se toman hasta tres meses de cada lado, sin compartir meses, y hacen falta al menos dos de cada lado. Un valor negativo es una baja del LCP entre el principio y el final del año.
+
+Entran 2.089 sitios con cambio y 5.492 sin cambio en móvil, y 1.880 y 4.376 en escritorio. Quedan afuera 136 y 134 sitios de cada cohorte que no tienen dos meses con dato de cada lado. La Figura \ref{fig:hist} muestra la distribución en móvil. La Tabla \ref{tab:variacion} resume los dos clientes.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    ybar,
+    bar width=4.5pt,
+    width=0.92\textwidth, height=6.2cm,
+    ymin=0, ymax=45,
+    ylabel={\% del grupo},
+    ylabel style={font=\small},
+    symbolic x coords={a,b,c,d,e,f,g,h,i,j,k,l,m,n},
+    xtick=data,
+    xticklabels={{$<\!-1{,}5$},{-1{,}5},{-1{,}25},{-1},{-0{,}75},{-0{,}5},{-0{,}25},{0},{0{,}25},{0{,}5},{0{,}75},{1},{1{,}25},{$\geq 1{,}5$}},
+    x tick label style={font=\scriptsize, rotate=45, anchor=north east},
+    y tick label style={font=\scriptsize},
+    axis lines=left,
+    legend style={at={(0.5,-0.48)}, anchor=north, legend columns=2, font=\scriptsize, draw=gray!40},
+]
+\addplot[fill=itbablue, draw=none] coordinates {
+    (a,1.3) (b,1.4) (c,1.3) (d,3.6) (e,3.4) (f,12.9) (g,22.5)
+    (h,34.2) (i,8.2) (j,5.1) (k,2.2) (l,1.5) (m,0.5) (n,1.9)
+};
+\addplot[fill=itbagris, draw=none] coordinates {
+    (a,1.1) (b,0.5) (c,0.7) (d,1.9) (e,2.6) (f,12.3) (g,27.0)
+    (h,38.7) (i,7.2) (j,4.1) (k,1.1) (l,1.1) (m,0.3) (n,1.4)
+};
+\legend{Con cambio, Sin cambio}
+\end{axis}
+\end{tikzpicture}
+\caption{Distribución del $\Delta$ de LCP de punta a punta en la cohorte móvil de 2025. Cada barra interior mide 0,25\,s y el rótulo es su extremo inferior. La primera y la última juntan lo que queda fuera de $[-1{,}5,\,1{,}5)$. Porcentaje de cada grupo.}
+\label{fig:hist}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Variación de punta a punta del p75 de LCP en 2025, en segundos. La mediana es 0\,s en los cuatro grupos salvo en escritorio con cambio, donde es $-0{,}1$\,s.}
+\label{tab:variacion}
+\begin{tabular}{|l|r|r|r|r|}
+\hline
+ & \multicolumn{2}{c|}{\textbf{Móvil}} & \multicolumn{2}{c|}{\textbf{Escritorio}} \\ \hline
+ & \textbf{Con cambio} & \textbf{Sin cambio} & \textbf{Con cambio} & \textbf{Sin cambio} \\ \hline
+Sitios & 2.089 & 5.492 & 1.880 & 4.376 \\ \hline
+$\Delta < -0{,}5$\,s & 11,1\,\% & 6,9\,\% & 7,8\,\% & 5,2\,\% \\ \hline
+$-0{,}25 \leq \Delta < 0{,}25$\,s & 56,7\,\% & 65,6\,\% & 62,6\,\% & 71,0\,\% \\ \hline
+$\Delta \geq 0{,}5$\,s & 11,2\,\% & 8,0\,\% & 7,9\,\% & 6,3\,\% \\ \hline
+\end{tabular}
+\end{table}
+
+Los dos grupos se concentran alrededor de cero. El grupo con cambio tiene una cola algo más ancha: en móvil, el 11,1\,\% baja más de 0,5\,s y el 11,2\,\% sube al menos 0,5\,s, contra el 6,9\,\% y el 8,0\,\% de los sitios sin cambio. La diferencia es descriptiva. No separa el cambio de tecnología de la trayectoria que el sitio hubiera seguido igual, que es lo que tiene que estimar el diseño del Capítulo \ref{sec:solucion}.
+
+\section{Dónde queda el plan}
+
+Las semanas 5 a 16 del cronograma, construcción del panel y detección de eventos, siguen en curso. Quedan por delante la validación manual de una muestra contra Wayback Machine, el grupo de control emparejado, la verificación de tendencias paralelas y la estimación. El registro de esta sección es el insumo de esa estimación, no su resultado.
+
+\chapter{Cronograma de actividades}
 
 El cronograma arranca el 31 de agosto de 2026 y se extiende por cuarenta y ocho semanas. Las etapas están en correlato directo con los objetivos específicos: las semanas 1 a 16 cubren los objetivos 1 y 2 (construcción del panel y detección de migraciones), las semanas 17 a 28 el objetivo 3 (grupo de control y validación de supuestos), las semanas 29 a 38 el objetivo 4 (estimación y robustez) y las semanas 39 a 42 el objetivo 5 (heterogeneidad).
 
@@ -442,10 +520,13 @@ El cronograma arranca el 31 de agosto de 2026 y se extiende por cuarenta y ocho 
 \vspace{0.2cm}
 \noindent El bloque de las semanas 17 a 24 abarca ocho semanas de calendario para una carga de trabajo de aproximadamente cuatro, porque cae sobre el receso de verano; el margen sobrante actúa además como amortiguador para el resto del plan. La estimación asume una dedicación sostenida de entre quince y veinte horas semanales.
 
-\section{Limitaciones}
+\chapter{Limitaciones}
 
 CrUX solo publica métricas de orígenes con tráfico de Chrome suficiente, lo que excluye a los sitios de baja audiencia y deja la muestra compuesta mayormente por sitios de mediana o alta audiencia. La detección de tecnología de Wappalyzer no es perfecta: algunas tecnologías muestran un patrón de adopción y abandono simultáneo mes a mes (lo que sugiere ruido de detección más que cambios reales), mientras que otras son mucho más estables; esto se releva empíricamente antes de elegir los pares de migración a estudiar. La migración de tecnología no es un evento aleatorio: los sitios que deciden migrar pueden diferir sistemáticamente de los que no lo hacen, lo que se aborda con matching sobre covariables previas al evento y con la verificación del supuesto de tendencias paralelas, aunque esto reduce el riesgo sin eliminarlo del todo. Por último, las reglas de detección de Wappalyzer cambiaron a lo largo de los años, por lo que un cambio de tecnología detectado puede en algunos casos reflejar un cambio en las reglas y no una migración real del sitio; esto se mitiga exigiendo persistencia del cambio durante varios meses consecutivos y validando manualmente una muestra de casos.
 
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{Bibliografía}
 \bibliographystyle{unsrt}
 \bibliography{bibliografia}
 
