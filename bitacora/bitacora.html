@@ -411,7 +411,7 @@
           <tr><td class="n">43–48</td><td class="mono">21/06–30/07/2027</td><td>Redacción final de la tesis y preparación de la defensa</td><td>Tesis finalizada</td></tr>
         </tbody>
       </table></div>
-      <div class="nota">Verde: cerrado · amarillo: en curso (construcción del panel y detección de eventos van en paralelo) · rayado: adicional al plan. Cronograma del documento escrito (<code>TP Latex/Project/main.tex</code>).</div>
+      <div class="nota">Verde: cerrado · amarillo: en curso (construcción del panel y detección de eventos van en paralelo) · rayado: adicional al plan. Cronograma del documento escrito.</div>
     </section>
 
     <!-- ============================== ENTREGA 6 ============================== -->
@@ -634,7 +634,7 @@
           <div class="seg-btn" id="e6h-cliente"><button data-v="mobile" class="on">Móvil</button><button data-v="desktop">Escritorio</button></div>
           <span class="contador" id="e6h-contador"></span>
         </div>
-        <div class="red-wrap"><svg id="e6h-svg" class="hist-svg" viewBox="0 0 920 320" role="img" aria-label="Histograma de la variación de LCP con y sin cambio de tecnología"></svg></div>
+        <div class="red-wrap"><svg id="e6h-svg" class="hist-svg" viewBox="0 0 920 352" role="img" aria-label="Histograma de la variación de LCP con y sin cambio de tecnología"></svg></div>
       </div>
       <div class="leyenda">
         <span><span class="sw" style="background:#22d3ee"></span>Con cambio</span>
@@ -2825,11 +2825,8 @@ serieLcp("e6b-", true);
     if (ms >= MAX) return NB - 1;
     return 1 + Math.floor((ms - MIN) / PASO);
   }
-  function fmtS(ms) {
-    const a = Math.abs(ms);
-    return num(ms / 1000, a % 1000 === 0 ? 0 : a % 500 === 0 ? 1 : 2);
-  }
-  const rango = i => i === 0 ? `< ${fmtS(MIN)} s` : i === NB - 1 ? `≥ ${fmtS(MAX)} s` : `${fmtS(MIN + (i - 1) * PASO)} a ${fmtS(MIN + i * PASO)} s`;
+  const fmtEje = ms => num(ms / 1000, 2);
+  const rango = i => i === 0 ? `< ${fmtEje(MIN)} s` : i === NB - 1 ? `≥ ${fmtEje(MAX)} s` : `${fmtEje(MIN + (i - 1) * PASO)} a ${fmtEje(MIN + i * PASO)} s`;
   const contar = deltas => { const n = Array(NB).fill(0); deltas.forEach(d => n[binDe(d)]++); return n; };
   function conCambio(cliente) {
     return DATOS.cambios_frontend_aurora[cliente].sitios.flatMap(s => {
@@ -2869,7 +2866,7 @@ serieLcp("e6b-", true);
     const pct = cuentas.map((c, k) => c.map(v => totales[k] ? v / totales[k] * 100 : 0));
     const pico = Math.max(10, ...pct.flat());
     const paso = pasoLindo(pico), yMax = Math.ceil(pico / paso) * paso;
-    const W = 920, H = 320, m = { l: 46, r: 14, t: 18, b: 42 };
+    const W = 920, H = 352, m = { l: 46, r: 14, t: 18, b: 72 };
     const iw = W - m.l - m.r, ih = H - m.t - m.b, y = v => m.t + ih - v / yMax * ih;
     const ticks = Math.round(yMax / paso), gw = iw / NB, bw = series.length === 1 ? gw * 0.62 : gw * 0.34;
     let s = `<text x="${m.l}" y="13" font-size="12" font-weight="700" fill="#9aabc9" font-family="Manrope">% del grupo</text>`;
@@ -2878,16 +2875,25 @@ serieLcp("e6b-", true);
       s += `<line x1="${m.l}" x2="${W - m.r}" y1="${y(v)}" y2="${y(v)}" stroke="#1f2c4a"/>` +
         `<text x="${m.l - 8}" y="${y(v) + 4}" text-anchor="end" font-size="11" fill="#6f80a3" font-family="JetBrains Mono">${num(v, 0)}</text>`;
     }
-    s += `<line x1="${m.l}" x2="${W - m.r}" y1="${m.t + ih}" y2="${m.t + ih}" stroke="#263657"/>`;
+    const base = m.t + ih;
+    s += `<line x1="${m.l}" x2="${W - m.r}" y1="${base}" y2="${base}" stroke="#263657"/>`;
+    for (let i = 0; i <= NB; i++) {
+      const x = m.l + i * gw;
+      s += `<line x1="${x}" x2="${x}" y1="${base}" y2="${base + 5}" stroke="#3d4f73"/>`;
+    }
     for (let i = 0; i < NB; i++) {
       const x0 = m.l + i * gw + (gw - bw * series.length) / 2;
       series.forEach((se, k) => {
         const h = pct[k][i] / yMax * ih;
         s += `<rect class="barra" data-bin="${i}" data-k="${k}" x="${x0 + k * bw}" y="${y(pct[k][i])}" width="${bw - 2}" height="${Math.max(h, pct[k][i] ? 1 : 0)}" fill="${se.color}" rx="1"/>`;
       });
-      const marca = i === 0 || i === NB - 1 || (MIN + (i - 1) * PASO) % 500 === 0;
-      if (marca) s += `<text x="${m.l + (i + 0.5) * gw}" y="${H - 16}" text-anchor="middle" font-size="10" fill="#6f80a3" font-family="JetBrains Mono">${i === 0 ? "<" + fmtS(MIN) : i === NB - 1 ? "≥" + fmtS(MAX) : fmtS(MIN + (i - 1) * PASO)}</text>`;
+      const cx = m.l + (i + 0.5) * gw;
+      const etiqueta = i === 0 ? `&lt; ${fmtEje(MIN)} s`
+        : i === NB - 1 ? `≥ ${fmtEje(MAX)} s`
+        : `<tspan x="${cx}" dy="0">${fmtEje(MIN + (i - 1) * PASO)}</tspan><tspan x="${cx}" dy="11">a ${fmtEje(MIN + i * PASO)}</tspan>`;
+      s += `<text x="${cx}" y="${base + (i === 0 || i === NB - 1 ? 28 : 18)}" text-anchor="middle" font-size="9" fill="#6f80a3" font-family="JetBrains Mono">${etiqueta}</text>`;
     }
+    s += `<text x="${m.l + iw / 2}" y="${base + 52}" text-anchor="middle" font-size="11" fill="#9aabc9" font-family="Manrope">variación del LCP, en segundos</text>`;
     el.innerHTML = s;
     el.querySelectorAll("rect.barra").forEach(r => {
       r.addEventListener("mousemove", e => {
