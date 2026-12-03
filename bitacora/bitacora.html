@@ -329,6 +329,7 @@
 
   .lcp-serie{ display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 12px; align-items: start; }
   .lcp-lista{ max-height: 468px; overflow: auto; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); padding: 6px; }
+  .lcp-lista .todos{ display: grid; grid-template-columns: 16px 10px minmax(0, 1fr); gap: 8px; align-items: center; position: sticky; top: -6px; z-index: 1; margin: -6px -6px 4px; padding: 8px 6px 7px; background: var(--surface); border-bottom: 1px solid var(--border); font-size: 13px; color: var(--text-secondary); cursor: pointer; }
   .lcp-lista .vacio{ padding: 8px; color: var(--text-muted); font-size: 13px; }
   .lcp-lista .li{ display: grid; grid-template-columns: 16px 10px minmax(0, 1fr); gap: 8px; align-items: start; padding: 5px 6px; border-radius: 6px; cursor: pointer; color: var(--text-secondary); }
   .lcp-lista .li:hover, .lcp-lista .li.on{ background: var(--surface-2); color: var(--text-primary); }
@@ -341,9 +342,6 @@
   .lcp-svg.foco path.serie:not(.on), .lcp-svg.foco circle.marca:not(.on), .lcp-svg.foco line.marca:not(.on){ opacity: .12; }
   .lcp-svg.foco line.marca.on{ opacity: 1; }
   .lcp-svg path.serie.on{ stroke-width: 3; }
-  .hist-svg rect.barra.on{ stroke: var(--text-primary); stroke-width: 1.5; }
-  #e6c-hist rect.barra{ cursor: pointer; }
-
   @media (max-width: 900px){
     .layout{ grid-template-columns: 1fr; }
     nav.indice{ position: sticky; top: 0; height: auto; z-index: 20; border-right: 0; border-bottom: 1px solid var(--border); padding: 10px 16px; display: flex; gap: 4px; overflow-x: auto; white-space: nowrap; }
@@ -585,16 +583,37 @@
       <h4>Cómo se lee</h4>
       <ul>
         <li>Eje horizontal: meses de 2025. Eje vertical: p75 de LCP en segundos, del mismo dispositivo.</li>
-        <li>Al pasar el cursor, el valor de cada sitio en ese mes. La línea más cercana queda al frente.</li>
-        <li>La casilla de la lista saca esa línea de los dos gráficos y el eje se ajusta a las que quedan.</li>
+        <li>Al pasar el cursor sobre una línea, el valor de ese sitio en ese mes. Esa línea queda al frente.</li>
+        <li>La casilla de cada sitio saca esa línea. Todos las marca o desmarca juntas, y el eje se ajusta a las que quedan.</li>
         <li>El Δ de la lista es el de la grilla. Un valor negativo es una mejora.</li>
       </ul>
 
       <h3 id="e6-lcp-base" data-nav="LCP respecto del inicio">LCP respecto del inicio</h3>
-      <div class="sec-meta">los mismos sitios y filtros que el gráfico de arriba</div>
+      <div class="sec-meta">cohorte fija top 10k, ene–dic 2025 · p75 de CrUX · filtros propios</div>
       <p>Cada línea divide el p75 de LCP de ese mes por el del primer mes con dato. Una subida del mismo porcentaje ocupa lo mismo en un sitio rápido y en uno lento.</p>
       <div class="ancho">
-        <div class="red-wrap"><svg id="e6s-svg-base" class="lcp-svg" viewBox="0 0 920 420" role="img" aria-label="LCP de cada sitio dividido por el LCP del primer mes con dato"></svg></div>
+        <div class="controles">
+          <div class="seg-btn" id="e6b-c-cliente"><button data-v="mobile" class="on">Móvil</button><button data-v="desktop">Escritorio</button></div>
+          <label>Buscar <input type="search" id="e6b-c-buscar" placeholder="dominio"></label>
+          <details class="multi" id="e6b-c-tec">
+            <summary>Tecnologías presentes <span id="e6b-c-tec-n"></span></summary>
+            <div class="multi-panel">
+              <input type="search" id="e6b-c-tec-buscar" placeholder="filtrar la lista">
+              <div class="multi-lista" id="e6b-c-tec-lista"></div>
+            </div>
+          </details>
+          <span class="chips" id="e6b-c-tec-chips"></span>
+          <label>Tipo <select id="e6b-c-tipo"><option value="todos">Todos los cambios</option><option value="tecnologia">Entra o sale una tecnología</option><option value="version">Solo cambio de versión</option></select></label>
+          <label><input type="checkbox" id="e6b-c-sostenidos"> Solo cambios sostenidos</label>
+          <label>Orden <select id="e6b-c-orden"><option value="rank">Rank de enero</option><option value="cambios">Más cambios</option><option value="alfa">Alfabético</option>
+            <optgroup label="Métrica alrededor del cambio"><option value="lcp-mejora">Mayor mejora de LCP</option><option value="lcp-empeora">Mayor empeoramiento de LCP</option><option value="inp-mejora">Mayor mejora de INP</option><option value="inp-empeora">Mayor empeoramiento de INP</option><option value="cls-mejora">Mayor mejora de CLS</option><option value="cls-empeora">Mayor empeoramiento de CLS</option></optgroup></select></label>
+          <label>En el gráfico <select id="e6b-c-n"><option value="6">6</option><option value="8" selected>8</option><option value="12">12</option><option value="20">20</option></select></label>
+          <span class="contador" id="e6b-c-contador"></span>
+        </div>
+        <div class="lcp-serie">
+          <div class="red-wrap"><svg id="e6b-svg" class="lcp-svg" viewBox="0 0 920 420" role="img" aria-label="LCP de cada sitio dividido por el LCP del primer mes con dato"></svg></div>
+          <div class="lcp-lista" id="e6b-lista"></div>
+        </div>
       </div>
       <div class="leyenda">
         <span><span class="ln" style="background:var(--accent)"></span>1 = LCP del primer mes con dato</span>
@@ -604,7 +623,7 @@
       <ul>
         <li>LCP₀ es el p75 del primer mes de 2025 con dato de ese sitio.</li>
         <li>Por encima de 1 el LCP subió respecto del inicio. Por debajo, bajó.</li>
-        <li>Las casillas y los filtros son los del gráfico de arriba.</li>
+        <li>Los filtros, el orden y las casillas son de este gráfico.</li>
       </ul>
 
       <h3 id="e6-hist-lcp" data-nav="Variación de LCP">Variación de LCP, con y sin cambio</h3>
@@ -632,32 +651,10 @@
       <h4>Sitios</h4>
       <ul class="datos" id="e6h-nota"></ul>
 
-      <h3 id="e6-cierre-lcp" data-nav="Cambio y serie de LCP">Cambio de tecnología y serie de LCP</h3>
-      <div class="sec-meta">los sitios con cambio del histograma de arriba</div>
-      <p>El histograma de los sitios que cambiaron de tecnología, y la serie de LCP de los sitios del tramo elegido.</p>
-      <div class="ancho">
-        <div class="controles">
-          <div class="seg-btn" id="e6c-cliente"><button data-v="mobile" class="on">Móvil</button><button data-v="desktop">Escritorio</button></div>
-          <label>En el gráfico <select id="e6c-n"><option value="6">6</option><option value="8" selected>8</option><option value="12">12</option><option value="20">20</option></select></label>
-          <span class="contador" id="e6c-contador"></span>
-        </div>
-        <div class="red-wrap"><svg id="e6c-hist" class="hist-svg" viewBox="0 0 920 240" role="img" aria-label="Histograma de la variación de LCP de los sitios con cambio"></svg></div>
-        <div class="lcp-serie">
-          <div class="red-wrap"><svg id="e6c-serie" class="lcp-svg" viewBox="0 0 920 420" role="img" aria-label="Serie de LCP de los sitios del tramo elegido"></svg></div>
-          <div class="lcp-lista" id="e6c-lista"></div>
-        </div>
-      </div>
-      <div class="leyenda">
-        <span><span class="ln" style="background:#eef2fb"></span>Mediana del tramo</span>
-        <span><span class="ln" style="background:var(--good)"></span>Bueno ≤ 2,5 s</span>
-        <span><span class="ln" style="background:var(--crit)"></span>Malo &gt; 4 s</span>
-        <span>La línea vertical marca el mes con cambio de tecnología</span>
-      </div>
-      <h4>Cómo se lee</h4>
+      <h3 id="e6-tesis" data-nav="Tesis" data-pdf="../TP%20Latex/Project/main.pdf">Tesis</h3>
+      <p>El documento escrito, hasta el 2 de diciembre de 2026.</p>
       <ul>
-        <li>Los tramos son los del histograma de arriba, solo con los sitios que cambiaron.</li>
-        <li>Al elegir una barra se dibuja la serie de LCP de esos sitios. La línea blanca es la mediana de todos los del tramo.</li>
-        <li>Si no entran todos, se dibujan los de mayor |Δ|.</li>
+        <li><a href="../TP%20Latex/Project/main.pdf" target="_blank" rel="noopener">Abrir el PDF</a></li>
       </ul>
     </section>
 
@@ -2546,8 +2543,8 @@ cambiosPorSitio({ pref: "e6-", fuente: "aurora", selector: false, comparar: fals
 
 // ---------- Entrega 6: LCP en el tiempo ----------
 // Mismos filtros que la grilla: un sitio entra si cumple con alguna de las dos fuentes.
-(function serieLcp() {
-  const $ = id => document.getElementById("e6s-" + id);
+function serieLcp(pref, esBase) {
+  const $ = id => document.getElementById(pref + id);
   const FUENTES = { wappalyzer: DATOS.cambios_frontend, aurora: DATOS.cambios_frontend_aurora };
   const C = DATOS.cambios_frontend;
   const COLORES = ["#22d3ee", "#f59e0b", "#3987e5", "#f43f5e", "#a3e635", "#e879f9", "#fb923c", "#2dd4bf", "#818cf8", "#facc15", "#34d399", "#fb7185", "#38bdf8", "#f97316", "#c084fc", "#4ade80", "#fbbf24", "#67e8f9", "#f472b6", "#a78bfa"];
@@ -2662,7 +2659,7 @@ cambiosPorSitio({ pref: "e6-", fuente: "aurora", selector: false, comparar: fals
     top = filtrados.slice(0, n);
     const extra = f => f.clave ? `${f.metrica.toUpperCase()} ${fmtDelta(f.metrica, f.clave.valor)} · ${MESES_CORTOS[f.clave.mes]}${f.clave.fuentes.includes("aurora") ? "" : " · con Wappalyzer"}`
       : orden === "cambios" ? `${maxCambios(f.idx)} cambios` : tramo(f.s.rank_enero);
-    lista.innerHTML = top.length ? top.map((f, i) =>
+    lista.innerHTML = top.length ? `<label class="todos"><input type="checkbox" checked><span></span><span>Todos</span></label>` + top.map((f, i) =>
       `<label class="li" data-i="${i}"><input type="checkbox" checked><i style="background:${COLORES[i]}"></i><span><span class="dom">${esc(dominio(f.s))}</span><span class="extra">${esc(extra(f))}</span></span></label>`).join("")
       : `<div class="vacio">Ningún sitio pasa el filtro.</div>`;
     $("c-contador").textContent = `${num(top.length)} en el gráfico · ${num(filtrados.length)} de ${num(D.sitios.length)} sitios`;
@@ -2672,12 +2669,9 @@ cambiosPorSitio({ pref: "e6-", fuente: "aurora", selector: false, comparar: fals
   function activos() {
     return new Set([...lista.querySelectorAll(".li")].filter(li => li.querySelector("input").checked).map(li => li.dataset.i));
   }
-  const graficos = () => [svg, $("svg-base")];
   function ponerFoco(i) {
-    graficos().forEach(el => {
-      el.classList.toggle("foco", i != null);
-      el.querySelectorAll("[data-i]").forEach(n => n.classList.toggle("on", n.dataset.i === i));
-    });
+    svg.classList.toggle("foco", i != null);
+    svg.querySelectorAll("[data-i]").forEach(n => n.classList.toggle("on", n.dataset.i === i));
     lista.querySelectorAll(".li").forEach(el => el.classList.toggle("on", el.dataset.i === i));
   }
   function pintar() {
@@ -2694,8 +2688,7 @@ cambiosPorSitio({ pref: "e6-", fuente: "aurora", selector: false, comparar: fals
         cambios: new Set(Object.values(FUENTES).flatMap(F => F[cliente].sitios[f.idx].cambios.map(c => c.mes))),
       };
     });
-    dibujar(svg, series, false);
-    dibujar($("svg-base"), series, true);
+    dibujar(svg, series, esBase);
   }
   function dibujar(el, series, esBase) {
     const val = se => esBase ? se.ratio : se.valores;
@@ -2767,21 +2760,20 @@ cambiosPorSitio({ pref: "e6-", fuente: "aurora", selector: false, comparar: fals
         if (dy < dist) { dist = dy; cercano = se.i; }
       });
       ponerFoco(cercano);
-      const filas = series.filter(se => se.on).slice().sort((a, b) => (val(a)[i] ?? 99) - (val(b)[i] ?? 99));
-      mostrarTip(e, `<div class="t">${etiquetas[i]} 2025 · ${CLIENTE_ES[cliente].toLowerCase()}</div>` + filas.map(se => {
-        const cambio = cambioEn(se.idx, i);
-        const texto = esBase
-          ? (val(se)[i] == null ? "sin dato" : num(val(se)[i], 2) + " × · " + num(se.valores[i], 1) + " s")
-          : (val(se)[i] == null ? "sin dato" : num(val(se)[i], 1) + " s");
-        return `<div${se.i === cercano ? ` style="color:${se.color}"` : ""}><span style="display:inline-block;width:10px;height:2px;background:${se.color};vertical-align:3px;margin-right:6px"></span>${esc(se.nombre)}: <b>${texto}</b>${cambio ? `<div class="m">${esc(cambio)}</div>` : ""}</div>`;
-      }).join(""));
+      if (cercano == null) { ocultarTip(); return; }
+      const se = series.find(s => s.i === cercano);
+      const cambio = cambioEn(se.idx, i);
+      const texto = esBase
+        ? num(val(se)[i], 2) + " × · " + num(se.valores[i], 1) + " s"
+        : num(val(se)[i], 1) + " s";
+      mostrarTip(e, `<div class="t" style="color:${se.color}">${esc(se.nombre)}</div><div>${etiquetas[i]} 2025 · ${CLIENTE_ES[cliente].toLowerCase()}: <b>${texto}</b></div>${cambio ? `<div class="m">${esc(cambio)}</div>` : ""}`);
     });
     hit.addEventListener("mouseleave", () => { ponerFoco(null); ocultarTip(); });
   }
 
-  document.querySelectorAll("#e6s-c-cliente button").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll("#" + pref + "c-cliente button").forEach(b => b.addEventListener("click", () => {
     cliente = b.dataset.v;
-    document.querySelectorAll("#e6s-c-cliente button").forEach(x => x.classList.toggle("on", x === b));
+    document.querySelectorAll("#" + pref + "c-cliente button").forEach(x => x.classList.toggle("on", x === b));
     dibujarOpciones(); filtrar();
   }));
   ["c-buscar", "c-tipo", "c-orden", "c-n"].forEach(id => $(id).addEventListener("input", filtrar));
@@ -2799,18 +2791,27 @@ cambiosPorSitio({ pref: "e6-", fuente: "aurora", selector: false, comparar: fals
     dibujarOpciones(); dibujarChips(); filtrar();
   });
   document.addEventListener("click", e => { const panel = $("c-tec"); if (panel.open && !panel.contains(e.target)) panel.open = false; });
-  lista.addEventListener("change", e => { if (e.target.type === "checkbox") pintar(); });
+  lista.addEventListener("change", e => {
+    if (e.target.type !== "checkbox") return;
+    const cajas = [...lista.querySelectorAll(".li input")];
+    if (e.target.closest(".todos")) cajas.forEach(c => { c.checked = e.target.checked; });
+    const n = cajas.filter(c => c.checked).length;
+    const todos = lista.querySelector(".todos input");
+    if (todos) { todos.checked = n === cajas.length; todos.indeterminate = n > 0 && n < cajas.length; }
+    pintar();
+  });
   lista.addEventListener("mouseover", e => { const li = e.target.closest(".li"); ponerFoco(li ? li.dataset.i : null); });
   lista.addEventListener("mouseleave", () => ponerFoco(null));
   dibujarOpciones();
   filtrar();
-})();
+}
+serieLcp("e6s-", false);
+serieLcp("e6b-", true);
 
 // ---------- Entrega 6: histogramas de variación de LCP ----------
 // Misma regla que analisis/variacion_lcp.py: mediana de los últimos meses con dato menos la de los primeros.
 (function histogramasLcp() {
   const PASO = 250, MIN = -1500, MAX = 1500, NB = (MAX - MIN) / PASO + 2;
-  const COLORES = ["#22d3ee", "#f59e0b", "#3987e5", "#f43f5e", "#a3e635", "#e879f9", "#fb923c", "#2dd4bf", "#818cf8", "#facc15", "#34d399", "#fb7185", "#38bdf8", "#f97316", "#c084fc", "#4ade80", "#fbbf24", "#67e8f9", "#f472b6", "#a78bfa"];
   const CON = "#22d3ee", SIN = "#f59e0b";
   const mediana = vs => { const o = [...vs].sort((a, b) => a - b), j = o.length >> 1; return o.length % 2 ? o[j] : (o[j - 1] + o[j]) / 2; };
   function deltaMs(meses) {
@@ -2830,9 +2831,6 @@ cambiosPorSitio({ pref: "e6-", fuente: "aurora", selector: false, comparar: fals
   }
   const rango = i => i === 0 ? `< ${fmtS(MIN)} s` : i === NB - 1 ? `≥ ${fmtS(MAX)} s` : `${fmtS(MIN + (i - 1) * PASO)} a ${fmtS(MIN + i * PASO)} s`;
   const contar = deltas => { const n = Array(NB).fill(0); deltas.forEach(d => n[binDe(d)]++); return n; };
-  const signo = v => v > 0 ? "+" : v < 0 ? "−" : "±";
-  const fmtDelta = v => signo(v) + num(Math.abs(v) / 1000, 1) + " s";
-  const dominio = s => s.origin.replace(/^https?:\/\//, "");
   function conCambio(cliente) {
     return DATOS.cambios_frontend_aurora[cliente].sitios.flatMap(s => {
       if (!s.cambios.length) return [];
@@ -2865,109 +2863,13 @@ cambiosPorSitio({ pref: "e6-", fuente: "aurora", selector: false, comparar: fals
     pintarComparacion();
   }));
 
-  let clienteC = "mobile", bin = null, tramo = [];
-  const lista = document.getElementById("e6c-lista"), serie = document.getElementById("e6c-serie");
-  function delTramo() { return conCambio(clienteC).filter(f => binDe(f.delta) === bin).sort((a, b) => Math.abs(b.delta) - Math.abs(a.delta) || (a.s.rank_enero ?? 1e9) - (b.s.rank_enero ?? 1e9)); }
-  function pintarCierre() {
-    const g = conCambio(clienteC);
-    if (bin == null) bin = contar(g.map(f => f.delta)).reduce((m, v, i, arr) => v > arr[m] ? i : m, 0);
-    tramo = delTramo();
-    const el = document.getElementById("e6c-hist");
-    histograma(el, [{ nombre: "Con cambio", color: CON, deltas: g.map(f => f.delta) }], { elegido: bin });
-    el.querySelectorAll("rect.barra").forEach(r => r.addEventListener("click", () => { bin = +r.dataset.bin; pintarCierre(); }));
-    const n = +document.getElementById("e6c-n").value;
-    const mostrados = tramo.slice(0, n);
-    lista.innerHTML = tramo.length ? `<div class="li" data-i="m"><span></span><i style="background:#eef2fb"></i><span><span class="dom">Mediana del tramo</span><span class="extra">${num(tramo.length)} sitios</span></span></div>` +
-      mostrados.map((f, i) => `<label class="li" data-i="${i}"><input type="checkbox" checked><i style="background:${COLORES[i % COLORES.length]}"></i><span><span class="dom">${esc(dominio(f.s))}</span><span class="extra">Δ ${fmtDelta(f.delta)}</span></span></label>`).join("")
-      : `<div class="vacio">Ningún sitio en este tramo.</div>`;
-    document.getElementById("e6c-contador").textContent = `${rango(bin)} · ${num(Math.min(n, tramo.length))} de ${num(tramo.length)} en el gráfico`;
-    pintarSerie();
-  }
-  function activos() { return new Set([...lista.querySelectorAll(".li")].filter(li => !li.querySelector("input") || li.querySelector("input").checked).map(li => li.dataset.i)); }
-  function ponerFoco(i) {
-    serie.classList.toggle("foco", i != null);
-    serie.querySelectorAll("[data-i]").forEach(n => n.classList.toggle("on", n.dataset.i === i));
-    lista.querySelectorAll(".li").forEach(el => el.classList.toggle("on", el.dataset.i === i));
-  }
-  function pintarSerie() {
-    const on = activos();
-    lista.querySelectorAll("label.li").forEach(li => li.classList.toggle("off", !on.has(li.dataset.i)));
-    const n = +document.getElementById("e6c-n").value;
-    const mostrados = tramo.slice(0, n).map((f, i) => ({
-      i: String(i), nombre: dominio(f.s), color: COLORES[i % COLORES.length], on: on.has(String(i)),
-      valores: f.s.meses.map(m => m[1] == null ? null : m[1] / 1000),
-      cambios: f.s.cambios.map(c => c.mes),
-    })).filter(se => se.on);
-    const med = Array.from({ length: 12 }, (_, i) => {
-      const vs = tramo.map(f => f.s.meses[i][1]).filter(v => v != null);
-      return vs.length ? mediana(vs) / 1000 : null;
-    });
-    const usados = [...med, ...mostrados.flatMap(se => se.valores)].filter(v => v != null);
-    const pico = usados.length ? Math.max(...usados) : 4;
-    const tope = Math.max(4.5, pico * 1.08), paso = pasoLindo(tope);
-    const yMax = Math.round(Math.ceil(tope / paso) * paso * 1000) / 1000;
-    const W = 920, H = 420, mg = { l: 48, r: 46, t: 26, b: 32 };
-    const iw = W - mg.l - mg.r, ih = H - mg.t - mg.b;
-    const x = i => mg.l + i * iw / 11;
-    const y = v => mg.t + ih - v / yMax * ih;
-    const ticks = Math.round(yMax / paso);
-    let s = `<text x="${mg.l}" y="16" font-size="12" font-weight="700" fill="#9aabc9" font-family="Manrope">LCP (s)</text>`;
-    for (let k = 0; k <= ticks; k++) {
-      const v = Math.round(paso * k * 1000) / 1000;
-      s += `<line x1="${mg.l}" x2="${W - mg.r}" y1="${y(v)}" y2="${y(v)}" stroke="#1f2c4a"/>` +
-        `<text x="${mg.l - 8}" y="${y(v) + 4}" text-anchor="end" font-size="11" fill="#6f80a3" font-family="JetBrains Mono">${num(v, Number.isInteger(v) ? 0 : 1)}</text>`;
-    }
-    [[2.5, "#0ca30c", "2,5 s"], [4, "#d03b3b", "4 s"]].forEach(([v, color, t]) => {
-      s += `<line x1="${mg.l}" x2="${W - mg.r}" y1="${y(v)}" y2="${y(v)}" stroke="${color}" stroke-dasharray="4 4" stroke-width="1.2" opacity=".85"/>` +
-        `<text x="${W - mg.r + 6}" y="${y(v) + 4}" font-size="10.5" fill="${color}" font-family="JetBrains Mono">${t}</text>`;
-    });
-    MESES_CORTOS.forEach((e, i) => { s += `<text x="${x(i)}" y="${H - 10}" text-anchor="middle" font-size="11" fill="#6f80a3" font-family="JetBrains Mono">${e}</text>`; });
-    s += `<line x1="${mg.l}" x2="${W - mg.r}" y1="${mg.t + ih}" y2="${mg.t + ih}" stroke="#263657"/>`;
-    if (!tramo.length) s += `<text x="${W / 2}" y="${H / 2}" text-anchor="middle" fill="#6f80a3" font-size="13" font-family="Manrope">Ningún sitio en este tramo.</text>`;
-    mostrados.forEach(se => se.cambios.forEach(i => { s += `<line class="marca" data-i="${se.i}" x1="${x(i).toFixed(1)}" x2="${x(i).toFixed(1)}" y1="${mg.t}" y2="${(mg.t + ih).toFixed(1)}" stroke="${se.color}"/>`; }));
-    const camino = (valores, id, color, ancho) => {
-      let d = "", abierto = false;
-      valores.forEach((v, i) => { if (v == null) { abierto = false; return; } d += (abierto ? "L" : "M") + x(i).toFixed(1) + " " + y(v).toFixed(1) + " "; abierto = true; });
-      return `<path class="serie" data-i="${id}" d="${d}" fill="none" stroke="${color}" stroke-width="${ancho}" stroke-linejoin="round" stroke-linecap="round"/>`;
-    };
-    mostrados.forEach(se => { s += camino(se.valores, se.i, se.color, 2); });
-    if (tramo.length) s += camino(med, "m", "#eef2fb", 2.75);
-    s += `<rect class="hit" x="${mg.l}" y="${mg.t}" width="${iw}" height="${ih}" fill="transparent"/>`;
-    serie.innerHTML = s;
-    serie.classList.remove("foco");
-    const hit = serie.querySelector(".hit");
-    hit.addEventListener("mousemove", e => {
-      const p = serie.createSVGPoint(); p.x = e.clientX; p.y = e.clientY;
-      const q = p.matrixTransform(serie.getScreenCTM().inverse());
-      const i = Math.max(0, Math.min(11, Math.round((q.x - mg.l) / (iw / 11))));
-      let cercano = null, dist = 18;
-      mostrados.forEach(se => { if (se.valores[i] == null) return; const dy = Math.abs(q.y - y(se.valores[i])); if (dy < dist) { dist = dy; cercano = se.i; } });
-      if (med[i] != null && Math.abs(q.y - y(med[i])) < dist) cercano = "m";
-      ponerFoco(cercano);
-      const filas = [...mostrados.map(se => ({ ...se, v: se.valores[i] })), { i: "m", nombre: "Mediana del tramo", color: "#eef2fb", v: med[i] }];
-      filas.sort((a, b) => (a.v ?? 99) - (b.v ?? 99));
-      mostrarTip(e, `<div class="t">${MESES_CORTOS[i]} 2025 · ${CLIENTE_ES[clienteC].toLowerCase()}</div>` + filas.map(se =>
-        `<div${se.i === cercano ? ` style="color:${se.color}"` : ""}><span style="display:inline-block;width:10px;height:2px;background:${se.color};vertical-align:3px;margin-right:6px"></span>${esc(se.nombre)}: <b>${se.v == null ? "sin dato" : num(se.v, 1) + " s"}</b></div>`).join(""));
-    });
-    hit.addEventListener("mouseleave", () => { ponerFoco(null); ocultarTip(); });
-  }
-  document.querySelectorAll("#e6c-cliente button").forEach(b => b.addEventListener("click", () => {
-    clienteC = b.dataset.v; bin = null;
-    document.querySelectorAll("#e6c-cliente button").forEach(x => x.classList.toggle("on", x === b));
-    pintarCierre();
-  }));
-  document.getElementById("e6c-n").addEventListener("input", pintarCierre);
-  lista.addEventListener("change", e => { if (e.target.type === "checkbox") pintarSerie(); });
-  lista.addEventListener("mouseover", e => { const li = e.target.closest(".li"); ponerFoco(li ? li.dataset.i : null); });
-  lista.addEventListener("mouseleave", () => ponerFoco(null));
-
-  function histograma(el, series, opt = {}) {
+  function histograma(el, series) {
     const cuentas = series.map(se => contar(se.deltas));
     const totales = cuentas.map(c => c.reduce((a, b) => a + b, 0));
     const pct = cuentas.map((c, k) => c.map(v => totales[k] ? v / totales[k] * 100 : 0));
     const pico = Math.max(10, ...pct.flat());
     const paso = pasoLindo(pico), yMax = Math.ceil(pico / paso) * paso;
-    const W = 920, H = el === document.getElementById("e6c-hist") ? 240 : 320, m = { l: 46, r: 14, t: 18, b: 42 };
+    const W = 920, H = 320, m = { l: 46, r: 14, t: 18, b: 42 };
     const iw = W - m.l - m.r, ih = H - m.t - m.b, y = v => m.t + ih - v / yMax * ih;
     const ticks = Math.round(yMax / paso), gw = iw / NB, bw = series.length === 1 ? gw * 0.62 : gw * 0.34;
     let s = `<text x="${m.l}" y="13" font-size="12" font-weight="700" fill="#9aabc9" font-family="Manrope">% del grupo</text>`;
@@ -2981,7 +2883,7 @@ cambiosPorSitio({ pref: "e6-", fuente: "aurora", selector: false, comparar: fals
       const x0 = m.l + i * gw + (gw - bw * series.length) / 2;
       series.forEach((se, k) => {
         const h = pct[k][i] / yMax * ih;
-        s += `<rect class="barra${opt.elegido === i ? " on" : ""}" data-bin="${i}" data-k="${k}" x="${x0 + k * bw}" y="${y(pct[k][i])}" width="${bw - 2}" height="${Math.max(h, pct[k][i] ? 1 : 0)}" fill="${se.color}" rx="1"/>`;
+        s += `<rect class="barra" data-bin="${i}" data-k="${k}" x="${x0 + k * bw}" y="${y(pct[k][i])}" width="${bw - 2}" height="${Math.max(h, pct[k][i] ? 1 : 0)}" fill="${se.color}" rx="1"/>`;
       });
       const marca = i === 0 || i === NB - 1 || (MIN + (i - 1) * PASO) % 500 === 0;
       if (marca) s += `<text x="${m.l + (i + 0.5) * gw}" y="${H - 16}" text-anchor="middle" font-size="10" fill="#6f80a3" font-family="JetBrains Mono">${i === 0 ? "<" + fmtS(MIN) : i === NB - 1 ? "≥" + fmtS(MAX) : fmtS(MIN + (i - 1) * PASO)}</text>`;
@@ -2998,14 +2900,15 @@ cambiosPorSitio({ pref: "e6-", fuente: "aurora", selector: false, comparar: fals
   }
 
   pintarComparacion();
-  pintarCierre();
 })();
 
 // ---------- Índice: estado actual, entregas (de la más reciente a la primera) y anexos ----------
 (function indice() {
   const fecha = iso => iso ? iso.split("-").reverse().join("/") : "XX/XX";
   const secciones = [...document.querySelectorAll("main section")];
-  const subs = s => [...s.querySelectorAll("h3[data-nav]")].map(h => `<a class="sub" href="#${h.id}">${esc(h.dataset.nav)}</a>`).join("");
+  const subs = s => [...s.querySelectorAll("h3[data-nav]")].map(h => h.dataset.pdf
+    ? `<a class="sub" href="${esc(h.dataset.pdf)}" target="_blank" rel="noopener">${esc(h.dataset.nav)}</a>`
+    : `<a class="sub" href="#${h.id}">${esc(h.dataset.nav)}</a>`).join("");
   let html = "", anexos = false;
   secciones.forEach(s => {
     if (s.classList.contains("entrega")) {
@@ -3044,11 +2947,14 @@ cambiosPorSitio({ pref: "e6-", fuente: "aurora", selector: false, comparar: fals
 (function paginas() {
   const secciones = [...document.querySelectorAll("main section")];
   const links = [...document.querySelectorAll("nav.indice a")];
-  const destinoDe = l => document.getElementById(l.getAttribute("href").slice(1));
+  const destinoDe = l => {
+    const href = l.getAttribute("href") || "";
+    return href.startsWith("#") ? document.getElementById(href.slice(1)) : null;
+  };
   let pagina = null;
   const marcar = () => {
     const limite = innerHeight * 0.25;
-    const subsDeLaPagina = links.filter(l => l.classList.contains("sub") && pagina.contains(destinoDe(l)));
+    const subsDeLaPagina = links.filter(l => { const d = destinoDe(l); return l.classList.contains("sub") && d && pagina.contains(d); });
     const subActual = subsDeLaPagina.filter(l => destinoDe(l).getBoundingClientRect().top <= limite).pop();
     links.forEach(l => l.classList.toggle("activo", l === subActual || destinoDe(l) === pagina));
   };
