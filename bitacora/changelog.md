@@ -2,6 +2,8 @@
 
 Un ítem por avance, con su fecha. "Trabajo desde la entrega anterior" sale de acá: se agrega el ítem en la entrega que corresponde y después se corre `analisis/.venv/bin/python bitacora/armar_bitacora.py`. No se redacta esa lista en el HTML. En la página el orden es cronológico descendente: lo aplica `armar_bitacora.py`, aunque acá queden anotados en otro orden.
 
+## Entrega 7
+
 ## Entrega 6
 
 - **03/12/2026.** El documento escrito pasa al formato de una tesis (`TP Latex/Project/main.tex`), sin cronograma y con una hoja en blanco después de la carátula.
