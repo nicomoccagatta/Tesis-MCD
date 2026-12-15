@@ -4,6 +4,16 @@ Un ítem por avance, con su fecha. "Trabajo desde la entrega anterior" sale de a
 
 ## Entrega 6
 
+- **03/12/2026.** El documento escrito pasa al formato de una tesis (`TP Latex/Project/main.tex`), sin cronograma y con una hoja en blanco después de la carátula.
+- **03/12/2026.** El LCP respecto del inicio tiene sus propios filtros y su propia lista, y la entrega abre el PDF de la tesis en otra pestaña.
+- **03/12/2026.** El histograma de variación de LCP nombra el intervalo de cada barra, en segundos.
+- **02/12/2026.** La entrega 6 compara la variación de LCP con y sin cambio de tecnología, y muestra la serie del tramo elegido.
+- **02/12/2026.** Los gráficos de LCP marcan con una línea vertical el mes de cada cambio de tecnología.
+- **02/12/2026.** La entrega 6 compara el LCP de cada sitio con el de su primer mes.
+- **02/12/2026.** La entrega 6 muestra el LCP de cada sitio a lo largo de 2025, con los filtros de la grilla.
+- **02/12/2026.** La grilla de cambios queda fija en Wappalyzer + aurora, con el mismo alto que la de la entrega 5, y la tabla de cambios nombra la columna Framework.
+- **02/12/2026.** La tabla de tecnologías tiene alto fijo y columnas ordenables, y las secciones de la entrega 5 quedan plegadas.
+
 ## Entrega 5
 
 - **19/11/2026.** ΔLCP de cada tecnología del grafo en toda la cohorte y dentro de cada framework (`analisis/grafo_tecnologias.py`), para ver cuánto de la diferencia de LCP viene del framework.
