@@ -3,8 +3,9 @@
 Para cada sitio y cada par de meses consecutivos con p75 de LCP en ambos:
 Δ = LCP(mes t) − LCP(mes t−1). Hasta 11 Δ por sitio (ene→feb … nov→dic).
 
-Con cambio = el sitio tiene al menos un cambio en Wappalyzer + aurora en 2025; todos sus
-Δ mes a mes van a ese grupo. Sin cambio = el resto de la cohorte fija.
+Con cambio = el sitio tiene al menos un cambio en Wappalyzer + aurora en 2025.
+La salida guarda un registro por sitio (origin, con_cambio, deltas) para filtrar en la
+bitácora por transición (ej. jQuery 3 → React 18).
 
 Uso: analisis/.venv/bin/python analisis/delta_lcp_mensual.py
 """
@@ -44,40 +45,35 @@ for cliente, panel in PANELES.items():
     cambios = json.loads((SALIDAS / f"cambios_frontend_{cliente}_aurora.json").read_text())
     con_cambio = {sitio["origin"] for sitio in cambios["sitios"] if sitio["cambios"]}
 
-    todos, deltas_con, deltas_sin = [], [], []
-    sitios_con, sitios_sin, sitios_sin_par = 0, 0, 0
+    sitios, sitios_sin_par = [], 0
     for origin in origenes:
         deltas = deltas_mes_a_mes(por_origen.get(origin, [None] * 12))
         if not deltas:
             sitios_sin_par += 1
             continue
-        todos.extend(deltas)
-        if origin in con_cambio:
-            deltas_con.extend(deltas)
-            sitios_con += 1
-        else:
-            deltas_sin.extend(deltas)
-            sitios_sin += 1
+        sitios.append({
+            "origin": origin,
+            "con_cambio": origin in con_cambio,
+            "deltas": deltas,
+        })
 
     salida[cliente] = {
         "cohorte": len(origenes),
-        "sitios_con_cambio": sitios_con,
-        "sitios_sin_cambio": sitios_sin,
         "sitios_sin_par": sitios_sin_par,
-        "todos": todos,
-        "con_cambio": deltas_con,
-        "sin_cambio": deltas_sin,
+        "sitios": sitios,
     }
 
 SALIDA.write_text(json.dumps(salida, ensure_ascii=False, separators=(",", ":")))
 for cliente, datos in salida.items():
+    n_con = sum(1 for s in datos["sitios"] if s["con_cambio"])
+    n_sin = len(datos["sitios"]) - n_con
+    n_delta = sum(len(s["deltas"]) for s in datos["sitios"])
     print(
         cliente,
         "cohorte", datos["cohorte"],
-        "Δ", len(datos["todos"]),
-        "con", len(datos["con_cambio"]),
-        "sin", len(datos["sin_cambio"]),
-        "sitios_con", datos["sitios_con_cambio"],
-        "sitios_sin", datos["sitios_sin_cambio"],
+        "sitios", len(datos["sitios"]),
+        "Δ", n_delta,
+        "con", n_con,
+        "sin", n_sin,
         "sin_par", datos["sitios_sin_par"],
     )
