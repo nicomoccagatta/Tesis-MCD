@@ -426,8 +426,9 @@
       <details class="trabajo">
         <summary>Trabajo desde la entrega anterior</summary>
         <ul>
+        <li><b>16/12/2026.</b> «Δ alrededor del cambio» tiene su propio set de filtros de cambio (Tipo, Sale → Entra).</li>
         <li><b>16/12/2026.</b> Los histogramas de Δ LCP de la entrega 7 fijan el eje vertical en 0–100 %.</li>
-        <li><b>16/12/2026.</b> «Sitios del filtro» y «Filtro frente a sin cambio» tienen cada uno su propio set de filtros; «Δ alrededor del cambio» usa el del primero.</li>
+        <li><b>16/12/2026.</b> «Sitios del filtro» y «Filtro frente a sin cambio» tienen cada uno su propio set de filtros.</li>
         <li><b>16/12/2026.</b> Los histogramas de Δ LCP filtran también por tipo de cambio (entra/sale tecnología, o solo versión).</li>
         <li><b>16/12/2026.</b> Histograma de Δ LCP solo alrededor del cambio (mes del cambio y hasta 2 siguientes; x = 1 por defecto), con los mismos filtros Sale → Entra.</li>
         <li><b>16/12/2026.</b> Los histogramas de Δ LCP marcan el 0 con una línea vertical punteada.</li>
@@ -471,7 +472,7 @@
       </div>
       <div class="leyenda">
         <span><span class="sw" style="background:#22d3ee"></span>Δ mes a mes</span>
-        <span>Porcentaje de los Δ. Cada tramo mide 0,25 s. Estos filtros también aplican a «Δ alrededor del cambio».</span>
+        <span>Porcentaje de los Δ. Cada tramo mide 0,25 s.</span>
       </div>
 
       <h4 id="e7d-titulo-cmp">Con cambio y sin cambio</h4>
@@ -500,8 +501,21 @@
       </div>
 
       <h4 id="e7d-titulo-ventana">Δ alrededor del cambio</h4>
-      <p>Solo los Δ del mes del cambio y de los meses siguientes. El mes anterior entra como base del primer Δ. Usa los filtros de «Todos los sitios» / «Sitios del filtro».</p>
+      <p>Solo los Δ del mes del cambio y de los meses siguientes. El mes anterior entra como base del primer Δ. Tiene sus propios filtros de cambio.</p>
       <div class="ancho">
+        <div class="controles" id="e7d-ventana-filtros">
+          <label>Tipo <select id="e7d-ventana-tipo">
+            <option value="todos">Todos los cambios</option>
+            <option value="tecnologia">Entra o sale una tecnología</option>
+            <option value="version">Solo cambio de versión</option>
+          </select></label>
+          <label>Sale <select id="e7d-ventana-sale-tec"><option value="">Cualquiera</option></select></label>
+          <label>Versión <select id="e7d-ventana-sale-ver"><option value="">Cualquiera</option></select></label>
+          <label>Entra <select id="e7d-ventana-entra-tec"><option value="">Cualquiera</option></select></label>
+          <label>Versión <select id="e7d-ventana-entra-ver"><option value="">Cualquiera</option></select></label>
+          <button type="button" id="e7d-ventana-limpiar" class="btn-texto">Limpiar</button>
+        </div>
+        <div class="leyenda" id="e7d-ventana-atajos" style="margin-top:2px"></div>
         <div class="controles">
           <label>Meses desde el cambio <span class="seg-btn" id="e7d-ventana-x"><button data-v="1" class="on">1</button><button data-v="2">2</button><button data-v="3">3</button></span></label>
           <span class="contador" id="e7d-ventana-contador"></span>
@@ -517,11 +531,11 @@
       <ul>
         <li>Δ = p75 de LCP del mes − p75 del mes anterior. Hace falta dato en los dos meses.</li>
         <li>Un valor negativo es una baja del LCP respecto del mes previo.</li>
-        <li>El primer gráfico y «Δ alrededor del cambio» comparten un set de filtros. El de comparación con sin cambio tiene el suyo.</li>
+        <li>Cada gráfico tiene su propio set de filtros (Tipo, Sale → Entra y versión).</li>
         <li>Sin filtro en la comparación: con cambio = al menos un cambio en 2025. Con filtro: cian = sitios del filtro; ámbar = sin ningún cambio.</li>
         <li>Tipo: «Entra o sale una tecnología» o «Solo cambio de versión» (sin entrada ni salida de tecnología).</li>
         <li>La versión es la mayor detectada el mes previo (Sale) o el mes del cambio (Entra). «Cualquiera» no exige versión.</li>
-        <li>«Δ alrededor del cambio»: para cada cambio que pasa el filtro del primer gráfico, entran los Δ cuyo mes final es el del cambio o uno de los x−1 meses siguientes (x de 1 a 3).</li>
+        <li>«Δ alrededor del cambio»: para cada cambio que pasa su filtro, entran los Δ cuyo mes final es el del cambio o uno de los x−1 meses siguientes (x de 1 a 3).</li>
         <li>La primera barra junta lo que queda por debajo de −1,5 s y la última lo que queda desde 1,5 s.</li>
       </ul>
       <h4>Sitios y Δ</h4>
@@ -3071,7 +3085,7 @@ serieLcp("e6b-", true);
 
   let cliente = "mobile", ventanaX = 1;
   const cat = { mobile: catalogoTransiciones("mobile"), desktop: catalogoTransiciones("desktop") };
-  const PREFIJOS = ["e7d-sitios", "e7d-cmp"];
+  const PREFIJOS = ["e7d-sitios", "e7d-cmp", "e7d-ventana"];
 
   function filtroDe(prefijo) {
     return {
@@ -3142,7 +3156,8 @@ serieLcp("e6b-", true);
   function refrescarTodos() { PREFIJOS.forEach(refrescarSelects); }
 
   function pintar() {
-    const fSitios = filtroDe("e7d-sitios"), fCmp = filtroDe("e7d-cmp"), panel = D[cliente];
+    const fSitios = filtroDe("e7d-sitios"), fCmp = filtroDe("e7d-cmp"), fVent = filtroDe("e7d-ventana");
+    const panel = D[cliente];
     const deltas = xs => xs.flatMap(s => s.deltas);
     const sin = panel.sitios.filter(s => !s.con_cambio);
     const matchSitios = origenesDelFiltro(cliente, fSitios);
@@ -3153,7 +3168,7 @@ serieLcp("e6b-", true);
     const con = hayFiltro(fCmp)
       ? panel.sitios.filter(s => matchCmp.has(s.origin))
       : panel.sitios.filter(s => s.con_cambio);
-    const etSitios = etiquetaDe(fSitios), etCmp = etiquetaDe(fCmp);
+    const etSitios = etiquetaDe(fSitios), etCmp = etiquetaDe(fCmp), etVent = etiquetaDe(fVent);
 
     $("e7d-titulo-todos").textContent = etSitios ? "Sitios del filtro" : "Todos los sitios";
     $("e7d-titulo-cmp").textContent = etCmp ? "Filtro frente a sin cambio" : "Con cambio y sin cambio";
@@ -3168,8 +3183,8 @@ serieLcp("e6b-", true);
       { nombre: etCmp || "Con cambio", color: CON, deltas: deltas(con) },
       { nombre: "Sin cambio", color: SIN, deltas: deltas(sin) },
     ]);
-    const vent = deltasVentana(cliente, fSitios, ventanaX);
-    histograma($("e7d-ventana-svg"), [{ nombre: "Ventana", color: TODOS, deltas: vent.deltas }]);
+    const vent = deltasVentana(cliente, fVent, ventanaX);
+    histograma($("e7d-ventana-svg"), [{ nombre: etVent || "Ventana", color: TODOS, deltas: vent.deltas }]);
     $("e7d-ventana-contador").textContent = `${num(vent.cambios)} cambios · ${num(vent.deltas.length)} Δ · x = ${ventanaX}`;
     $("e7d-sitios-contador").textContent = etSitios
       ? `${num(activos.length)} sitios · ${num(deltas(activos).length)} Δ`
@@ -3184,7 +3199,7 @@ serieLcp("e6b-", true);
       const dCon = p.sitios.filter(s => s.con_cambio).reduce((a, s) => a + s.deltas.length, 0);
       const dSin = p.sitios.filter(s => !s.con_cambio).reduce((a, s) => a + s.deltas.length, 0);
       const mSitios = origenesDelFiltro(c, fSitios), mCmp = origenesDelFiltro(c, fCmp);
-      const v = deltasVentana(c, fSitios, ventanaX);
+      const v = deltasVentana(c, fVent, ventanaX);
       const extraSitios = mSitios ? ` · sitios ${num(mSitios.size)}` : "";
       const extraCmp = mCmp ? ` · cmp ${num(mCmp.size)}` : "";
       return `<li><b>${CLIENTE_ES[c]}.</b> ${num(deltas(p.sitios).length)} Δ · ${num(nCon)} con cambio (${num(dCon)} Δ) · ${num(nSin)} sin cambio (${num(dSin)} Δ) · ${num(p.sitios_sin_par)} sin par${extraSitios}${extraCmp} · ventana x=${ventanaX}: ${num(v.cambios)} cambios, ${num(v.deltas.length)} Δ.</li>`;
