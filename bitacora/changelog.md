@@ -4,6 +4,7 @@ Un ítem por avance, con su fecha. "Trabajo desde la entrega anterior" sale de a
 
 ## Entrega 7
 
+- **16/12/2026.** En Δ LCP mes a mes, las líneas horizontales separan bloques de gráfico y no los filtros ni los atajos.
 - **16/12/2026.** «Δ alrededor del cambio» tiene su propio set de filtros de cambio (Tipo, Sale → Entra).
 - **16/12/2026.** Los histogramas de Δ LCP de la entrega 7 fijan el eje vertical en 0–100 %.
 - **16/12/2026.** «Sitios del filtro» y «Filtro frente a sin cambio» tienen cada uno su propio set de filtros.
