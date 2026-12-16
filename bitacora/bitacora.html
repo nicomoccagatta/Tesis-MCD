@@ -230,8 +230,6 @@
   .seg-btn button{ background: var(--surface); color: var(--text-secondary); border: 0; padding: 6px 12px; font: 600 13px var(--font-display); cursor: pointer; }
   .seg-btn button.on{ background: var(--accent); color: #0b1222; }
   .contador{ font-family: var(--font-mono); font-size: 12px; color: var(--text-muted); margin-left: auto; }
-  .filtros-acciones{ margin-left: auto; display: flex; align-items: center; gap: 10px; }
-  .filtros-acciones .contador{ margin-left: 0; white-space: nowrap; }
   .btn-texto{ background: none; border: 1px solid var(--border); color: var(--text-secondary); border-radius: 7px; padding: 6px 12px; font: 600 13px var(--font-display); cursor: pointer; }
   .btn-texto:hover{ color: var(--text-primary); border-color: var(--accent); }
   .atajo{ background: var(--surface); border: 1px solid var(--border); color: var(--text-secondary); border-radius: 999px; padding: 3px 10px; font: 600 12px var(--font-display); cursor: pointer; }
@@ -472,12 +470,10 @@
           <label>Versión <select id="e7d-sitios-sale-ver"><option value="">Cualquiera</option></select></label>
           <label>Entra <select id="e7d-sitios-entra-tec"><option value="">Cualquiera</option></select></label>
           <label>Versión <select id="e7d-sitios-entra-ver"><option value="">Cualquiera</option></select></label>
-          <div class="filtros-acciones">
-            <span class="contador" id="e7d-sitios-contador"></span>
-            <button type="button" id="e7d-sitios-limpiar" class="btn-texto">Limpiar</button>
-          </div>
+          <button type="button" id="e7d-sitios-limpiar" class="btn-texto" style="margin-left:auto">Limpiar</button>
         </div>
         <div class="leyenda" id="e7d-sitios-atajos" style="margin-top:2px"></div>
+        <div class="contador" id="e7d-sitios-contador" style="text-align:right;margin:0 0 6px"></div>
         <div class="red-wrap"><svg id="e7d-todos-svg" class="hist-svg" viewBox="0 0 920 352" role="img" aria-label="Histograma del Δ LCP mes a mes"></svg></div>
       </div>
       <div class="leyenda">
@@ -498,12 +494,10 @@
           <label>Versión <select id="e7d-cmp-sale-ver"><option value="">Cualquiera</option></select></label>
           <label>Entra <select id="e7d-cmp-entra-tec"><option value="">Cualquiera</option></select></label>
           <label>Versión <select id="e7d-cmp-entra-ver"><option value="">Cualquiera</option></select></label>
-          <div class="filtros-acciones">
-            <span class="contador" id="e7d-cmp-contador"></span>
-            <button type="button" id="e7d-cmp-limpiar" class="btn-texto">Limpiar</button>
-          </div>
+          <button type="button" id="e7d-cmp-limpiar" class="btn-texto" style="margin-left:auto">Limpiar</button>
         </div>
         <div class="leyenda" id="e7d-cmp-atajos" style="margin-top:2px"></div>
+        <div class="contador" id="e7d-cmp-contador" style="text-align:right;margin:0 0 6px"></div>
         <div class="red-wrap"><svg id="e7d-cmp-svg" class="hist-svg" viewBox="0 0 920 352" role="img" aria-label="Histograma del Δ LCP mes a mes, comparación"></svg></div>
       </div>
       <div class="leyenda">
