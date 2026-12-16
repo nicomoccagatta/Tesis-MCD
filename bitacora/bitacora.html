@@ -426,6 +426,7 @@
       <details class="trabajo">
         <summary>Trabajo desde la entrega anterior</summary>
         <ul>
+        <li><b>16/12/2026.</b> Histograma de Δ LCP solo alrededor del cambio (mes del cambio y hasta 2 siguientes; x = 1 por defecto), con los mismos filtros Sale → Entra.</li>
         <li><b>16/12/2026.</b> Los histogramas de Δ LCP marcan el 0 con una línea vertical punteada.</li>
         <li><b>16/12/2026.</b> Los histogramas de Δ LCP mes a mes filtran por cambio Sale → Entra, con versión mayor (ej. jQuery 3 → React 18), y comparan esos sitios con los que no cambiaron.</li>
         <li><b>16/12/2026.</b> Histogramas del Δ LCP mes a mes (<code>analisis/delta_lcp_mensual.py</code>): todos los sitios de la cohorte, y sitios con cambio de tecnología frente a sin cambio.</li>
@@ -475,12 +476,28 @@
         <span><span class="sw" style="background:#f59e0b"></span><span id="e7d-ley-sin">Sin cambio</span></span>
         <span>Porcentaje de cada grupo. Cada tramo mide 0,25 s.</span>
       </div>
+
+      <h4 id="e7d-titulo-ventana">Δ alrededor del cambio</h4>
+      <p>Solo los Δ del mes del cambio y de los meses siguientes. El mes anterior entra como base del primer Δ. Los filtros Sale → Entra son los de arriba.</p>
+      <div class="ancho">
+        <div class="controles">
+          <label>Meses desde el cambio <span class="seg-btn" id="e7d-ventana-x"><button data-v="1" class="on">1</button><button data-v="2">2</button><button data-v="3">3</button></span></label>
+          <span class="contador" id="e7d-ventana-contador"></span>
+        </div>
+        <div class="red-wrap"><svg id="e7d-ventana-svg" class="hist-svg" viewBox="0 0 920 352" role="img" aria-label="Histograma del Δ LCP alrededor del cambio"></svg></div>
+      </div>
+      <div class="leyenda">
+        <span><span class="sw" style="background:#22d3ee"></span>Δ en la ventana</span>
+        <span>Con x = 1 solo el Δ del mes del cambio. Con x = 2 o 3 se suman los Δ de los meses siguientes.</span>
+      </div>
+
       <h4>Cómo se lee</h4>
       <ul>
         <li>Δ = p75 de LCP del mes − p75 del mes anterior. Hace falta dato en los dos meses.</li>
         <li>Un valor negativo es una baja del LCP respecto del mes previo.</li>
         <li>Sin filtro: con cambio = al menos un cambio en Wappalyzer + aurora en 2025. Con filtro Sale → Entra: el grupo cian son los sitios que tuvieron ese cambio; el ámbar, los que no cambiaron nada.</li>
         <li>La versión es la mayor detectada el mes previo (Sale) o el mes del cambio (Entra). «Cualquiera» no exige versión.</li>
+        <li>«Δ alrededor del cambio»: para cada cambio que pasa el filtro, entran los Δ cuyo mes final es el del cambio o uno de los x−1 meses siguientes (x de 1 a 3).</li>
         <li>La primera barra junta lo que queda por debajo de −1,5 s y la última lo que queda desde 1,5 s.</li>
       </ul>
       <h4>Sitios y Δ</h4>
@@ -3023,7 +3040,7 @@ serieLcp("e6b-", true);
     return { techs, versiones, atajos };
   }
 
-  let cliente = "mobile";
+  let cliente = "mobile", ventanaX = 1;
   const cat = { mobile: catalogoTransiciones("mobile"), desktop: catalogoTransiciones("desktop") };
 
   function filtroActual() {
@@ -3033,6 +3050,24 @@ serieLcp("e6b-", true);
       entraTec: $("e7d-entra-tec").value,
       entraVer: $("e7d-entra-ver").value,
     };
+  }
+  function lcpMes(meses, i) {
+    return meses[i] && meses[i][1] != null ? meses[i][1] : null;
+  }
+  function deltasVentana(cliente, f, x) {
+    const panel = C[cliente], out = [], cambios = [];
+    for (const s of panel.sitios) {
+      for (const ch of s.cambios) {
+        if (hayFiltro(f) && !cambioCoincide(ch, s.meses, panel.estados, f.saleTec, f.saleVer, f.entraTec, f.entraVer)) continue;
+        cambios.push(ch);
+        for (let t = ch.mes; t < ch.mes + x && t < 12; t++) {
+          const a = lcpMes(s.meses, t - 1), b = lcpMes(s.meses, t);
+          if (a == null || b == null) continue;
+          out.push(b - a);
+        }
+      }
+    }
+    return { deltas: out, cambios: cambios.length };
   }
   function hayFiltro(f) { return !!(f.saleTec || f.entraTec); }
   function llenarSelect(el, opts, valor) {
@@ -3087,6 +3122,9 @@ serieLcp("e6b-", true);
       { nombre: etiquetaFiltro || "Con cambio", color: CON, deltas: deltas(con) },
       { nombre: "Sin cambio", color: SIN, deltas: deltas(sin) },
     ]);
+    const vent = deltasVentana(cliente, f, ventanaX);
+    histograma($("e7d-ventana-svg"), [{ nombre: "Ventana", color: TODOS, deltas: vent.deltas }]);
+    $("e7d-ventana-contador").textContent = `${num(vent.cambios)} cambios · ${num(vent.deltas.length)} Δ · x = ${ventanaX}`;
     $("e7d-contador").textContent = etiquetaFiltro
       ? `${num(activos.length)} sitios · ${num(deltas(activos).length)} Δ`
       : `${num(deltas(panel.sitios).length)} Δ · ${num(panel.sitios.length)} sitios`;
@@ -3098,8 +3136,9 @@ serieLcp("e6b-", true);
       const dSin = p.sitios.filter(s => !s.con_cambio).reduce((a, s) => a + s.deltas.length, 0);
       const m = origenesDelFiltro(c, f.saleTec, f.saleVer, f.entraTec, f.entraVer);
       const nFiltro = m ? [...m].filter(o => p.sitios.some(s => s.origin === o)).length : null;
+      const v = deltasVentana(c, f, ventanaX);
       const extra = m ? ` · filtro ${num(nFiltro)} sitios` : "";
-      return `<li><b>${CLIENTE_ES[c]}.</b> ${num(deltas(p.sitios).length)} Δ · ${num(nCon)} con cambio (${num(dCon)} Δ) · ${num(nSin)} sin cambio (${num(dSin)} Δ) · ${num(p.sitios_sin_par)} sin par${extra}.</li>`;
+      return `<li><b>${CLIENTE_ES[c]}.</b> ${num(deltas(p.sitios).length)} Δ · ${num(nCon)} con cambio (${num(dCon)} Δ) · ${num(nSin)} sin cambio (${num(dSin)} Δ) · ${num(p.sitios_sin_par)} sin par${extra} · ventana x=${ventanaX}: ${num(v.cambios)} cambios, ${num(v.deltas.length)} Δ.</li>`;
     }).join("");
   }
 
@@ -3138,6 +3177,11 @@ serieLcp("e6b-", true);
     refrescarSelects();
     pintar();
   });
+  document.querySelectorAll("#e7d-ventana-x button").forEach(b => b.addEventListener("click", () => {
+    ventanaX = +b.dataset.v;
+    document.querySelectorAll("#e7d-ventana-x button").forEach(x => x.classList.toggle("on", x === b));
+    pintar();
+  }));
 
   refrescarSelects();
   pintar();

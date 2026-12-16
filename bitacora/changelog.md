@@ -4,6 +4,7 @@ Un ítem por avance, con su fecha. "Trabajo desde la entrega anterior" sale de a
 
 ## Entrega 7
 
+- **16/12/2026.** Histograma de Δ LCP solo alrededor del cambio (mes del cambio y hasta 2 siguientes; x = 1 por defecto), con los mismos filtros Sale → Entra.
 - **16/12/2026.** Los histogramas de Δ LCP marcan el 0 con una línea vertical punteada.
 - **16/12/2026.** Los histogramas de Δ LCP mes a mes filtran por cambio Sale → Entra, con versión mayor (ej. jQuery 3 → React 18), y comparan esos sitios con los que no cambiaron.
 - **16/12/2026.** Histogramas del Δ LCP mes a mes (`analisis/delta_lcp_mensual.py`): todos los sitios de la cohorte, y sitios con cambio de tecnología frente a sin cambio.
