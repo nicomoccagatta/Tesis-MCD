@@ -4,6 +4,7 @@ Un ítem por avance, con su fecha. "Trabajo desde la entrega anterior" sale de a
 
 ## Entrega 7
 
+- **16/12/2026.** Los histogramas de Δ LCP de la entrega 7 fijan el eje vertical en 0–100 %.
 - **16/12/2026.** «Sitios del filtro» y «Filtro frente a sin cambio» tienen cada uno su propio set de filtros; «Δ alrededor del cambio» usa el del primero.
 - **16/12/2026.** Los histogramas de Δ LCP filtran también por tipo de cambio (entra/sale tecnología, o solo versión).
 - **16/12/2026.** Histograma de Δ LCP solo alrededor del cambio (mes del cambio y hasta 2 siguientes; x = 1 por defecto), con los mismos filtros Sale → Entra.

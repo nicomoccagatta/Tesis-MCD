@@ -426,6 +426,7 @@
       <details class="trabajo">
         <summary>Trabajo desde la entrega anterior</summary>
         <ul>
+        <li><b>16/12/2026.</b> Los histogramas de Δ LCP de la entrega 7 fijan el eje vertical en 0–100 %.</li>
         <li><b>16/12/2026.</b> «Sitios del filtro» y «Filtro frente a sin cambio» tienen cada uno su propio set de filtros; «Δ alrededor del cambio» usa el del primero.</li>
         <li><b>16/12/2026.</b> Los histogramas de Δ LCP filtran también por tipo de cambio (entra/sale tecnología, o solo versión).</li>
         <li><b>16/12/2026.</b> Histograma de Δ LCP solo alrededor del cambio (mes del cambio y hasta 2 siguientes; x = 1 por defecto), con los mismos filtros Sale → Entra.</li>
@@ -2948,8 +2949,7 @@ serieLcp("e6b-", true);
     const cuentas = series.map(se => contar(se.deltas));
     const totales = cuentas.map(c => c.reduce((a, b) => a + b, 0));
     const pct = cuentas.map((c, k) => c.map(v => totales[k] ? v / totales[k] * 100 : 0));
-    const pico = Math.max(10, ...pct.flat());
-    const paso = pasoLindo(pico), yMax = Math.ceil(pico / paso) * paso;
+    const yMax = 100, paso = 20;
     const W = 920, H = 352, m = { l: 46, r: 14, t: 18, b: 72 };
     const iw = W - m.l - m.r, ih = H - m.t - m.b, y = v => m.t + ih - v / yMax * ih;
     const ticks = Math.round(yMax / paso), gw = iw / NB, bw = series.length === 1 ? gw * 0.62 : gw * 0.34;
