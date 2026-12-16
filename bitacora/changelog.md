@@ -4,7 +4,8 @@ Un ítem por avance, con su fecha. "Trabajo desde la entrega anterior" sale de a
 
 ## Entrega 7
 
-- **16/12/2026.** Roadmap al CFP ASAID (31/03/2027): panel completo 2023–2026, matching, DiD y envío, con las ventanas de reunión de Carlos.
+- **16/12/2026.** El roadmap nombra reuniones con Ariel y Carlos (no solo Carlos).
+- **16/12/2026.** Roadmap al CFP ASAID (31/03/2027): panel completo 2023–2026, matching, DiD y envío, con las ventanas de reunión del co-director.
 - **16/12/2026.** El contador de sitios/Δ de cada filtro queda arriba del botón Limpiar.
 - **16/12/2026.** En Δ LCP mes a mes, las líneas horizontales separan bloques de gráfico y no los filtros ni los atajos.
 - **16/12/2026.** «Δ alrededor del cambio» tiene su propio set de filtros de cambio (Tipo, Sale → Entra).
