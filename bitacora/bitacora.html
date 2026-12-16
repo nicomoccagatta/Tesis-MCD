@@ -426,6 +426,7 @@
       <details class="trabajo">
         <summary>Trabajo desde la entrega anterior</summary>
         <ul>
+        <li><b>16/12/2026.</b> Los histogramas de Δ LCP filtran también por tipo de cambio (entra/sale tecnología, o solo versión).</li>
         <li><b>16/12/2026.</b> Histograma de Δ LCP solo alrededor del cambio (mes del cambio y hasta 2 siguientes; x = 1 por defecto), con los mismos filtros Sale → Entra.</li>
         <li><b>16/12/2026.</b> Los histogramas de Δ LCP marcan el 0 con una línea vertical punteada.</li>
         <li><b>16/12/2026.</b> Los histogramas de Δ LCP mes a mes filtran por cambio Sale → Entra, con versión mayor (ej. jQuery 3 → React 18), y comparan esos sitios con los que no cambiaron.</li>
@@ -447,6 +448,11 @@
       <div class="ancho">
         <div class="controles" id="e7d-filtros">
           <div class="seg-btn" id="e7d-cliente"><button data-v="mobile" class="on">Móvil</button><button data-v="desktop">Escritorio</button></div>
+          <label>Tipo <select id="e7d-tipo">
+            <option value="todos">Todos los cambios</option>
+            <option value="tecnologia">Entra o sale una tecnología</option>
+            <option value="version">Solo cambio de versión</option>
+          </select></label>
           <label>Sale <select id="e7d-sale-tec"><option value="">Cualquiera</option></select></label>
           <label>Versión <select id="e7d-sale-ver"><option value="">Cualquiera</option></select></label>
           <label>Entra <select id="e7d-entra-tec"><option value="">Cualquiera</option></select></label>
@@ -495,7 +501,8 @@
       <ul>
         <li>Δ = p75 de LCP del mes − p75 del mes anterior. Hace falta dato en los dos meses.</li>
         <li>Un valor negativo es una baja del LCP respecto del mes previo.</li>
-        <li>Sin filtro: con cambio = al menos un cambio en Wappalyzer + aurora en 2025. Con filtro Sale → Entra: el grupo cian son los sitios que tuvieron ese cambio; el ámbar, los que no cambiaron nada.</li>
+        <li>Sin filtro: con cambio = al menos un cambio en Wappalyzer + aurora en 2025. Con filtro Sale → Entra o Tipo: el grupo cian son los sitios que tuvieron ese cambio; el ámbar, los que no cambiaron nada.</li>
+        <li>Tipo: «Entra o sale una tecnología» o «Solo cambio de versión» (sin entrada ni salida de tecnología).</li>
         <li>La versión es la mayor detectada el mes previo (Sale) o el mes del cambio (Entra). «Cualquiera» no exige versión.</li>
         <li>«Δ alrededor del cambio»: para cada cambio que pasa el filtro, entran los Δ cuyo mes final es el del cambio o uno de los x−1 meses siguientes (x de 1 a 3).</li>
         <li>La primera barra junta lo que queda por debajo de −1,5 s y la última lo que queda desde 1,5 s.</li>
@@ -2977,7 +2984,16 @@ serieLcp("e6b-", true);
     for (let p = mes - 1; p >= 0; p--) if (meses[p] && meses[p][0] != null) return p;
     return null;
   }
-  function cambioCoincide(ch, meses, estados, saleTec, saleVer, entraTec, entraVer) {
+  function tipoCoincide(ch, tipo) {
+    if (!tipo || tipo === "todos") return true;
+    const tec = ch.entran.length > 0 || ch.salen.length > 0;
+    if (tipo === "tecnologia") return tec;
+    if (tipo === "version") return ch.version.length > 0 && !tec;
+    return true;
+  }
+  function cambioCoincide(ch, meses, estados, f) {
+    if (!tipoCoincide(ch, f.tipo)) return false;
+    const saleTec = f.saleTec, saleVer = f.saleVer, entraTec = f.entraTec, entraVer = f.entraVer;
     if (!saleTec && !entraTec) return true;
     const prev = mesPrevio(meses, ch.mes);
     const ea = prev == null ? {} : mapaEstado(estados, meses[prev][0]);
@@ -2999,14 +3015,12 @@ serieLcp("e6b-", true);
     }
     return true;
   }
-  function origenesDelFiltro(cliente, saleTec, saleVer, entraTec, entraVer) {
-    if (!saleTec && !entraTec) return null;
+  function origenesDelFiltro(cliente, f) {
+    if (!hayFiltro(f)) return null;
     const panel = C[cliente], out = new Set();
     for (const s of panel.sitios) {
       if (!s.cambios.length) continue;
-      if (s.cambios.some(ch => cambioCoincide(ch, s.meses, panel.estados, saleTec, saleVer, entraTec, entraVer))) {
-        out.add(s.origin);
-      }
+      if (s.cambios.some(ch => cambioCoincide(ch, s.meses, panel.estados, f))) out.add(s.origin);
     }
     return out;
   }
@@ -3017,26 +3031,25 @@ serieLcp("e6b-", true);
         const prev = mesPrevio(s.meses, ch.mes);
         const ea = prev == null ? {} : mapaEstado(panel.estados, s.meses[prev][0]);
         const ed = mapaEstado(panel.estados, s.meses[ch.mes][0]);
-        const sumar = (sale, sv, entra, ev) => {
+        const sumar = (sale, sv, entra, ev, tipo) => {
           (porTec[sale] ??= new Set());
           if (sv != null) porTec[sale].add(sv);
           (porTec[entra] ??= new Set());
           if (ev != null) porTec[entra].add(ev);
-          const clave = `${sale}\t${sv ?? ""}\t${entra}\t${ev ?? ""}`;
+          const clave = `${sale}\t${sv ?? ""}\t${entra}\t${ev ?? ""}\t${tipo}`;
           porPar[clave] = (porPar[clave] || 0) + 1;
         };
-        for (const sale of ch.salen) for (const entra of ch.entran) sumar(sale, ea[sale], entra, ed[entra]);
-        for (const t of ch.version) sumar(t, ea[t], t, ed[t]);
+        for (const sale of ch.salen) for (const entra of ch.entran) sumar(sale, ea[sale], entra, ed[entra], "tecnologia");
+        for (const t of ch.version) sumar(t, ea[t], t, ed[t], "version");
       }
     }
     const techs = Object.keys(porTec).sort((a, b) => a.localeCompare(b));
     const versiones = {};
     for (const t of techs) versiones[t] = [...porTec[t]].sort((a, b) => a - b);
     const atajos = Object.entries(porPar)
-      .map(([k, n]) => { const [sale, sv, entra, ev] = k.split("\t"); return { sale, sv, entra, ev, n }; })
+      .map(([k, n]) => { const [sale, sv, entra, ev, tipo] = k.split("\t"); return { sale, sv, entra, ev, tipo, n }; })
       .filter(a => a.n >= 10)
-      .sort((a, b) => b.n - a.n || a.sale.localeCompare(b.sale))
-      .slice(0, 16);
+      .sort((a, b) => b.n - a.n || a.sale.localeCompare(b.sale));
     return { techs, versiones, atajos };
   }
 
@@ -3045,6 +3058,7 @@ serieLcp("e6b-", true);
 
   function filtroActual() {
     return {
+      tipo: $("e7d-tipo").value,
       saleTec: $("e7d-sale-tec").value,
       saleVer: $("e7d-sale-ver").value,
       entraTec: $("e7d-entra-tec").value,
@@ -3058,7 +3072,7 @@ serieLcp("e6b-", true);
     const panel = C[cliente], out = [], cambios = [];
     for (const s of panel.sitios) {
       for (const ch of s.cambios) {
-        if (hayFiltro(f) && !cambioCoincide(ch, s.meses, panel.estados, f.saleTec, f.saleVer, f.entraTec, f.entraVer)) continue;
+        if (!cambioCoincide(ch, s.meses, panel.estados, f)) continue;
         cambios.push(ch);
         for (let t = ch.mes; t < ch.mes + x && t < 12; t++) {
           const a = lcpMes(s.meses, t - 1), b = lcpMes(s.meses, t);
@@ -3069,7 +3083,11 @@ serieLcp("e6b-", true);
     }
     return { deltas: out, cambios: cambios.length };
   }
-  function hayFiltro(f) { return !!(f.saleTec || f.entraTec); }
+  function hayFiltro(f) { return !!(f.saleTec || f.entraTec || (f.tipo && f.tipo !== "todos")); }
+  function etiquetaTipo(tipo) {
+    return tipo === "tecnologia" ? "Entra o sale una tecnología"
+      : tipo === "version" ? "Solo cambio de versión" : null;
+  }
   function llenarSelect(el, opts, valor) {
     const v = valor ?? el.value;
     el.innerHTML = opts.map(([val, lab]) => `<option value="${esc(val)}">${esc(lab)}</option>`).join("");
@@ -3085,18 +3103,21 @@ serieLcp("e6b-", true);
     llenarSelect($("e7d-entra-ver"), versEntra, f.entraVer);
     $("e7d-sale-ver").disabled = !f.saleTec;
     $("e7d-entra-ver").disabled = !f.entraTec;
-    $("e7d-atajos").innerHTML = c.atajos.map(a => {
+    const atajos = c.atajos
+      .filter(a => f.tipo === "todos" || a.tipo === f.tipo)
+      .slice(0, 16);
+    $("e7d-atajos").innerHTML = atajos.map(a => {
       const lab = `${etiquetaTec(a.sale, a.sv || null)} → ${etiquetaTec(a.entra, a.ev || null)} · ${num(a.n)}`;
       const on = f.saleTec === a.sale && f.entraTec === a.entra
         && f.saleVer === (a.sv === "" ? "" : String(a.sv))
         && f.entraVer === (a.ev === "" ? "" : String(a.ev));
       return `<button type="button" class="atajo${on ? " on" : ""}" data-sale="${esc(a.sale)}" data-sv="${esc(a.sv)}" data-entra="${esc(a.entra)}" data-ev="${esc(a.ev)}">${esc(lab)}</button>`;
-    }).join("") || `<span style="color:var(--text-muted)">Sin atajos con ≥ 10 cambios en este cliente.</span>`;
+    }).join("") || `<span style="color:var(--text-muted)">Sin atajos con ≥ 10 cambios para este tipo.</span>`;
   }
 
   function pintar() {
     const f = filtroActual(), panel = D[cliente];
-    const match = origenesDelFiltro(cliente, f.saleTec, f.saleVer, f.entraTec, f.entraVer);
+    const match = origenesDelFiltro(cliente, f);
     const activos = hayFiltro(f)
       ? panel.sitios.filter(s => match.has(s.origin))
       : panel.sitios;
@@ -3105,14 +3126,17 @@ serieLcp("e6b-", true);
       : panel.sitios.filter(s => s.con_cambio);
     const sin = panel.sitios.filter(s => !s.con_cambio);
     const deltas = xs => xs.flatMap(s => s.deltas);
-    const etiquetaFiltro = hayFiltro(f)
-      ? `${etiquetaTec(f.saleTec || "…", f.saleVer || null)} → ${etiquetaTec(f.entraTec || "…", f.entraVer || null)}`
-      : null;
+    const partes = [];
+    if (etiquetaTipo(f.tipo)) partes.push(etiquetaTipo(f.tipo));
+    if (f.saleTec || f.entraTec) {
+      partes.push(`${etiquetaTec(f.saleTec || "…", f.saleVer || null)} → ${etiquetaTec(f.entraTec || "…", f.entraVer || null)}`);
+    }
+    const etiquetaFiltro = partes.length ? partes.join(" · ") : null;
 
     $("e7d-titulo-todos").textContent = etiquetaFiltro ? `Sitios del filtro` : "Todos los sitios";
     $("e7d-titulo-cmp").textContent = etiquetaFiltro ? "Filtro frente a sin cambio" : "Con cambio y sin cambio";
     $("e7d-cmp-desc").textContent = etiquetaFiltro
-      ? `Cian: sitios con el cambio «${etiquetaFiltro}». Ámbar: sitios sin ningún cambio de tecnología o versión en 2025.`
+      ? `Cian: sitios con «${etiquetaFiltro}». Ámbar: sitios sin ningún cambio de tecnología o versión en 2025.`
       : "El mismo Δ, partido según si el sitio tuvo al menos un cambio de tecnología o de versión en 2025.";
     $("e7d-ley-con").textContent = etiquetaFiltro || "Con cambio";
     $("e7d-ley-sin").textContent = "Sin cambio";
@@ -3134,8 +3158,8 @@ serieLcp("e6b-", true);
       const nSin = p.sitios.length - nCon;
       const dCon = p.sitios.filter(s => s.con_cambio).reduce((a, s) => a + s.deltas.length, 0);
       const dSin = p.sitios.filter(s => !s.con_cambio).reduce((a, s) => a + s.deltas.length, 0);
-      const m = origenesDelFiltro(c, f.saleTec, f.saleVer, f.entraTec, f.entraVer);
-      const nFiltro = m ? [...m].filter(o => p.sitios.some(s => s.origin === o)).length : null;
+      const m = origenesDelFiltro(c, f);
+      const nFiltro = m ? m.size : null;
       const v = deltasVentana(c, f, ventanaX);
       const extra = m ? ` · filtro ${num(nFiltro)} sitios` : "";
       return `<li><b>${CLIENTE_ES[c]}.</b> ${num(deltas(p.sitios).length)} Δ · ${num(nCon)} con cambio (${num(dCon)} Δ) · ${num(nSin)} sin cambio (${num(dSin)} Δ) · ${num(p.sitios_sin_par)} sin par${extra} · ventana x=${ventanaX}: ${num(v.cambios)} cambios, ${num(v.deltas.length)} Δ.</li>`;
@@ -3148,6 +3172,10 @@ serieLcp("e6b-", true);
     refrescarSelects();
     pintar();
   }));
+  $("e7d-tipo").addEventListener("change", () => {
+    refrescarSelects();
+    pintar();
+  });
   ["e7d-sale-tec", "e7d-entra-tec"].forEach(id => $(id).addEventListener("change", () => {
     if (id === "e7d-sale-tec") $("e7d-sale-ver").value = "";
     if (id === "e7d-entra-tec") $("e7d-entra-ver").value = "";
@@ -3159,6 +3187,7 @@ serieLcp("e6b-", true);
     pintar();
   }));
   $("e7d-limpiar").addEventListener("click", () => {
+    $("e7d-tipo").value = "todos";
     $("e7d-sale-tec").value = "";
     $("e7d-entra-tec").value = "";
     $("e7d-sale-ver").value = "";
