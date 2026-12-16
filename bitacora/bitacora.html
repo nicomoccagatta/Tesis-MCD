@@ -181,6 +181,8 @@
   table.t.legible th{ padding: 10px 12px; }
   table.t.legible td{ padding: 10px 12px; line-height: 1.45; }
   table.t.legible .estado-pill{ font-size: 13px; }
+  table.t ul{ margin: 0; padding-left: 1.15em; }
+  table.t ul li{ margin: 2px 0; }
   table.t th{ text-align: left; font-weight: 600; color: var(--text-secondary); background: var(--surface); padding: 8px 10px; border-bottom: 1px solid var(--border); white-space: nowrap; }
   table.t td{ padding: 7px 10px; border-bottom: 1px solid var(--grid); color: var(--text-secondary); vertical-align: top; }
   table.t tr:last-child td{ border-bottom: 0; }
@@ -434,6 +436,7 @@
       <details class="trabajo">
         <summary>Trabajo desde la entrega anterior</summary>
         <ul>
+        <li><b>16/12/2026.</b> Las tareas del roadmap ASAID van en listas con viñetas.</li>
         <li><b>16/12/2026.</b> El tramo A del roadmap nombra solo el trabajo del período (panel, cambios, Δ LCP).</li>
         <li><b>16/12/2026.</b> La tabla del roadmap ASAID usa letra más grande.</li>
         <li><b>16/12/2026.</b> El tramo A del roadmap arranca después de la entrega 7 (17/12), no la incluye como tarea.</li>
@@ -567,11 +570,31 @@
       <div class="tabla-wrap"><table class="t legible">
         <thead><tr><th>Tramo</th><th>Fechas</th><th>Tareas</th><th>Hito</th></tr></thead>
         <tbody>
-          <tr class="row-progress"><td class="n">A</td><td class="mono">17/12/2026–21/01/2027</td><td>Panel HTTP Archive + CrUX 2023–2026 (móvil y escritorio); detección de cambios de tecnología; Δ LCP mes a mes sobre esa muestra</td><td><span class="estado-pill progress">Reunión 21/01</span></td></tr>
-          <tr><td class="n">B</td><td class="mono">22/01–25/02/2027</td><td>Revisar cobertura, eventos de migración y pares tecnológicos; selección de pares (jQuery→React y los del paper); grupo de control por puntaje de propensión; validación muestral contra Wayback Machine</td><td>Reunión 25/02</td></tr>
-          <tr><td class="n">C</td><td class="mono">26/02–11/03/2027</td><td>Tendencias paralelas; ajustes al emparejamiento; tablas de balance</td><td>Reunión 11/03</td></tr>
-          <tr><td class="n">D</td><td class="mono">12/03–25/03/2027</td><td>DiD escalonado (Callaway y Sant'Anna) con TWFE de referencia; figuras y tablas del paper</td><td>Reunión 25/03</td></tr>
-          <tr><td class="n">E</td><td class="mono">26/03–31/03/2027</td><td>Redacción final y envío al CFP ASAID</td><td>Envío 31/03</td></tr>
+          <tr class="row-progress"><td class="n">A</td><td class="mono">17/12/2026–21/01/2027</td><td><ul>
+            <li>Panel HTTP Archive + CrUX 2023–2026 (móvil y escritorio)</li>
+            <li>Detección de cambios de tecnología</li>
+            <li>Δ LCP mes a mes sobre esa muestra</li>
+          </ul></td><td><span class="estado-pill progress">Reunión 21/01</span></td></tr>
+          <tr><td class="n">B</td><td class="mono">22/01–25/02/2027</td><td><ul>
+            <li>Cobertura, eventos de migración y pares tecnológicos</li>
+            <li>Selección de pares (jQuery→React y los del paper)</li>
+            <li>Grupo de control por puntaje de propensión</li>
+            <li>Validación muestral contra Wayback Machine</li>
+          </ul></td><td>Reunión 25/02</td></tr>
+          <tr><td class="n">C</td><td class="mono">26/02–11/03/2027</td><td><ul>
+            <li>Tendencias paralelas</li>
+            <li>Ajustes al emparejamiento</li>
+            <li>Tablas de balance</li>
+          </ul></td><td>Reunión 11/03</td></tr>
+          <tr><td class="n">D</td><td class="mono">12/03–25/03/2027</td><td><ul>
+            <li>DiD escalonado (Callaway y Sant'Anna)</li>
+            <li>TWFE de referencia</li>
+            <li>Figuras y tablas del paper</li>
+          </ul></td><td>Reunión 25/03</td></tr>
+          <tr><td class="n">E</td><td class="mono">26/03–31/03/2027</td><td><ul>
+            <li>Redacción final</li>
+            <li>Envío al CFP ASAID</li>
+          </ul></td><td>Envío 31/03</td></tr>
         </tbody>
       </table></div>
       <h4>Alcance</h4>
