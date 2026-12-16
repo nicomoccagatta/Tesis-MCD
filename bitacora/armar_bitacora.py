@@ -9,6 +9,7 @@ Antes de correrlo, regenerar las salidas que cambien:
   analisis/.venv/bin/python analisis/cambios_frontend.py mobile   (y desktop)
   analisis/.venv/bin/python analisis/migraciones_frontend.py mobile   (y desktop; después de cambios_frontend)
   analisis/.venv/bin/python analisis/variacion_lcp.py
+  analisis/.venv/bin/python analisis/delta_lcp_mensual.py
   analisis/.venv/bin/python analisis/grafo_tecnologias.py mobile      (y desktop)
   analisis/.venv/bin/python analisis/auditoria_wappalyzer.py <clon de HTTPArchive/wappalyzer>
 
@@ -185,6 +186,7 @@ datos = {
     "cambios_frontend": {c: salida(f"cambios_frontend_{c}.json") for c in CLIENTES},
     "cambios_frontend_aurora": {c: salida(f"cambios_frontend_{c}_aurora.json") for c in CLIENTES},
     "variacion_lcp": salida("variacion_lcp.json"),
+    "delta_lcp_mensual": salida("delta_lcp_mensual.json"),
     "migraciones_frontend": {c: salida(f"migraciones_frontend_{c}.json") for c in CLIENTES},
     "grafo_tecnologias": {c: salida(f"grafo_tecnologias_{c}.json") for c in CLIENTES},
     "auditoria_wappalyzer": salida("auditoria_wappalyzer_frontend.json"),
