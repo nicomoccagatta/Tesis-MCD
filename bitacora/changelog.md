@@ -4,6 +4,7 @@ Un ítem por avance, con su fecha. "Trabajo desde la entrega anterior" sale de a
 
 ## Entrega 7
 
+- **16/12/2026.** La tabla del roadmap ASAID usa letra más grande.
 - **16/12/2026.** El tramo A del roadmap arranca después de la entrega 7 (17/12), no la incluye como tarea.
 - **16/12/2026.** El roadmap ASAID alinea los tramos con las reuniones 17/12, 21/01, 25/02, 11/03 y 25/03 (envío 31/03).
 - **16/12/2026.** El roadmap nombra reuniones con Ariel y Carlos (no solo Carlos).
