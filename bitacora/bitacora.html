@@ -426,6 +426,7 @@
       <details class="trabajo">
         <summary>Trabajo desde la entrega anterior</summary>
         <ul>
+        <li><b>16/12/2026.</b> «Sitios del filtro» y «Filtro frente a sin cambio» tienen cada uno su propio set de filtros; «Δ alrededor del cambio» usa el del primero.</li>
         <li><b>16/12/2026.</b> Los histogramas de Δ LCP filtran también por tipo de cambio (entra/sale tecnología, o solo versión).</li>
         <li><b>16/12/2026.</b> Histograma de Δ LCP solo alrededor del cambio (mes del cambio y hasta 2 siguientes; x = 1 por defecto), con los mismos filtros Sale → Entra.</li>
         <li><b>16/12/2026.</b> Los histogramas de Δ LCP marcan el 0 con una línea vertical punteada.</li>
@@ -443,38 +444,52 @@
 
       <h3 id="e7-delta-lcp" data-nav="Δ LCP mes a mes">Δ LCP mes a mes</h3>
       <div class="sec-meta">cohorte fija top 10k, ene–dic 2025 · p75 de CrUX · <code>analisis/delta_lcp_mensual.py</code></div>
-      <p>Cada observación es la diferencia de LCP entre dos meses consecutivos. Hasta 11 Δ por sitio. Los filtros eligen sitios por el cambio (sale → entra), con versión mayor si se conoce.</p>
+      <p>Cada observación es la diferencia de LCP entre dos meses consecutivos. Hasta 11 Δ por sitio. Cada gráfico tiene sus propios filtros (Sale → Entra, tipo y versión).</p>
 
-      <div class="ancho">
-        <div class="controles" id="e7d-filtros">
-          <div class="seg-btn" id="e7d-cliente"><button data-v="mobile" class="on">Móvil</button><button data-v="desktop">Escritorio</button></div>
-          <label>Tipo <select id="e7d-tipo">
-            <option value="todos">Todos los cambios</option>
-            <option value="tecnologia">Entra o sale una tecnología</option>
-            <option value="version">Solo cambio de versión</option>
-          </select></label>
-          <label>Sale <select id="e7d-sale-tec"><option value="">Cualquiera</option></select></label>
-          <label>Versión <select id="e7d-sale-ver"><option value="">Cualquiera</option></select></label>
-          <label>Entra <select id="e7d-entra-tec"><option value="">Cualquiera</option></select></label>
-          <label>Versión <select id="e7d-entra-ver"><option value="">Cualquiera</option></select></label>
-          <button type="button" id="e7d-limpiar" class="btn-texto">Limpiar</button>
-          <span class="contador" id="e7d-contador"></span>
-        </div>
-        <div class="leyenda" id="e7d-atajos" style="margin-top:2px"></div>
+      <div class="controles">
+        <div class="seg-btn" id="e7d-cliente"><button data-v="mobile" class="on">Móvil</button><button data-v="desktop">Escritorio</button></div>
       </div>
 
       <h4 id="e7d-titulo-todos">Todos los sitios</h4>
       <div class="ancho">
+        <div class="controles" id="e7d-sitios-filtros">
+          <label>Tipo <select id="e7d-sitios-tipo">
+            <option value="todos">Todos los cambios</option>
+            <option value="tecnologia">Entra o sale una tecnología</option>
+            <option value="version">Solo cambio de versión</option>
+          </select></label>
+          <label>Sale <select id="e7d-sitios-sale-tec"><option value="">Cualquiera</option></select></label>
+          <label>Versión <select id="e7d-sitios-sale-ver"><option value="">Cualquiera</option></select></label>
+          <label>Entra <select id="e7d-sitios-entra-tec"><option value="">Cualquiera</option></select></label>
+          <label>Versión <select id="e7d-sitios-entra-ver"><option value="">Cualquiera</option></select></label>
+          <button type="button" id="e7d-sitios-limpiar" class="btn-texto">Limpiar</button>
+          <span class="contador" id="e7d-sitios-contador"></span>
+        </div>
+        <div class="leyenda" id="e7d-sitios-atajos" style="margin-top:2px"></div>
         <div class="red-wrap"><svg id="e7d-todos-svg" class="hist-svg" viewBox="0 0 920 352" role="img" aria-label="Histograma del Δ LCP mes a mes"></svg></div>
       </div>
       <div class="leyenda">
         <span><span class="sw" style="background:#22d3ee"></span>Δ mes a mes</span>
-        <span>Porcentaje de los Δ. Cada tramo mide 0,25 s.</span>
+        <span>Porcentaje de los Δ. Cada tramo mide 0,25 s. Estos filtros también aplican a «Δ alrededor del cambio».</span>
       </div>
 
       <h4 id="e7d-titulo-cmp">Con cambio y sin cambio</h4>
       <p id="e7d-cmp-desc">El mismo Δ, partido según si el sitio tuvo al menos un cambio de tecnología o de versión en 2025.</p>
       <div class="ancho">
+        <div class="controles" id="e7d-cmp-filtros">
+          <label>Tipo <select id="e7d-cmp-tipo">
+            <option value="todos">Todos los cambios</option>
+            <option value="tecnologia">Entra o sale una tecnología</option>
+            <option value="version">Solo cambio de versión</option>
+          </select></label>
+          <label>Sale <select id="e7d-cmp-sale-tec"><option value="">Cualquiera</option></select></label>
+          <label>Versión <select id="e7d-cmp-sale-ver"><option value="">Cualquiera</option></select></label>
+          <label>Entra <select id="e7d-cmp-entra-tec"><option value="">Cualquiera</option></select></label>
+          <label>Versión <select id="e7d-cmp-entra-ver"><option value="">Cualquiera</option></select></label>
+          <button type="button" id="e7d-cmp-limpiar" class="btn-texto">Limpiar</button>
+          <span class="contador" id="e7d-cmp-contador"></span>
+        </div>
+        <div class="leyenda" id="e7d-cmp-atajos" style="margin-top:2px"></div>
         <div class="red-wrap"><svg id="e7d-cmp-svg" class="hist-svg" viewBox="0 0 920 352" role="img" aria-label="Histograma del Δ LCP mes a mes, comparación"></svg></div>
       </div>
       <div class="leyenda">
@@ -484,7 +499,7 @@
       </div>
 
       <h4 id="e7d-titulo-ventana">Δ alrededor del cambio</h4>
-      <p>Solo los Δ del mes del cambio y de los meses siguientes. El mes anterior entra como base del primer Δ. Los filtros Sale → Entra son los de arriba.</p>
+      <p>Solo los Δ del mes del cambio y de los meses siguientes. El mes anterior entra como base del primer Δ. Usa los filtros de «Todos los sitios» / «Sitios del filtro».</p>
       <div class="ancho">
         <div class="controles">
           <label>Meses desde el cambio <span class="seg-btn" id="e7d-ventana-x"><button data-v="1" class="on">1</button><button data-v="2">2</button><button data-v="3">3</button></span></label>
@@ -501,10 +516,11 @@
       <ul>
         <li>Δ = p75 de LCP del mes − p75 del mes anterior. Hace falta dato en los dos meses.</li>
         <li>Un valor negativo es una baja del LCP respecto del mes previo.</li>
-        <li>Sin filtro: con cambio = al menos un cambio en Wappalyzer + aurora en 2025. Con filtro Sale → Entra o Tipo: el grupo cian son los sitios que tuvieron ese cambio; el ámbar, los que no cambiaron nada.</li>
+        <li>El primer gráfico y «Δ alrededor del cambio» comparten un set de filtros. El de comparación con sin cambio tiene el suyo.</li>
+        <li>Sin filtro en la comparación: con cambio = al menos un cambio en 2025. Con filtro: cian = sitios del filtro; ámbar = sin ningún cambio.</li>
         <li>Tipo: «Entra o sale una tecnología» o «Solo cambio de versión» (sin entrada ni salida de tecnología).</li>
         <li>La versión es la mayor detectada el mes previo (Sale) o el mes del cambio (Entra). «Cualquiera» no exige versión.</li>
-        <li>«Δ alrededor del cambio»: para cada cambio que pasa el filtro, entran los Δ cuyo mes final es el del cambio o uno de los x−1 meses siguientes (x de 1 a 3).</li>
+        <li>«Δ alrededor del cambio»: para cada cambio que pasa el filtro del primer gráfico, entran los Δ cuyo mes final es el del cambio o uno de los x−1 meses siguientes (x de 1 a 3).</li>
         <li>La primera barra junta lo que queda por debajo de −1,5 s y la última lo que queda desde 1,5 s.</li>
       </ul>
       <h4>Sitios y Δ</h4>
@@ -3055,14 +3071,15 @@ serieLcp("e6b-", true);
 
   let cliente = "mobile", ventanaX = 1;
   const cat = { mobile: catalogoTransiciones("mobile"), desktop: catalogoTransiciones("desktop") };
+  const PREFIJOS = ["e7d-sitios", "e7d-cmp"];
 
-  function filtroActual() {
+  function filtroDe(prefijo) {
     return {
-      tipo: $("e7d-tipo").value,
-      saleTec: $("e7d-sale-tec").value,
-      saleVer: $("e7d-sale-ver").value,
-      entraTec: $("e7d-entra-tec").value,
-      entraVer: $("e7d-entra-ver").value,
+      tipo: $(`${prefijo}-tipo`).value,
+      saleTec: $(`${prefijo}-sale-tec`).value,
+      saleVer: $(`${prefijo}-sale-ver`).value,
+      entraTec: $(`${prefijo}-entra-tec`).value,
+      entraVer: $(`${prefijo}-entra-ver`).value,
     };
   }
   function lcpMes(meses, i) {
@@ -3088,25 +3105,33 @@ serieLcp("e6b-", true);
     return tipo === "tecnologia" ? "Entra o sale una tecnología"
       : tipo === "version" ? "Solo cambio de versión" : null;
   }
+  function etiquetaDe(f) {
+    const partes = [];
+    if (etiquetaTipo(f.tipo)) partes.push(etiquetaTipo(f.tipo));
+    if (f.saleTec || f.entraTec) {
+      partes.push(`${etiquetaTec(f.saleTec || "…", f.saleVer || null)} → ${etiquetaTec(f.entraTec || "…", f.entraVer || null)}`);
+    }
+    return partes.length ? partes.join(" · ") : null;
+  }
   function llenarSelect(el, opts, valor) {
     const v = valor ?? el.value;
     el.innerHTML = opts.map(([val, lab]) => `<option value="${esc(val)}">${esc(lab)}</option>`).join("");
     if ([...el.options].some(o => o.value === v)) el.value = v;
   }
-  function refrescarSelects() {
-    const c = cat[cliente], f = filtroActual();
-    llenarSelect($("e7d-sale-tec"), [["", "Cualquiera"], ...c.techs.map(t => [t, t])], f.saleTec);
-    llenarSelect($("e7d-entra-tec"), [["", "Cualquiera"], ...c.techs.map(t => [t, t])], f.entraTec);
+  function refrescarSelects(prefijo) {
+    const c = cat[cliente], f = filtroDe(prefijo);
+    llenarSelect($(`${prefijo}-sale-tec`), [["", "Cualquiera"], ...c.techs.map(t => [t, t])], f.saleTec);
+    llenarSelect($(`${prefijo}-entra-tec`), [["", "Cualquiera"], ...c.techs.map(t => [t, t])], f.entraTec);
     const versSale = [["", "Cualquiera"], ...(c.versiones[f.saleTec] || []).map(v => [String(v), String(v)])];
     const versEntra = [["", "Cualquiera"], ...(c.versiones[f.entraTec] || []).map(v => [String(v), String(v)])];
-    llenarSelect($("e7d-sale-ver"), versSale, f.saleVer);
-    llenarSelect($("e7d-entra-ver"), versEntra, f.entraVer);
-    $("e7d-sale-ver").disabled = !f.saleTec;
-    $("e7d-entra-ver").disabled = !f.entraTec;
+    llenarSelect($(`${prefijo}-sale-ver`), versSale, f.saleVer);
+    llenarSelect($(`${prefijo}-entra-ver`), versEntra, f.entraVer);
+    $(`${prefijo}-sale-ver`).disabled = !f.saleTec;
+    $(`${prefijo}-entra-ver`).disabled = !f.entraTec;
     const atajos = c.atajos
       .filter(a => f.tipo === "todos" || a.tipo === f.tipo)
       .slice(0, 16);
-    $("e7d-atajos").innerHTML = atajos.map(a => {
+    $(`${prefijo}-atajos`).innerHTML = atajos.map(a => {
       const lab = `${etiquetaTec(a.sale, a.sv || null)} → ${etiquetaTec(a.entra, a.ev || null)} · ${num(a.n)}`;
       const on = f.saleTec === a.sale && f.entraTec === a.entra
         && f.saleVer === (a.sv === "" ? "" : String(a.sv))
@@ -3114,105 +3139,106 @@ serieLcp("e6b-", true);
       return `<button type="button" class="atajo${on ? " on" : ""}" data-sale="${esc(a.sale)}" data-sv="${esc(a.sv)}" data-entra="${esc(a.entra)}" data-ev="${esc(a.ev)}">${esc(lab)}</button>`;
     }).join("") || `<span style="color:var(--text-muted)">Sin atajos con ≥ 10 cambios para este tipo.</span>`;
   }
+  function refrescarTodos() { PREFIJOS.forEach(refrescarSelects); }
 
   function pintar() {
-    const f = filtroActual(), panel = D[cliente];
-    const match = origenesDelFiltro(cliente, f);
-    const activos = hayFiltro(f)
-      ? panel.sitios.filter(s => match.has(s.origin))
-      : panel.sitios;
-    const con = hayFiltro(f)
-      ? activos
-      : panel.sitios.filter(s => s.con_cambio);
-    const sin = panel.sitios.filter(s => !s.con_cambio);
+    const fSitios = filtroDe("e7d-sitios"), fCmp = filtroDe("e7d-cmp"), panel = D[cliente];
     const deltas = xs => xs.flatMap(s => s.deltas);
-    const partes = [];
-    if (etiquetaTipo(f.tipo)) partes.push(etiquetaTipo(f.tipo));
-    if (f.saleTec || f.entraTec) {
-      partes.push(`${etiquetaTec(f.saleTec || "…", f.saleVer || null)} → ${etiquetaTec(f.entraTec || "…", f.entraVer || null)}`);
-    }
-    const etiquetaFiltro = partes.length ? partes.join(" · ") : null;
+    const sin = panel.sitios.filter(s => !s.con_cambio);
+    const matchSitios = origenesDelFiltro(cliente, fSitios);
+    const matchCmp = origenesDelFiltro(cliente, fCmp);
+    const activos = hayFiltro(fSitios)
+      ? panel.sitios.filter(s => matchSitios.has(s.origin))
+      : panel.sitios;
+    const con = hayFiltro(fCmp)
+      ? panel.sitios.filter(s => matchCmp.has(s.origin))
+      : panel.sitios.filter(s => s.con_cambio);
+    const etSitios = etiquetaDe(fSitios), etCmp = etiquetaDe(fCmp);
 
-    $("e7d-titulo-todos").textContent = etiquetaFiltro ? `Sitios del filtro` : "Todos los sitios";
-    $("e7d-titulo-cmp").textContent = etiquetaFiltro ? "Filtro frente a sin cambio" : "Con cambio y sin cambio";
-    $("e7d-cmp-desc").textContent = etiquetaFiltro
-      ? `Cian: sitios con «${etiquetaFiltro}». Ámbar: sitios sin ningún cambio de tecnología o versión en 2025.`
+    $("e7d-titulo-todos").textContent = etSitios ? "Sitios del filtro" : "Todos los sitios";
+    $("e7d-titulo-cmp").textContent = etCmp ? "Filtro frente a sin cambio" : "Con cambio y sin cambio";
+    $("e7d-cmp-desc").textContent = etCmp
+      ? `Cian: sitios con «${etCmp}». Ámbar: sitios sin ningún cambio de tecnología o versión en 2025.`
       : "El mismo Δ, partido según si el sitio tuvo al menos un cambio de tecnología o de versión en 2025.";
-    $("e7d-ley-con").textContent = etiquetaFiltro || "Con cambio";
+    $("e7d-ley-con").textContent = etCmp || "Con cambio";
     $("e7d-ley-sin").textContent = "Sin cambio";
 
-    histograma($("e7d-todos-svg"), [{ nombre: etiquetaFiltro || "Todos", color: TODOS, deltas: deltas(activos) }]);
+    histograma($("e7d-todos-svg"), [{ nombre: etSitios || "Todos", color: TODOS, deltas: deltas(activos) }]);
     histograma($("e7d-cmp-svg"), [
-      { nombre: etiquetaFiltro || "Con cambio", color: CON, deltas: deltas(con) },
+      { nombre: etCmp || "Con cambio", color: CON, deltas: deltas(con) },
       { nombre: "Sin cambio", color: SIN, deltas: deltas(sin) },
     ]);
-    const vent = deltasVentana(cliente, f, ventanaX);
+    const vent = deltasVentana(cliente, fSitios, ventanaX);
     histograma($("e7d-ventana-svg"), [{ nombre: "Ventana", color: TODOS, deltas: vent.deltas }]);
     $("e7d-ventana-contador").textContent = `${num(vent.cambios)} cambios · ${num(vent.deltas.length)} Δ · x = ${ventanaX}`;
-    $("e7d-contador").textContent = etiquetaFiltro
+    $("e7d-sitios-contador").textContent = etSitios
       ? `${num(activos.length)} sitios · ${num(deltas(activos).length)} Δ`
       : `${num(deltas(panel.sitios).length)} Δ · ${num(panel.sitios.length)} sitios`;
+    $("e7d-cmp-contador").textContent = etCmp
+      ? `${num(con.length)} sitios · ${num(deltas(con).length)} Δ`
+      : `${num(deltas(con).length)} con cambio · ${num(deltas(sin).length)} sin cambio`;
 
     $("e7d-nota").innerHTML = ["mobile", "desktop"].map(c => {
       const p = D[c], nCon = p.sitios.filter(s => s.con_cambio).length;
       const nSin = p.sitios.length - nCon;
       const dCon = p.sitios.filter(s => s.con_cambio).reduce((a, s) => a + s.deltas.length, 0);
       const dSin = p.sitios.filter(s => !s.con_cambio).reduce((a, s) => a + s.deltas.length, 0);
-      const m = origenesDelFiltro(c, f);
-      const nFiltro = m ? m.size : null;
-      const v = deltasVentana(c, f, ventanaX);
-      const extra = m ? ` · filtro ${num(nFiltro)} sitios` : "";
-      return `<li><b>${CLIENTE_ES[c]}.</b> ${num(deltas(p.sitios).length)} Δ · ${num(nCon)} con cambio (${num(dCon)} Δ) · ${num(nSin)} sin cambio (${num(dSin)} Δ) · ${num(p.sitios_sin_par)} sin par${extra} · ventana x=${ventanaX}: ${num(v.cambios)} cambios, ${num(v.deltas.length)} Δ.</li>`;
+      const mSitios = origenesDelFiltro(c, fSitios), mCmp = origenesDelFiltro(c, fCmp);
+      const v = deltasVentana(c, fSitios, ventanaX);
+      const extraSitios = mSitios ? ` · sitios ${num(mSitios.size)}` : "";
+      const extraCmp = mCmp ? ` · cmp ${num(mCmp.size)}` : "";
+      return `<li><b>${CLIENTE_ES[c]}.</b> ${num(deltas(p.sitios).length)} Δ · ${num(nCon)} con cambio (${num(dCon)} Δ) · ${num(nSin)} sin cambio (${num(dSin)} Δ) · ${num(p.sitios_sin_par)} sin par${extraSitios}${extraCmp} · ventana x=${ventanaX}: ${num(v.cambios)} cambios, ${num(v.deltas.length)} Δ.</li>`;
     }).join("");
+  }
+
+  function cablearFiltros(prefijo) {
+    $(`${prefijo}-tipo`).addEventListener("change", () => { refrescarSelects(prefijo); pintar(); });
+    [`${prefijo}-sale-tec`, `${prefijo}-entra-tec`].forEach(id => $(id).addEventListener("change", () => {
+      if (id.endsWith("-sale-tec")) $(`${prefijo}-sale-ver`).value = "";
+      if (id.endsWith("-entra-tec")) $(`${prefijo}-entra-ver`).value = "";
+      refrescarSelects(prefijo);
+      pintar();
+    }));
+    [`${prefijo}-sale-ver`, `${prefijo}-entra-ver`].forEach(id => $(id).addEventListener("change", () => {
+      refrescarSelects(prefijo);
+      pintar();
+    }));
+    $(`${prefijo}-limpiar`).addEventListener("click", () => {
+      $(`${prefijo}-tipo`).value = "todos";
+      $(`${prefijo}-sale-tec`).value = "";
+      $(`${prefijo}-entra-tec`).value = "";
+      $(`${prefijo}-sale-ver`).value = "";
+      $(`${prefijo}-entra-ver`).value = "";
+      refrescarSelects(prefijo);
+      pintar();
+    });
+    $(`${prefijo}-atajos`).addEventListener("click", e => {
+      const b = e.target.closest(".atajo");
+      if (!b) return;
+      $(`${prefijo}-sale-tec`).value = b.dataset.sale;
+      $(`${prefijo}-entra-tec`).value = b.dataset.entra;
+      refrescarSelects(prefijo);
+      $(`${prefijo}-sale-ver`).value = b.dataset.sv;
+      $(`${prefijo}-entra-ver`).value = b.dataset.ev;
+      refrescarSelects(prefijo);
+      pintar();
+    });
   }
 
   document.querySelectorAll("#e7d-cliente button").forEach(b => b.addEventListener("click", () => {
     cliente = b.dataset.v;
     document.querySelectorAll("#e7d-cliente button").forEach(x => x.classList.toggle("on", x === b));
-    refrescarSelects();
+    refrescarTodos();
     pintar();
   }));
-  $("e7d-tipo").addEventListener("change", () => {
-    refrescarSelects();
-    pintar();
-  });
-  ["e7d-sale-tec", "e7d-entra-tec"].forEach(id => $(id).addEventListener("change", () => {
-    if (id === "e7d-sale-tec") $("e7d-sale-ver").value = "";
-    if (id === "e7d-entra-tec") $("e7d-entra-ver").value = "";
-    refrescarSelects();
-    pintar();
-  }));
-  ["e7d-sale-ver", "e7d-entra-ver"].forEach(id => $(id).addEventListener("change", () => {
-    refrescarSelects();
-    pintar();
-  }));
-  $("e7d-limpiar").addEventListener("click", () => {
-    $("e7d-tipo").value = "todos";
-    $("e7d-sale-tec").value = "";
-    $("e7d-entra-tec").value = "";
-    $("e7d-sale-ver").value = "";
-    $("e7d-entra-ver").value = "";
-    refrescarSelects();
-    pintar();
-  });
-  $("e7d-atajos").addEventListener("click", e => {
-    const b = e.target.closest(".atajo");
-    if (!b) return;
-    $("e7d-sale-tec").value = b.dataset.sale;
-    $("e7d-entra-tec").value = b.dataset.entra;
-    refrescarSelects();
-    $("e7d-sale-ver").value = b.dataset.sv;
-    $("e7d-entra-ver").value = b.dataset.ev;
-    refrescarSelects();
-    pintar();
-  });
+  PREFIJOS.forEach(cablearFiltros);
   document.querySelectorAll("#e7d-ventana-x button").forEach(b => b.addEventListener("click", () => {
     ventanaX = +b.dataset.v;
     document.querySelectorAll("#e7d-ventana-x button").forEach(x => x.classList.toggle("on", x === b));
     pintar();
   }));
 
-  refrescarSelects();
+  refrescarTodos();
   pintar();
 })();
 
