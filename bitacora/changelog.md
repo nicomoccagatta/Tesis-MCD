@@ -4,6 +4,7 @@ Un ítem por avance, con su fecha. "Trabajo desde la entrega anterior" sale de a
 
 ## Entrega 7
 
+- **16/12/2026.** El roadmap ASAID usa columnas Desde y Hasta (sin Tramo).
 - **16/12/2026.** Las tareas del roadmap ASAID van en listas con viñetas.
 - **16/12/2026.** El tramo A del roadmap nombra solo el trabajo del período (panel, cambios, Δ LCP).
 - **16/12/2026.** La tabla del roadmap ASAID usa letra más grande.
