@@ -426,6 +426,7 @@
       <details class="trabajo">
         <summary>Trabajo desde la entrega anterior</summary>
         <ul>
+        <li><b>16/12/2026.</b> Los histogramas de Δ LCP marcan el 0 con una línea vertical punteada.</li>
         <li><b>16/12/2026.</b> Los histogramas de Δ LCP mes a mes filtran por cambio Sale → Entra, con versión mayor (ej. jQuery 3 → React 18), y comparan esos sitios con los que no cambiaron.</li>
         <li><b>16/12/2026.</b> Histogramas del Δ LCP mes a mes (<code>analisis/delta_lcp_mensual.py</code>): todos los sitios de la cohorte, y sitios con cambio de tecnología frente a sin cambio.</li>
         <li><b>15/12/2026.</b> Primer borrador del paper para ASAID (55 JAIIO) en formato oficial LNCS + APA 7 (<code>TP Latex/Paper-ASAID/main.tex</code>, 12 páginas), armado con los datos y resultados preliminares de la bitácora.</li>
@@ -2936,6 +2937,9 @@ serieLcp("e6b-", true);
         : `<tspan x="${cx}" dy="0">${fmtEje(MIN + (i - 1) * PASO)}</tspan><tspan x="${cx}" dy="11">a ${fmtEje(MIN + i * PASO)}</tspan>`;
       s += `<text x="${cx}" y="${base + (i === 0 || i === NB - 1 ? 28 : 18)}" text-anchor="middle" font-size="9" fill="#6f80a3" font-family="JetBrains Mono">${etiqueta}</text>`;
     }
+    const xCero = m.l + (1 + (0 - MIN) / PASO) * gw;
+    s += `<line x1="${xCero}" x2="${xCero}" y1="${m.t}" y2="${base}" stroke="#9aabc9" stroke-width="1.2" stroke-dasharray="4 4" opacity=".85"/>` +
+      `<text x="${xCero + 4}" y="${m.t + 12}" font-size="10" fill="#9aabc9" font-family="JetBrains Mono">0</text>`;
     s += `<text x="${m.l + iw / 2}" y="${base + 52}" text-anchor="middle" font-size="11" fill="#9aabc9" font-family="Manrope">Δ LCP mes a mes, en segundos</text>`;
     el.innerHTML = s;
     el.querySelectorAll("rect.barra").forEach(r => {
@@ -3224,6 +3228,9 @@ serieLcp("e6b-", true);
         : `<tspan x="${cx}" dy="0">${fmtEje(MIN + (i - 1) * PASO)}</tspan><tspan x="${cx}" dy="11">a ${fmtEje(MIN + i * PASO)}</tspan>`;
       s += `<text x="${cx}" y="${base + (i === 0 || i === NB - 1 ? 28 : 18)}" text-anchor="middle" font-size="9" fill="#6f80a3" font-family="JetBrains Mono">${etiqueta}</text>`;
     }
+    const xCero = m.l + (1 + (0 - MIN) / PASO) * gw;
+    s += `<line x1="${xCero}" x2="${xCero}" y1="${m.t}" y2="${base}" stroke="#9aabc9" stroke-width="1.2" stroke-dasharray="4 4" opacity=".85"/>` +
+      `<text x="${xCero + 4}" y="${m.t + 12}" font-size="10" fill="#9aabc9" font-family="JetBrains Mono">0</text>`;
     s += `<text x="${m.l + iw / 2}" y="${base + 52}" text-anchor="middle" font-size="11" fill="#9aabc9" font-family="Manrope">variación del LCP, en segundos</text>`;
     el.innerHTML = s;
     el.querySelectorAll("rect.barra").forEach(r => {
