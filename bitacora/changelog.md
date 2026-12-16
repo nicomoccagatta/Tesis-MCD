@@ -4,7 +4,7 @@ Un ítem por avance, con su fecha. "Trabajo desde la entrega anterior" sale de a
 
 ## Entrega 7
 
-- **15/12/2026.** Primer borrador del paper para ASAID (55 JAIIO) en formato oficial LNCS + APA 7 (`TP Latex/Paper-ASAID/main.tex`, 13 páginas), armado con los datos y resultados preliminares de la bitácora.
+- **15/12/2026.** Primer borrador del paper para ASAID (55 JAIIO) en formato oficial LNCS + APA 7 (`TP Latex/Paper-ASAID/main.tex`, 12 páginas), armado con los datos y resultados preliminares de la bitácora.
 
 ## Entrega 6
 
