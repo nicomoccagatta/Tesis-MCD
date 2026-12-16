@@ -4,24 +4,10 @@ Un ítem por avance, con su fecha. "Trabajo desde la entrega anterior" sale de a
 
 ## Entrega 7
 
-- **16/12/2026.** El roadmap ASAID usa columnas Desde y Hasta (sin Tramo).
-- **16/12/2026.** Las tareas del roadmap ASAID van en listas con viñetas.
-- **16/12/2026.** El tramo A del roadmap nombra solo el trabajo del período (panel, cambios, Δ LCP).
-- **16/12/2026.** La tabla del roadmap ASAID usa letra más grande.
-- **16/12/2026.** El tramo A del roadmap arranca después de la entrega 7 (17/12), no la incluye como tarea.
-- **16/12/2026.** El roadmap ASAID alinea los tramos con las reuniones 17/12, 21/01, 25/02, 11/03 y 25/03 (envío 31/03).
-- **16/12/2026.** El roadmap nombra reuniones con Ariel y Carlos (no solo Carlos).
-- **16/12/2026.** Roadmap al CFP ASAID (31/03/2027): panel completo 2023–2026, matching, DiD y envío, con las ventanas de reunión del co-director.
-- **16/12/2026.** El contador de sitios/Δ de cada filtro queda arriba del botón Limpiar.
-- **16/12/2026.** En Δ LCP mes a mes, las líneas horizontales separan bloques de gráfico y no los filtros ni los atajos.
-- **16/12/2026.** «Δ alrededor del cambio» tiene su propio set de filtros de cambio (Tipo, Sale → Entra).
-- **16/12/2026.** Los histogramas de Δ LCP de la entrega 7 fijan el eje vertical en 0–100 %.
-- **16/12/2026.** «Sitios del filtro» y «Filtro frente a sin cambio» tienen cada uno su propio set de filtros.
-- **16/12/2026.** Los histogramas de Δ LCP filtran también por tipo de cambio (entra/sale tecnología, o solo versión).
-- **16/12/2026.** Histograma de Δ LCP solo alrededor del cambio (mes del cambio y hasta 2 siguientes; x = 1 por defecto), con los mismos filtros Sale → Entra.
-- **16/12/2026.** Los histogramas de Δ LCP marcan el 0 con una línea vertical punteada.
-- **16/12/2026.** Los histogramas de Δ LCP mes a mes filtran por cambio Sale → Entra, con versión mayor (ej. jQuery 3 → React 18), y comparan esos sitios con los que no cambiaron.
-- **16/12/2026.** Histogramas del Δ LCP mes a mes (`analisis/delta_lcp_mensual.py`): todos los sitios de la cohorte, y sitios con cambio de tecnología frente a sin cambio.
+- **16/12/2026.** Título de la entrega: «Δ LCP mes a mes, paper ASAID y roadmap al CFP».
+- **16/12/2026.** Lectura de los Δ: con/sin cambio, jQuery→React alrededor del evento, pares frecuentes (móvil y escritorio).
+- **16/12/2026.** Roadmap al CFP ASAID (31/03/2027): Desde/Hasta, reuniones con Ariel y Carlos (17/12, 21/01, 25/02, 11/03, 25/03), envío el 31/03.
+- **16/12/2026.** Histogramas de Δ LCP mes a mes con filtros Sale → Entra (tipo y versión), comparación con/sin cambio y ventana alrededor del cambio (x = 1–3).
 - **15/12/2026.** Primer borrador del paper para ASAID (55 JAIIO) en formato oficial LNCS + APA 7 (`TP Latex/Paper-ASAID/main.tex`, 12 páginas), armado con los datos y resultados preliminares de la bitácora.
 
 ## Entrega 6

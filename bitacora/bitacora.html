@@ -431,29 +431,15 @@
     <!-- ============================== ENTREGA 7 ============================== -->
     <section id="entrega-7" class="entrega" data-titulo="Entrega 7" data-fecha="2026-12-17" data-estado="En curso">
       <div class="entrega-cab"></div>
-      <h2>Título por definir</h2>
+      <h2>Δ LCP mes a mes, paper ASAID y roadmap al CFP</h2>
       <div class="sec-meta">Formato de entrega: esta bitácora</div>
       <details class="trabajo">
         <summary>Trabajo desde la entrega anterior</summary>
         <ul>
-        <li><b>16/12/2026.</b> El roadmap ASAID usa columnas Desde y Hasta (sin Tramo).</li>
-        <li><b>16/12/2026.</b> Las tareas del roadmap ASAID van en listas con viñetas.</li>
-        <li><b>16/12/2026.</b> El tramo A del roadmap nombra solo el trabajo del período (panel, cambios, Δ LCP).</li>
-        <li><b>16/12/2026.</b> La tabla del roadmap ASAID usa letra más grande.</li>
-        <li><b>16/12/2026.</b> El tramo A del roadmap arranca después de la entrega 7 (17/12), no la incluye como tarea.</li>
-        <li><b>16/12/2026.</b> El roadmap ASAID alinea los tramos con las reuniones 17/12, 21/01, 25/02, 11/03 y 25/03 (envío 31/03).</li>
-        <li><b>16/12/2026.</b> El roadmap nombra reuniones con Ariel y Carlos (no solo Carlos).</li>
-        <li><b>16/12/2026.</b> Roadmap al CFP ASAID (31/03/2027): panel completo 2023–2026, matching, DiD y envío, con las ventanas de reunión del co-director.</li>
-        <li><b>16/12/2026.</b> El contador de sitios/Δ de cada filtro queda arriba del botón Limpiar.</li>
-        <li><b>16/12/2026.</b> En Δ LCP mes a mes, las líneas horizontales separan bloques de gráfico y no los filtros ni los atajos.</li>
-        <li><b>16/12/2026.</b> «Δ alrededor del cambio» tiene su propio set de filtros de cambio (Tipo, Sale → Entra).</li>
-        <li><b>16/12/2026.</b> Los histogramas de Δ LCP de la entrega 7 fijan el eje vertical en 0–100 %.</li>
-        <li><b>16/12/2026.</b> «Sitios del filtro» y «Filtro frente a sin cambio» tienen cada uno su propio set de filtros.</li>
-        <li><b>16/12/2026.</b> Los histogramas de Δ LCP filtran también por tipo de cambio (entra/sale tecnología, o solo versión).</li>
-        <li><b>16/12/2026.</b> Histograma de Δ LCP solo alrededor del cambio (mes del cambio y hasta 2 siguientes; x = 1 por defecto), con los mismos filtros Sale → Entra.</li>
-        <li><b>16/12/2026.</b> Los histogramas de Δ LCP marcan el 0 con una línea vertical punteada.</li>
-        <li><b>16/12/2026.</b> Los histogramas de Δ LCP mes a mes filtran por cambio Sale → Entra, con versión mayor (ej. jQuery 3 → React 18), y comparan esos sitios con los que no cambiaron.</li>
-        <li><b>16/12/2026.</b> Histogramas del Δ LCP mes a mes (<code>analisis/delta_lcp_mensual.py</code>): todos los sitios de la cohorte, y sitios con cambio de tecnología frente a sin cambio.</li>
+        <li><b>16/12/2026.</b> Título de la entrega: «Δ LCP mes a mes, paper ASAID y roadmap al CFP».</li>
+        <li><b>16/12/2026.</b> Lectura de los Δ: con/sin cambio, jQuery→React alrededor del evento, pares frecuentes (móvil y escritorio).</li>
+        <li><b>16/12/2026.</b> Roadmap al CFP ASAID (31/03/2027): Desde/Hasta, reuniones con Ariel y Carlos (17/12, 21/01, 25/02, 11/03, 25/03), envío el 31/03.</li>
+        <li><b>16/12/2026.</b> Histogramas de Δ LCP mes a mes con filtros Sale → Entra (tipo y versión), comparación con/sin cambio y ventana alrededor del cambio (x = 1–3).</li>
         <li><b>15/12/2026.</b> Primer borrador del paper para ASAID (55 JAIIO) en formato oficial LNCS + APA 7 (<code>TP Latex/Paper-ASAID/main.tex</code>, 12 páginas), armado con los datos y resultados preliminares de la bitácora.</li>
         </ul>
       </details>
@@ -545,23 +531,50 @@
         <span>Con x = 1 solo el Δ del mes del cambio. Con x = 2 o 3 se suman los Δ de los meses siguientes.</span>
       </div>
 
-      <h4>Cómo se lee</h4>
+      <h3 id="e7-lectura" data-nav="Lectura de los Δ">Lectura de los Δ</h3>
+      <div class="sec-meta">piloto 2025 · top 10k · mismos datos que los histogramas · mediana de Δ = 0 ms en casi todos los cortes</div>
+      <p>Observaciones descriptivas sobre el Δ mes a mes. No son estimaciones del efecto causal.</p>
+
+      <h4>Con cambio frente a sin cambio</h4>
+      <ul>
+        <li><b>Móvil.</b> 7.656 sitios con al menos un Δ (80.719 Δ). Con cambio: 2.095 sitios, 22.366 Δ. Sin cambio: 5.561 sitios, 58.353 Δ.</li>
+        <li><b>Escritorio.</b> 6.333 sitios (66.918 Δ). Con cambio: 1.883 / 20.194 Δ. Sin cambio: 4.450 / 46.724 Δ.</li>
+        <li><b>Mediana.</b> 0 ms en con cambio y en sin cambio (móvil y escritorio).</li>
+        <li><b>Ceros.</b> Móvil: 37,9 % de los Δ = 0 con cambio frente a 44,3 % sin cambio. Escritorio: 41,8 % frente a 47,4 %. Los sitios con cambio se mueven un poco más; la mediana no se desplaza.</li>
+      </ul>
+
+      <h4>Alrededor del cambio (x = 1, mes del evento)</h4>
+      <ul>
+        <li><b>jQuery → React (móvil).</b> 78 cambios, 77 Δ. 46,8 % con Δ &gt; 0 y 29,9 % con Δ &lt; 0 (media +153 ms). En el mes del evento hay más subas de LCP que bajas.</li>
+        <li><b>jQuery → React (escritorio).</b> 77 cambios, 76 Δ. 44,7 % Δ &gt; 0 y 36,8 % Δ &lt; 0 (media +101 ms).</li>
+        <li><b>jQuery 3 → React 18 (móvil).</b> 25 cambios. 48,0 % Δ &gt; 0 y 20,0 % Δ &lt; 0 (media +140 ms).</li>
+        <li><b>Solo versión de Next.js (escritorio).</b> 241 cambios. 39,4 % Δ &lt; 0 y 20,3 % Δ &gt; 0 (media −40 ms): más bajas que subas en el mes del cambio de versión.</li>
+      </ul>
+
+      <h4>Pares más frecuentes (entra o sale tecnología)</h4>
+      <ul>
+        <li><b>Móvil.</b> jQuery 3 → React 18 (25); jQuery 3 → Next.js App Router (23); jQuery 3 → Next.js 14 (16); jQuery 3 → Next.js 15 (14).</li>
+        <li><b>Escritorio.</b> jQuery 3 → React 18 (29); jQuery 3 → Next.js App Router (24); jQuery 3 → Next.js 14 (17); jQuery 3 → Next.js 15 (15).</li>
+      </ul>
+
+      <h4>Cómo se lee el Δ</h4>
       <ul>
         <li>Δ = p75 de LCP del mes − p75 del mes anterior. Hace falta dato en los dos meses.</li>
         <li>Un valor negativo es una baja del LCP respecto del mes previo.</li>
         <li>Cada gráfico tiene su propio set de filtros (Tipo, Sale → Entra y versión).</li>
         <li>Sin filtro en la comparación: con cambio = al menos un cambio en 2025. Con filtro: cian = sitios del filtro; ámbar = sin ningún cambio.</li>
-        <li>Tipo: «Entra o sale una tecnología» o «Solo cambio de versión» (sin entrada ni salida de tecnología).</li>
-        <li>La versión es la mayor detectada el mes previo (Sale) o el mes del cambio (Entra). «Cualquiera» no exige versión.</li>
         <li>«Δ alrededor del cambio»: para cada cambio que pasa su filtro, entran los Δ cuyo mes final es el del cambio o uno de los x−1 meses siguientes (x de 1 a 3).</li>
-        <li>La primera barra junta lo que queda por debajo de −1,5 s y la última lo que queda desde 1,5 s.</li>
       </ul>
       <h4>Sitios y Δ</h4>
       <ul class="datos" id="e7d-nota"></ul>
 
       <h3 id="e7-paper-asaid" data-nav="Paper ASAID" data-pdf="../TP%20Latex/Paper-ASAID/main.pdf">Paper ASAID (55 JAIIO)</h3>
-      <p>Primer borrador del artículo completo en formato LNCS + APA 7 (<code>TP Latex/Paper-ASAID/main.tex</code>, 12 páginas).</p>
+      <div class="sec-meta">formato LNCS + APA 7 · <code>TP Latex/Paper-ASAID/main.tex</code> · 12 páginas</div>
+      <p>Primer borrador del artículo para el CFP del 31/03/2027.</p>
       <ul>
+        <li><b>Contenido.</b> Diseño del panel, detección de cambios y resultados descriptivos del piloto 2025 (cohorte fija top 10k).</li>
+        <li><b>Estimación causal.</b> Todavía no está hecha; el paper lo declara.</li>
+        <li><b>Pendientes de carátula.</b> ORCID de los autores; decisión sobre declaración de uso de LLM.</li>
         <li><a href="../TP%20Latex/Paper-ASAID/main.pdf" target="_blank" rel="noopener">Abrir el PDF</a></li>
       </ul>
 
