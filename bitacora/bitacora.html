@@ -466,6 +466,7 @@
       <details class="trabajo">
         <summary>Trabajo desde la entrega anterior</summary>
         <ul>
+        <li><b>17/12/2026.</b> El dropdown Sitio de Δ LCP se restringe a los orígenes con el tipo/Sale→Entra elegidos.</li>
         <li><b>17/12/2026.</b> El cronograma del estado actual arranca en Plan original (primero en el tab); Actualizado queda al lado.</li>
         <li><b>17/12/2026.</b> «Todos los sitios» del Δ LCP tiene un dropdown para elegir un sitio (host) dentro del filtro.</li>
         <li><b>17/12/2026.</b> El cronograma del estado actual tiene vista Actualizado (bitácora hasta el 18/12 + roadmap ASAID + tesis) y Plan original.</li>
@@ -3262,6 +3263,9 @@ serieLcp("e6b-", true);
     try { return new URL(origin).host; } catch { return origin; }
   }
   let origenesKey = "";
+  function claveFiltro(f) {
+    return `${f.tipo}|${f.saleTec}|${f.saleVer}|${f.entraTec}|${f.entraVer}`;
+  }
   function refrescarOrigenes(sitios, key) {
     const el = $("e7d-sitios-origin");
     if (key === origenesKey) {
@@ -3275,6 +3279,12 @@ serieLcp("e6b-", true);
       .sort((a, b) => a[1].localeCompare(b[1], "es"))];
     llenarSelect(el, opts, v);
     if (v && ![...el.options].some(o => o.value === v)) el.value = "";
+  }
+  function candidatosDelFiltro(cliente, f) {
+    const panel = D[cliente];
+    if (!hayFiltro(f)) return panel.sitios;
+    const orgs = origenesDelFiltro(cliente, f);
+    return panel.sitios.filter(s => orgs.has(s.origin));
   }
   function refrescarSelects(prefijo) {
     const c = cat[cliente], f = filtroDe(prefijo);
@@ -3304,12 +3314,9 @@ serieLcp("e6b-", true);
     const panel = D[cliente];
     const deltas = xs => xs.flatMap(s => s.deltas);
     const sin = panel.sitios.filter(s => !s.con_cambio);
-    const matchSitios = origenesDelFiltro(cliente, fSitios);
     const matchCmp = origenesDelFiltro(cliente, fCmp);
-    const candidatos = hayFiltro(fSitios)
-      ? panel.sitios.filter(s => matchSitios.has(s.origin))
-      : panel.sitios;
-    refrescarOrigenes(candidatos, `${cliente}|${JSON.stringify(fSitios)}|${candidatos.length}`);
+    const candidatos = candidatosDelFiltro(cliente, fSitios);
+    refrescarOrigenes(candidatos, `${cliente}|${claveFiltro(fSitios)}`);
     const originSel = $("e7d-sitios-origin").value;
     const activos = originSel ? candidatos.filter(s => s.origin === originSel) : candidatos;
     const con = hayFiltro(fCmp)
@@ -3350,23 +3357,34 @@ serieLcp("e6b-", true);
       const nSin = p.sitios.length - nCon;
       const dCon = p.sitios.filter(s => s.con_cambio).reduce((a, s) => a + s.deltas.length, 0);
       const dSin = p.sitios.filter(s => !s.con_cambio).reduce((a, s) => a + s.deltas.length, 0);
-      const mSitios = origenesDelFiltro(c, fSitios), mCmp = origenesDelFiltro(c, fCmp);
+      const nFiltro = hayFiltro(fSitios) ? candidatosDelFiltro(c, fSitios).length : null;
+      const mCmp = origenesDelFiltro(c, fCmp);
       const v = deltasVentana(c, fVent, ventanaX);
-      const extraSitios = mSitios ? ` · sitios ${num(mSitios.size)}` : "";
+      const extraSitios = nFiltro != null ? ` · filtro sitios ${num(nFiltro)}` : "";
       const extraCmp = mCmp ? ` · cmp ${num(mCmp.size)}` : "";
       return `<li><b>${CLIENTE_ES[c]}.</b> ${num(deltas(p.sitios).length)} Δ · ${num(nCon)} con cambio (${num(dCon)} Δ) · ${num(nSin)} sin cambio (${num(dSin)} Δ) · ${num(p.sitios_sin_par)} sin par${extraSitios}${extraCmp} · ventana x=${ventanaX}: ${num(v.cambios)} cambios, ${num(v.deltas.length)} Δ.</li>`;
     }).join("");
   }
 
+  function resetOrigenSitios() {
+    $("e7d-sitios-origin").value = "";
+    origenesKey = "";
+  }
   function cablearFiltros(prefijo) {
-    $(`${prefijo}-tipo`).addEventListener("change", () => { refrescarSelects(prefijo); pintar(); });
+    $(`${prefijo}-tipo`).addEventListener("change", () => {
+      if (prefijo === "e7d-sitios") resetOrigenSitios();
+      refrescarSelects(prefijo);
+      pintar();
+    });
     [`${prefijo}-sale-tec`, `${prefijo}-entra-tec`].forEach(id => $(id).addEventListener("change", () => {
       if (id.endsWith("-sale-tec")) $(`${prefijo}-sale-ver`).value = "";
       if (id.endsWith("-entra-tec")) $(`${prefijo}-entra-ver`).value = "";
+      if (prefijo === "e7d-sitios") resetOrigenSitios();
       refrescarSelects(prefijo);
       pintar();
     }));
     [`${prefijo}-sale-ver`, `${prefijo}-entra-ver`].forEach(id => $(id).addEventListener("change", () => {
+      if (prefijo === "e7d-sitios") resetOrigenSitios();
       refrescarSelects(prefijo);
       pintar();
     }));
@@ -3376,13 +3394,14 @@ serieLcp("e6b-", true);
       $(`${prefijo}-entra-tec`).value = "";
       $(`${prefijo}-sale-ver`).value = "";
       $(`${prefijo}-entra-ver`).value = "";
-      if (prefijo === "e7d-sitios") $("e7d-sitios-origin").value = "";
+      if (prefijo === "e7d-sitios") resetOrigenSitios();
       refrescarSelects(prefijo);
       pintar();
     });
     $(`${prefijo}-atajos`).addEventListener("click", e => {
       const b = e.target.closest(".atajo");
       if (!b) return;
+      if (prefijo === "e7d-sitios") resetOrigenSitios();
       $(`${prefijo}-sale-tec`).value = b.dataset.sale;
       $(`${prefijo}-entra-tec`).value = b.dataset.entra;
       refrescarSelects(prefijo);

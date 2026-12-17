@@ -4,6 +4,7 @@ Un ítem por avance, con su fecha. "Trabajo desde la entrega anterior" sale de a
 
 ## Entrega 7
 
+- **17/12/2026.** El dropdown Sitio de Δ LCP se restringe a los orígenes con el tipo/Sale→Entra elegidos.
 - **17/12/2026.** El cronograma del estado actual arranca en Plan original (primero en el tab); Actualizado queda al lado.
 - **17/12/2026.** «Todos los sitios» del Δ LCP tiene un dropdown para elegir un sitio (host) dentro del filtro.
 - **17/12/2026.** El cronograma del estado actual tiene vista Actualizado (bitácora hasta el 18/12 + roadmap ASAID + tesis) y Plan original.
