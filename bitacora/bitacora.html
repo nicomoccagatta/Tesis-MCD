@@ -466,6 +466,7 @@
       <details class="trabajo">
         <summary>Trabajo desde la entrega anterior</summary>
         <ul>
+        <li><b>17/12/2026.</b> «Todos los sitios» del Δ LCP tiene un dropdown para elegir un sitio (host) dentro del filtro.</li>
         <li><b>17/12/2026.</b> El cronograma del estado actual tiene vista Actualizado (bitácora hasta el 18/12 + roadmap ASAID + tesis) y Plan original.</li>
         <li><b>16/12/2026.</b> Título de la entrega: «Δ LCP mes a mes, paper ASAID y roadmap al CFP».</li>
         <li><b>16/12/2026.</b> Lectura de los Δ: con/sin cambio, jQuery→React alrededor del evento, pares frecuentes (móvil y escritorio).</li>
@@ -495,6 +496,7 @@
           <label>Versión <select id="e7d-sitios-sale-ver"><option value="">Cualquiera</option></select></label>
           <label>Entra <select id="e7d-sitios-entra-tec"><option value="">Cualquiera</option></select></label>
           <label>Versión <select id="e7d-sitios-entra-ver"><option value="">Cualquiera</option></select></label>
+          <label>Sitio <select id="e7d-sitios-origin"><option value="">Todos</option></select></label>
           <button type="button" id="e7d-sitios-limpiar" class="btn-texto" style="margin-left:auto">Limpiar</button>
         </div>
         <div class="leyenda" id="e7d-sitios-atajos" style="margin-top:2px"></div>
@@ -3255,6 +3257,24 @@ serieLcp("e6b-", true);
     el.innerHTML = opts.map(([val, lab]) => `<option value="${esc(val)}">${esc(lab)}</option>`).join("");
     if ([...el.options].some(o => o.value === v)) el.value = v;
   }
+  function hostDe(origin) {
+    try { return new URL(origin).host; } catch { return origin; }
+  }
+  let origenesKey = "";
+  function refrescarOrigenes(sitios, key) {
+    const el = $("e7d-sitios-origin");
+    if (key === origenesKey) {
+      if (el.value && ![...el.options].some(o => o.value === el.value)) el.value = "";
+      return;
+    }
+    origenesKey = key;
+    const v = el.value;
+    const opts = [["", "Todos"], ...sitios
+      .map(s => [s.origin, hostDe(s.origin)])
+      .sort((a, b) => a[1].localeCompare(b[1], "es"))];
+    llenarSelect(el, opts, v);
+    if (v && ![...el.options].some(o => o.value === v)) el.value = "";
+  }
   function refrescarSelects(prefijo) {
     const c = cat[cliente], f = filtroDe(prefijo);
     llenarSelect($(`${prefijo}-sale-tec`), [["", "Cualquiera"], ...c.techs.map(t => [t, t])], f.saleTec);
@@ -3285,15 +3305,20 @@ serieLcp("e6b-", true);
     const sin = panel.sitios.filter(s => !s.con_cambio);
     const matchSitios = origenesDelFiltro(cliente, fSitios);
     const matchCmp = origenesDelFiltro(cliente, fCmp);
-    const activos = hayFiltro(fSitios)
+    const candidatos = hayFiltro(fSitios)
       ? panel.sitios.filter(s => matchSitios.has(s.origin))
       : panel.sitios;
+    refrescarOrigenes(candidatos);
+    const originSel = $("e7d-sitios-origin").value;
+    const activos = originSel ? candidatos.filter(s => s.origin === originSel) : candidatos;
     const con = hayFiltro(fCmp)
       ? panel.sitios.filter(s => matchCmp.has(s.origin))
       : panel.sitios.filter(s => s.con_cambio);
     const etSitios = etiquetaDe(fSitios), etCmp = etiquetaDe(fCmp), etVent = etiquetaDe(fVent);
 
-    $("e7d-titulo-todos").textContent = etSitios ? "Sitios del filtro" : "Todos los sitios";
+    $("e7d-titulo-todos").textContent = originSel
+      ? hostDe(originSel)
+      : etSitios ? "Sitios del filtro" : "Todos los sitios";
     $("e7d-titulo-cmp").textContent = etCmp ? "Filtro frente a sin cambio" : "Con cambio y sin cambio";
     $("e7d-cmp-desc").textContent = etCmp
       ? `Cian: sitios con «${etCmp}». Ámbar: sitios sin ningún cambio de tecnología o versión en 2025.`
@@ -3301,7 +3326,8 @@ serieLcp("e6b-", true);
     $("e7d-ley-con").textContent = etCmp || "Con cambio";
     $("e7d-ley-sin").textContent = "Sin cambio";
 
-    histograma($("e7d-todos-svg"), [{ nombre: etSitios || "Todos", color: TODOS, deltas: deltas(activos) }]);
+    const nombreTodos = originSel ? hostDe(originSel) : (etSitios || "Todos");
+    histograma($("e7d-todos-svg"), [{ nombre: nombreTodos, color: TODOS, deltas: deltas(activos) }]);
     histograma($("e7d-cmp-svg"), [
       { nombre: etCmp || "Con cambio", color: CON, deltas: deltas(con) },
       { nombre: "Sin cambio", color: SIN, deltas: deltas(sin) },
@@ -3309,9 +3335,11 @@ serieLcp("e6b-", true);
     const vent = deltasVentana(cliente, fVent, ventanaX);
     histograma($("e7d-ventana-svg"), [{ nombre: etVent || "Ventana", color: TODOS, deltas: vent.deltas }]);
     $("e7d-ventana-contador").textContent = `${num(vent.cambios)} cambios · ${num(vent.deltas.length)} Δ · x = ${ventanaX}`;
-    $("e7d-sitios-contador").textContent = etSitios
-      ? `${num(activos.length)} sitios · ${num(deltas(activos).length)} Δ`
-      : `${num(deltas(panel.sitios).length)} Δ · ${num(panel.sitios.length)} sitios`;
+    $("e7d-sitios-contador").textContent = originSel
+      ? `1 sitio · ${num(deltas(activos).length)} Δ`
+      : etSitios
+        ? `${num(activos.length)} sitios · ${num(deltas(activos).length)} Δ`
+        : `${num(deltas(panel.sitios).length)} Δ · ${num(panel.sitios.length)} sitios`;
     $("e7d-cmp-contador").textContent = etCmp
       ? `${num(con.length)} sitios · ${num(deltas(con).length)} Δ`
       : `${num(deltas(con).length)} con cambio · ${num(deltas(sin).length)} sin cambio`;
@@ -3347,6 +3375,7 @@ serieLcp("e6b-", true);
       $(`${prefijo}-entra-tec`).value = "";
       $(`${prefijo}-sale-ver`).value = "";
       $(`${prefijo}-entra-ver`).value = "";
+      if (prefijo === "e7d-sitios") $("e7d-sitios-origin").value = "";
       refrescarSelects(prefijo);
       pintar();
     });
@@ -3363,9 +3392,11 @@ serieLcp("e6b-", true);
     });
   }
 
+  $("e7d-sitios-origin").addEventListener("change", pintar);
   document.querySelectorAll("#e7d-cliente button").forEach(b => b.addEventListener("click", () => {
     cliente = b.dataset.v;
     document.querySelectorAll("#e7d-cliente button").forEach(x => x.classList.toggle("on", x === b));
+    $("e7d-sitios-origin").value = "";
     refrescarTodos();
     pintar();
   }));
