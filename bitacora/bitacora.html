@@ -412,12 +412,31 @@
       <h3 id="cronograma" data-nav="Cronograma">Cronograma</h3>
       <div class="controles plano" style="margin:8px 0 10px">
         <div class="seg-btn" id="crono-vista">
-          <button type="button" data-v="actualizado" class="on">Actualizado</button>
-          <button type="button" data-v="original">Plan original</button>
+          <button type="button" data-v="original" class="on">Plan original</button>
+          <button type="button" data-v="actualizado">Actualizado</button>
         </div>
       </div>
 
-      <div id="crono-actualizado">
+      <div id="crono-original">
+        <div class="tabla-wrap"><table class="t">
+          <thead><tr><th>Semana</th><th>Fechas</th><th>Tareas</th><th>Estado</th></tr></thead>
+          <tbody>
+            <tr class="row-done"><td class="n">1–4</td><td class="mono">31/08–25/09/2026</td><td>Revisión final de literatura, diseño técnico del panel y relevamiento de cobertura del cruce entre fuentes</td><td><span class="estado-pill done">Cerrado</span></td></tr>
+            <tr class="row-progress"><td class="n">5–10</td><td class="mono">28/09–06/11/2026</td><td>Construcción del panel HTTP Archive + CrUX (pipeline SQL, dimensión SCD-2 de tecnología)</td><td><span class="estado-pill progress">En curso</span></td></tr>
+            <tr class="row-extra"><td class="n">Adicional</td><td class="mono">24/09–02/10/2026</td><td>Pedido de la reunión del 24/09: librerías asociadas a cada versión de framework y grafo bipartito sitio ↔ librería</td><td><span class="estado-pill">Exploración inicial</span></td></tr>
+            <tr class="row-progress"><td class="n">11–16</td><td class="mono">09/11–18/12/2026</td><td>Detección de eventos de migración y validación manual de una muestra contra Wayback Machine</td><td><span class="estado-pill progress">En curso</span></td></tr>
+            <tr><td class="n">17–24</td><td class="mono">21/12/2026–12/02/2027</td><td>Selección de pares tecnológicos y armado del grupo de control por puntaje de propensión</td><td>Diseño cuasi-experimental</td></tr>
+            <tr><td class="n">25–28</td><td class="mono">15/02–12/03/2027</td><td>Verificación del supuesto de tendencias paralelas y ajustes al emparejamiento</td><td>Validación de supuestos</td></tr>
+            <tr><td class="n">29–34</td><td class="mono">15/03–23/04/2027</td><td>Estimación DiD escalonado (Callaway y Sant'Anna) sobre jQuery→React, con TWFE como referencia</td><td>Resultados H1 y H3</td></tr>
+            <tr><td class="n">35–38</td><td class="mono">26/04–21/05/2027</td><td>Extensión a los pares restantes y réplica con el estimador de Sun y Abraham</td><td>Análisis de robustez</td></tr>
+            <tr><td class="n">39–42</td><td class="mono">24/05–18/06/2027</td><td>Heterogeneidad de efectos con bosques aleatorios causales</td><td>CATE por covariables</td></tr>
+            <tr><td class="n">43–48</td><td class="mono">21/06–30/07/2027</td><td>Redacción final de la tesis y preparación de la defensa</td><td>Tesis finalizada</td></tr>
+          </tbody>
+        </table></div>
+        <div class="nota">Verde: cerrado · amarillo: en curso (construcción del panel y detección de eventos van en paralelo) · rayado: adicional al plan. Cronograma del documento escrito.</div>
+      </div>
+
+      <div id="crono-actualizado" hidden>
         <div class="tabla-wrap"><table class="t">
           <thead><tr><th>Semana</th><th>Fechas</th><th>Tareas</th><th>Estado</th></tr></thead>
           <tbody>
@@ -437,25 +456,6 @@
         </table></div>
         <div class="nota">Hasta el 18/12: lo hecho en la bitácora. Del 17/12 al 31/03: roadmap ASAID (reuniones con Ariel y Carlos). Después: robustez, CATE y tesis, como en el plan original.</div>
       </div>
-
-      <div id="crono-original" hidden>
-        <div class="tabla-wrap"><table class="t">
-          <thead><tr><th>Semana</th><th>Fechas</th><th>Tareas</th><th>Estado</th></tr></thead>
-          <tbody>
-            <tr class="row-done"><td class="n">1–4</td><td class="mono">31/08–25/09/2026</td><td>Revisión final de literatura, diseño técnico del panel y relevamiento de cobertura del cruce entre fuentes</td><td><span class="estado-pill done">Cerrado</span></td></tr>
-            <tr class="row-progress"><td class="n">5–10</td><td class="mono">28/09–06/11/2026</td><td>Construcción del panel HTTP Archive + CrUX (pipeline SQL, dimensión SCD-2 de tecnología)</td><td><span class="estado-pill progress">En curso</span></td></tr>
-            <tr class="row-extra"><td class="n">Adicional</td><td class="mono">24/09–02/10/2026</td><td>Pedido de la reunión del 24/09: librerías asociadas a cada versión de framework y grafo bipartito sitio ↔ librería</td><td><span class="estado-pill">Exploración inicial</span></td></tr>
-            <tr class="row-progress"><td class="n">11–16</td><td class="mono">09/11–18/12/2026</td><td>Detección de eventos de migración y validación manual de una muestra contra Wayback Machine</td><td><span class="estado-pill progress">En curso</span></td></tr>
-            <tr><td class="n">17–24</td><td class="mono">21/12/2026–12/02/2027</td><td>Selección de pares tecnológicos y armado del grupo de control por puntaje de propensión</td><td>Diseño cuasi-experimental</td></tr>
-            <tr><td class="n">25–28</td><td class="mono">15/02–12/03/2027</td><td>Verificación del supuesto de tendencias paralelas y ajustes al emparejamiento</td><td>Validación de supuestos</td></tr>
-            <tr><td class="n">29–34</td><td class="mono">15/03–23/04/2027</td><td>Estimación DiD escalonado (Callaway y Sant'Anna) sobre jQuery→React, con TWFE como referencia</td><td>Resultados H1 y H3</td></tr>
-            <tr><td class="n">35–38</td><td class="mono">26/04–21/05/2027</td><td>Extensión a los pares restantes y réplica con el estimador de Sun y Abraham</td><td>Análisis de robustez</td></tr>
-            <tr><td class="n">39–42</td><td class="mono">24/05–18/06/2027</td><td>Heterogeneidad de efectos con bosques aleatorios causales</td><td>CATE por covariables</td></tr>
-            <tr><td class="n">43–48</td><td class="mono">21/06–30/07/2027</td><td>Redacción final de la tesis y preparación de la defensa</td><td>Tesis finalizada</td></tr>
-          </tbody>
-        </table></div>
-        <div class="nota">Verde: cerrado · amarillo: en curso (construcción del panel y detección de eventos van en paralelo) · rayado: adicional al plan. Cronograma del documento escrito.</div>
-      </div>
     </section>
 
     <!-- ============================== ENTREGA 7 ============================== -->
@@ -466,6 +466,7 @@
       <details class="trabajo">
         <summary>Trabajo desde la entrega anterior</summary>
         <ul>
+        <li><b>17/12/2026.</b> El cronograma del estado actual arranca en Plan original (primero en el tab); Actualizado queda al lado.</li>
         <li><b>17/12/2026.</b> «Todos los sitios» del Δ LCP tiene un dropdown para elegir un sitio (host) dentro del filtro.</li>
         <li><b>17/12/2026.</b> El cronograma del estado actual tiene vista Actualizado (bitácora hasta el 18/12 + roadmap ASAID + tesis) y Plan original.</li>
         <li><b>16/12/2026.</b> Título de la entrega: «Δ LCP mes a mes, paper ASAID y roadmap al CFP».</li>

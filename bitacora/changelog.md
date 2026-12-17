@@ -4,6 +4,7 @@ Un ítem por avance, con su fecha. "Trabajo desde la entrega anterior" sale de a
 
 ## Entrega 7
 
+- **17/12/2026.** El cronograma del estado actual arranca en Plan original (primero en el tab); Actualizado queda al lado.
 - **17/12/2026.** «Todos los sitios» del Δ LCP tiene un dropdown para elegir un sitio (host) dentro del filtro.
 - **17/12/2026.** El cronograma del estado actual tiene vista Actualizado (bitácora hasta el 18/12 + roadmap ASAID + tesis) y Plan original.
 - **16/12/2026.** Título de la entrega: «Δ LCP mes a mes, paper ASAID y roadmap al CFP».
