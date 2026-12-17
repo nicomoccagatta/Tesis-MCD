@@ -4,6 +4,7 @@ Un ítem por avance, con su fecha. "Trabajo desde la entrega anterior" sale de a
 
 ## Entrega 7
 
+- **17/12/2026.** El cronograma del estado actual tiene vista Actualizado (bitácora hasta el 18/12 + roadmap ASAID + tesis) y Plan original.
 - **16/12/2026.** Título de la entrega: «Δ LCP mes a mes, paper ASAID y roadmap al CFP».
 - **16/12/2026.** Lectura de los Δ: con/sin cambio, jQuery→React alrededor del evento, pares frecuentes (móvil y escritorio).
 - **16/12/2026.** Roadmap al CFP ASAID (31/03/2027): Desde/Hasta, reuniones con Ariel y Carlos (17/12, 21/01, 25/02, 11/03, 25/03), envío el 31/03.
