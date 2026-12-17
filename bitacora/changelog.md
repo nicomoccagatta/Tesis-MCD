@@ -2,6 +2,18 @@
 
 Un ítem por avance, con su fecha. "Trabajo desde la entrega anterior" sale de acá: se agrega el ítem en la entrega que corresponde y después se corre `analisis/.venv/bin/python bitacora/armar_bitacora.py`. No se redacta esa lista en el HTML. En la página el orden es cronológico descendente: lo aplica `armar_bitacora.py`, aunque acá queden anotados en otro orden.
 
+## Entrega 7
+
+- **17/12/2026.** El dropdown Sitio de Δ LCP se restringe a los orígenes con el tipo/Sale→Entra elegidos.
+- **17/12/2026.** El cronograma del estado actual arranca en Plan original (primero en el tab); Actualizado queda al lado.
+- **17/12/2026.** «Todos los sitios» del Δ LCP tiene un dropdown para elegir un sitio (host) dentro del filtro.
+- **17/12/2026.** El cronograma del estado actual tiene vista Actualizado (bitácora hasta el 18/12 + roadmap ASAID + tesis) y Plan original.
+- **16/12/2026.** Título de la entrega: «Δ LCP mes a mes, paper ASAID y roadmap al CFP».
+- **16/12/2026.** Lectura de los Δ: con/sin cambio, jQuery→React alrededor del evento, pares frecuentes (móvil y escritorio).
+- **16/12/2026.** Roadmap al CFP ASAID (31/03/2027): Desde/Hasta, reuniones con Ariel y Carlos (17/12, 21/01, 25/02, 11/03, 25/03), envío el 31/03.
+- **16/12/2026.** Histogramas de Δ LCP mes a mes con filtros Sale → Entra (tipo y versión), comparación con/sin cambio y ventana alrededor del cambio (x = 1–3).
+- **15/12/2026.** Primer borrador del paper para ASAID (55 JAIIO) en formato oficial LNCS + APA 7 (`TP Latex/Paper-ASAID/main.tex`, 12 páginas), armado con los datos y resultados preliminares de la bitácora.
+
 ## Entrega 6
 
 - **03/12/2026.** El documento escrito pasa al formato de una tesis (`TP Latex/Project/main.tex`), sin cronograma y con una hoja en blanco después de la carátula.

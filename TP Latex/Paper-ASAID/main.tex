@@ -1,0 +1,452 @@
+% Paper para ASAID (55 JAIIO - SADIO)
+% Plantilla oficial Springer LNCS adaptada por SADIO (APA 7 vía biblatex)
+\documentclass{llncs}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english,spanish,es-tabla]{babel}
+\usepackage{csquotes}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{xcolor}
+\definecolor{itbablue}{RGB}{0,43,73}
+\definecolor{itbagris}{RGB}{130,138,145}
+\usepackage{tikz}
+\usetikzlibrary{calc,positioning,arrows.meta,decorations.pathreplacing}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{hyperref}
+\renewcommand\UrlFont{\color{blue}\rmfamily}
+\urlstyle{rm}
+
+\usepackage[style=apa]{biblatex}
+\addbibresource{referencias.bib}
+
+\begin{document}
+
+% ============================================================================
+% VERSIÓN EN INGLÉS (requerida primero por 55 JAIIO)
+% ============================================================================
+\selectlanguage{english}
+
+\title{Causal Effect of Frontend Technology Migrations on Real User Experience}
+\titlerunning{Causal Effect of Frontend Technology Migrations}
+
+\author{Nicolás Moccagatta\inst{1}\orcidID{0000-0000-0000-0000} \and
+Ariel Olaf Salgado Corrado\inst{1}\orcidID{0000-0000-0000-0000} \and
+Carlos Sarraute\inst{1}\orcidID{0000-0000-0000-0000}}
+
+\authorrunning{N. Moccagatta et al.}
+
+\institute{Instituto Tecnológico de Buenos Aires (ITBA), Buenos Aires, Argentina\\
+\email{\{nmoccagatta, aosalgado, csarraute\}@itba.edu.ar}}
+
+\maketitle
+
+\begin{abstract}
+Teams that maintain websites often migrate their frontend technology, for example from jQuery to React or away from WordPress, expecting the site to feel faster. The evidence behind that expectation is thin. Industry reports compare different sites at a single point in time, and academic benchmarks run small test applications in a lab, so neither can separate the effect of the technology from everything else that differs between sites. We describe a panel design to estimate the causal effect of frontend migrations on real user experience, measured with Core Web Vitals (LCP, INP and CLS). The panel joins monthly technology detections from HTTP Archive with device-level percentiles from the Chrome User Experience Report (CrUX). Sustained migrations are treated as staggered adoption and will be estimated with the Callaway and Sant'Anna difference-in-differences estimator against matched controls. So far we have built a fixed 2025 cohort of 7,717 mobile and 6,390 desktop origins and audited technology detection. Adding the \texttt{aurora} custom metric to Wappalyzer raises React site-months by 36.5\% on mobile and the share with a known React version from 12\% to 96\%. Across 501 mobile and 420 desktop sustained framework migrations, the descriptive change in LCP over the year is centered on zero, both for sites that changed technology and for those that did not. The causal estimation is still ahead.
+
+\keywords{causal inference \and difference-in-differences \and core web vitals \and frontend frameworks \and web performance}
+\end{abstract}
+
+% ============================================================================
+% VERSIÓN EN ESPAÑOL (título y resumen)
+% ============================================================================
+\selectlanguage{spanish}
+
+\begin{center}
+\vspace{1cm}
+{\Large \bfseries\boldmath Efecto causal de las migraciones de tecnología frontend sobre la experiencia de usuario real}
+\vspace{0.5cm}
+\end{center}
+
+\begin{abstract}
+Los equipos que mantienen sitios web migran seguido su tecnología frontend, por ejemplo de jQuery a React o dejando WordPress, con la expectativa de que el sitio se sienta más rápido. La evidencia que respalda esa expectativa es escasa. Los reportes de la industria comparan sitios distintos en un solo momento y los benchmarks académicos miden aplicaciones de prueba en laboratorio, de modo que ninguno separa el efecto de la tecnología de todo lo demás que distingue a un sitio de otro. Describimos un diseño de panel para estimar el efecto causal de las migraciones frontend sobre la experiencia de usuario real, medida con Core Web Vitals (LCP, INP y CLS). El panel une las detecciones mensuales de tecnología de HTTP Archive con los percentiles por dispositivo del Chrome User Experience Report (CrUX). Las migraciones sostenidas se tratan como adopción escalonada y se estimarán con el estimador de diferencias en diferencias de Callaway y Sant'Anna, contra controles emparejados. Hasta ahora construimos una cohorte fija de 2025 con 7.717 orígenes móviles y 6.390 de escritorio, y auditamos la detección de tecnología. Sumar la métrica \texttt{aurora} a Wappalyzer aumenta en 36,5\,\% los sitio-mes con React en móvil y lleva del 12\,\% al 96\,\% la proporción con versión de React conocida. Sobre 501 migraciones sostenidas de framework en móvil y 420 en escritorio, la variación descriptiva del LCP a lo largo del año se concentra alrededor de cero, tanto en los sitios que cambiaron de tecnología como en los que no. La estimación causal todavía no está hecha.
+
+\keywords{inferencia causal \and diferencias en diferencias \and core web vitals \and frameworks frontend \and rendimiento web}
+\end{abstract}
+
+\vspace{0.5cm}
+\setcounter{page}{1}
+
+% ============================================================================
+% 1. INTRODUCCIÓN
+% ============================================================================
+\section{Introducción}
+\label{sec:introduccion}
+
+Cuando alguien abre un sitio desde el celular, lo que más nota es cuánto tarda en aparecer algo útil y cuánto tarda la página en responder cuando toca la pantalla. Google resumió esa idea en tres métricas llamadas Core Web Vitals. El \textit{Largest Contentful Paint} (LCP) es el tiempo hasta que se dibuja el elemento más grande de la pantalla. El \textit{Interaction to Next Paint} (INP) es la demora en responder a una interacción. El \textit{Cumulative Layout Shift} (CLS) mide cuánto se mueve el contenido mientras la página carga. Las tres se miden en navegadores Chrome reales y se publican cada mes en el Chrome User Experience Report (CrUX) \parencite{chromedev2025cruxmethodology}.
+
+HTTP Archive, por su lado, visita todos los meses millones de sitios y registra qué tecnologías usa cada uno (WordPress, jQuery, React, Vue, Next.js y otras), con Wappalyzer y algunas métricas propias. Desde 2018 toma de CrUX la lista de sitios a visitar, pero son dos fuentes distintas. Cruzarlas permite seguir a los mismos sitios en el tiempo y ver qué pasa con su experiencia de usuario cuando cambian de tecnología.
+
+Las migraciones suelen justificarse con una mejora de rendimiento que casi nunca se verifica. Lo que existe tiene tres límites. Los reportes de la industria comparan sitios distintos en un mismo mes \parencite{httparchive2025cwvtech,httparchive2025almanac}, así que la tecnología queda mezclada con el presupuesto, el rubro o la antigüedad de cada sitio. Los trabajos académicos sobre frameworks miden aplicaciones de prueba en laboratorio \parencite{tong2023comparative} o resumen literatura sin datos propios \parencite{tulsyan2024impact}. Y la revisión sistemática más reciente sobre predicción de rendimiento web, con 6.657 registros identificados entre 2010 y 2024 y 30 estudios incluidos, no encontró ninguno que estime el efecto de una decisión tecnológica sobre usuarios reales \parencite{ghattas2025review}.
+
+Este trabajo apunta a ese hueco. Queremos saber si migrar desde tecnologías con mucho JavaScript bloqueante hacia frameworks modernos (por ejemplo de jQuery a React) mejora el LCP y el INP respecto de lo que habría pasado sin migrar (H1). También si el efecto cambia según el tipo de migración y el tráfico del sitio, con más mejora al partir de tecnologías antiguas que entre frameworks ya modernos (H2). Y cuánto se aparta el estimador clásico de efectos fijos bidireccionales (TWFE) de uno pensado para adopción escalonada \parencite{callawaysantanna2021} (H3).
+
+El artículo describe el panel, la detección de cambios y los resultados descriptivos obtenidos hasta ahora. La estimación causal todavía no está hecha. La Sección~\ref{sec:trabajo-relacionado} resume los antecedentes, la~\ref{sec:datos} los datos, la~\ref{sec:metodologia} el diseño, la~\ref{sec:resultados} lo hecho hasta ahora, la~\ref{sec:amenazas} las limitaciones y la~\ref{sec:conclusiones} los próximos pasos.
+
+% ============================================================================
+% 2. TRABAJO RELACIONADO
+% ============================================================================
+\section{Trabajo relacionado}
+\label{sec:trabajo-relacionado}
+
+\subsection{Tecnología web y rendimiento}
+
+El \textit{Core Web Vitals Technology Report} \parencite{httparchive2025cwvtech} y el capítulo de rendimiento del \textit{Web Almanac} \parencite{httparchive2025almanac}, ambos de HTTP Archive, cruzan la tecnología detectada con los datos de CrUX. Usan las mismas fuentes que este trabajo, pero de forma transversal: informan qué proporción de los sitios con cada tecnología pasa los umbrales de Core Web Vitals en un mes dado, sin seguirlos en el tiempo y sin corregir por diferencias previas entre ellos.
+
+En la literatura académica, \textcite{tong2023comparative} comparan React, Vue y Next.js sobre aplicaciones de referencia hechas para el experimento, y miden tiempos de respuesta y operaciones sobre el DOM. Hay control experimental, pero a pequeña escala y sin tráfico real. \textcite{tulsyan2024impact} no hacen un experimento propio: reúnen literatura y casos de la industria sobre el impacto de los frameworks de JavaScript, sin análisis cuantitativo sobre sitios en producción.
+
+CrUX y HTTP Archive también se usaron a gran escala con otros fines. \textcite{ruth2022toppling} evaluaron la exactitud de varios rankings de popularidad web y concluyeron que CrUX es el que mejor refleja el tráfico real. \textcite{sengupta2023crux} describen la experiencia de navegación en CrUX por dispositivo y país, sin considerar tecnología ni migraciones. \textcite{beugin2026lessons} combinan crawls de HTTP Archive con CrUX a lo largo de siete años para seguir la adopción y el abandono de APIs de Privacy Sandbox. Su estructura de panel se parece a la nuestra, pero describe la adopción y no estima efectos sobre métricas de experiencia.
+
+La revisión de \textcite{ghattas2025review} siguió el protocolo PRISMA sobre siete bases académicas entre 2010 y 2024. Partió de 6.657 registros, quedaron 1.651 sin duplicados y en inglés, 780 pasaron el cribado por título y resumen, 120 se evaluaron a texto completo y 30 se incluyeron. Concluye que el campo se concentra en modelos que predicen un puntaje de rendimiento, sobre todo en sitios de gobierno y educación, y que ningún estudio estima el efecto causal de decisiones de arquitectura frontend sobre usuarios reales.
+
+\subsection{Inferencia causal con tratamiento escalonado}
+
+El diseño clásico de diferencias en diferencias compara la evolución de unidades tratadas y no tratadas antes y después de una intervención \parencite{cardkrueger1994}. Cuando las unidades adoptan el tratamiento en meses distintos, como pasa con las migraciones, el estimador de efectos fijos bidireccionales (TWFE) puede quedar sesgado, porque termina usando como control a unidades que ya fueron tratadas. \textcite{goodmanbacon2021} formalizó ese problema.
+
+\textcite{callawaysantanna2021} proponen estimar el efecto sobre los tratados, $ATT(g,t)$, por cohorte de adopción $g$ y período $t$, usando como control a unidades nunca tratadas o todavía no tratadas, y agregar después esos efectos. \textcite{sunabraham2021} resuelven el mismo problema con una regresión que interactúa cohorte y tiempo relativo al evento. Para ver si el efecto varía con características del sitio sin fijar una forma funcional, los bosques aleatorios causales de \textcite{wagerathey2018} estiman efectos condicionales a covariables.
+
+% ============================================================================
+% 3. DATOS Y CONSTRUCCIÓN DEL PANEL
+% ============================================================================
+\section{Datos y construcción del panel}
+\label{sec:datos}
+
+\subsection{Fuentes y cobertura}
+
+Los datos son públicos y están en BigQuery. De HTTP Archive usamos \texttt{httparchive.crawl.pages}, que guarda para cada página raíz la tecnología detectada por Wappalyzer y las métricas propias del crawl. De CrUX usamos la tabla \texttt{chrome-ux-report.materialized.device\_summary}, con el percentil 75 (p75) mensual de LCP, INP y CLS para móvil y escritorio. La unidad de análisis es el origen web por mes y dispositivo, y no se usan datos de personas.
+
+Tomamos julio de 2026 como mes común para dimensionar el cruce. CrUX cubre \textbf{18.059.068} orígenes ese mes, con datos mensuales desde octubre de 2017, y HTTP Archive releva \textbf{16.268.243} páginas raíz. En CrUX, el LCP está presente en el 97,3\,\% de los orígenes, y de ellos el 70,8\,\% está en \textit{Good} ($\leq 2{,}5$\,s), el 19,8\,\% en \textit{Needs Improvement} y el 9,4\,\% en \textit{Poor} ($> 4$\,s). El INP está en el 70,1\,\% de los orígenes (88,4\,\% \textit{Good} con $\leq 200$\,ms, 9,5\,\% \textit{Needs Improvement}, 2,0\,\% \textit{Poor} con $> 500$\,ms) y el CLS en el 99,4\,\% (87,2\,\% \textit{Good} con $\leq 0{,}10$, 6,5\,\% \textit{Needs Improvement}, 6,3\,\% \textit{Poor} con $> 0{,}25$). La Figura~\ref{fig:semaforo} muestra esa distribución y la Tabla~\ref{tab:variables} lista las variables del panel.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    xbar stacked,
+    width=0.82\textwidth, height=3.8cm,
+    xmin=0, xmax=100,
+    xlabel={\% de orígenes con dato en la métrica},
+    xlabel style={font=\footnotesize},
+    ytick=data,
+    symbolic y coords={CLS,INP,LCP},
+    y tick label style={font=\footnotesize},
+    x tick label style={font=\scriptsize},
+    bar width=12pt,
+    axis lines=left,
+    legend style={at={(0.5,-0.45)}, anchor=north, legend columns=3,
+                  font=\scriptsize, draw=gray!40},
+]
+\addplot[fill=itbablue, draw=none] coordinates {(70.8,LCP) (88.4,INP) (87.2,CLS)};
+\addplot[fill=itbablue!35, draw=none] coordinates {(19.8,LCP) (9.5,INP) (6.5,CLS)};
+\addplot[fill=itbagris, draw=none] coordinates {(9.4,LCP) (2.0,INP) (6.3,CLS)};
+\legend{Good, Needs Improvement, Poor}
+\end{axis}
+\end{tikzpicture}
+\caption{Distribución de calidad de Core Web Vitals en CrUX (julio de 2026) según los umbrales oficiales de Google. La base de cada barra son los orígenes con dato en esa métrica: 97,3\,\% para LCP, 70,1\,\% para INP y 99,4\,\% para CLS.}
+\label{fig:semaforo}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Variables operativas del panel.}
+\label{tab:variables}
+\scriptsize
+\begin{tabular}{@{}p{2.9cm}p{2.7cm}p{2.2cm}p{3.9cm}@{}}
+\toprule
+\textbf{Variable} & \textbf{Fuente} & \textbf{Granularidad} & \textbf{Rol en el diseño} \\
+\midrule
+Tecnología detectada (Wappalyzer + \texttt{aurora}) & HTTP Archive, \texttt{crawl.pages} & Origen, mes y cliente & Define el tratamiento: su cambio sostenido es el evento de migración \\
+p75 de LCP & CrUX, \texttt{device\_summary} & Origen, mes y dispositivo & Resultado principal (H1) \\
+p75 de INP & CrUX, \texttt{device\_summary} & Origen, mes y dispositivo & Resultado principal (H1) \\
+p75 de CLS & CrUX, \texttt{device\_summary} & Origen, mes y dispositivo & Resultado secundario \\
+Rango de tráfico & CrUX & Origen y mes & Covariable de emparejamiento y eje de heterogeneidad (H2) \\
+País predominante & CrUX (tablas por país) & Origen y mes & Covariable de emparejamiento \\
+Cliente (móvil o escritorio) & HTTP Archive & Origen y mes & Los paneles se arman por separado \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+El corpus de HTTP Archive no crece de forma pareja (Figura~\ref{fig:panel}). Después de la expansión de 2022 a 2023 se estabiliza, y desde mediados de 2023 oscila entre 15,5 y 17,2 millones de páginas raíz, con mínimos en enero y máximos a mitad de año. Por eso la ventana 2023 a 2026 es la más cómoda para armar paneles balanceados.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.92\textwidth, height=5.0cm,
+    ylabel={Páginas raíz en el crawl (millones)},
+    ylabel style={font=\footnotesize},
+    ymin=0, ymax=19.5,
+    xmin=0.4, xmax=14.6,
+    xtick={1,...,14},
+    xticklabels={01/20,07/20,01/21,07/21,01/22,07/22,01/23,07/23,
+                 01/24,07/24,01/25,07/25,01/26,07/26},
+    x tick label style={font=\scriptsize, rotate=45, anchor=north east},
+    y tick label style={font=\scriptsize},
+    grid=major, grid style={gray!20},
+    axis lines=left,
+    mark size=1.6pt,
+]
+\fill[itbablue!7] (axis cs:7,0) rectangle (axis cs:14.6,19.5);
+\node[font=\scriptsize\itshape, itbablue, anchor=north east]
+      at (axis cs:14.4,5.6) {ventana estable 2023--2026};
+\addplot[color=itbablue, thick, mark=*] coordinates {
+    (1,5.660) (2,6.975) (3,7.824) (4,8.217) (5,8.446) (6,10.787) (7,16.748)
+    (8,17.174) (9,15.792) (10,16.745) (11,15.701) (12,16.273) (13,15.480) (14,16.268)
+};
+\end{axis}
+\end{tikzpicture}
+\caption{Páginas raíz únicas relevadas por HTTP Archive en cortes semestrales (enero y julio, 2020 a 2026). Desde 2023 la serie se estabiliza y solo muestra oscilación estacional.}
+\label{fig:panel}
+\end{figure}
+
+\subsection{Chequeo exploratorio sobre dos cortes anuales}
+\label{sec:exploratorio}
+
+Antes de armar el panel mensual hicimos un cálculo exploratorio con dos cortes separados por un año, junio de 2025 y junio de 2026, sobre todas las páginas raíz presentes en el crawl móvil de ambos meses. Para tres pares de tecnologías calculamos un diferencias en diferencias simple de dos períodos, sin emparejamiento y sin pedir persistencia (Tabla~\ref{tab:exploratorio}).
+
+\begin{table}[t]
+\centering
+\caption{Diferencias en diferencias exploratorio de dos períodos (junio de 2025 contra junio de 2026, universo móvil completo). Milisegundos; un valor negativo indica mejora del grupo migrado respecto de su control.}
+\label{tab:exploratorio}
+\scriptsize
+\begin{tabular}{@{}lrrccc@{}}
+\toprule
+\textbf{Par} & \textbf{Migrados} & \textbf{Control} & \textbf{LCP previo (mig./ctrl.)} & \textbf{DiD LCP} & \textbf{DiD INP} \\
+\midrule
+jQuery $\to$ React    & 62.457 & 6.898.203 & 2.100 / 1.900 & $+41$  & $+41$ \\
+Abandono de WordPress & 65.407 &   627.691 & 2.400 / 2.100 & $-671$ & $+12$ \\
+React $\to$ Next.js   &  9.059 &   751.129 & 2.200 / 1.900 & $-34$  & $0$   \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Para jQuery a React el resultado crudo va en contra de H1: el grupo migrado queda 41\,ms por detrás de su control, tanto en LCP como en INP. El abandono de WordPress mejora el LCP en 671\,ms y React a Next.js lo mejora apenas en 34\,ms. Leído así, migrar a React empeoraría la experiencia, pero hay dos motivos para no leerlo así. Los sitios que migran parten entre 200 y 300\,ms más lentos que los que no migran en los tres pares, lo que favorece la reversión a la media y confunde el efecto. Y con solo dos cortes no se distingue en qué mes del año migró cada sitio, de modo que alguien que migró en julio de 2025 pesa igual que alguien que migró en mayo de 2026. Además no se pidió persistencia, así que parte de los eventos puede ser ruido de detección. Ese ejercicio sirve para ver que el cruce produce grupos de tamaño suficiente y que la respuesta ingenua difiere de la que da un diseño con control adecuado.
+
+% ============================================================================
+% 4. METODOLOGÍA
+% ============================================================================
+\section{Metodología}
+\label{sec:metodologia}
+
+Cada migración sostenida se trata como un cuasi-experimento natural. El efecto que se busca es la distancia, después del evento, entre la trayectoria observada del sitio que migró y la que habría seguido sin migrar, aproximada con un control emparejado (Figura~\ref{fig:diseno}). El período previo no aporta a la estimación, pero es donde se contrasta que tratado y control evolucionaban en paralelo.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.88\textwidth, height=5.0cm,
+    xmin=-4.5, xmax=4.6, ymin=2.15, ymax=3.65,
+    xlabel={Meses respecto del evento de migración},
+    ylabel={LCP p75 (menor es mejor)},
+    xlabel style={font=\footnotesize}, ylabel style={font=\footnotesize},
+    xtick={-4,-3,-2,-1,0,1,2,3},
+    ytick=\empty,
+    x tick label style={font=\scriptsize},
+    axis lines=left,
+    clip=false,
+    legend style={at={(0.5,-0.32)}, anchor=north, legend columns=3,
+                  font=\scriptsize, draw=gray!40},
+]
+\fill[gray!8] (axis cs:-4.5,2.15) rectangle (axis cs:0,3.65);
+\draw[dashed, gray!70] (axis cs:0,2.15) -- (axis cs:0,3.55);
+\node[font=\scriptsize\itshape, gray!65, anchor=north west] at (axis cs:-4.35,3.58)
+      {ventana previa: chequeo de tendencias paralelas};
+
+\addplot[color=itbablue, thick, mark=*, mark size=1.5pt] coordinates {
+    (-4,3.30) (-3,3.26) (-2,3.21) (-1,3.16) (0,3.11)
+    (1,2.72) (2,2.56) (3,2.50)
+};
+\addlegendentry{Sitio que migra}
+
+\addplot[color=itbagris, thick, mark=square*, mark size=1.4pt] coordinates {
+    (-4,3.00) (-3,2.96) (-2,2.91) (-1,2.86) (0,2.81)
+    (1,2.77) (2,2.72) (3,2.68)
+};
+\addlegendentry{Control emparejado}
+
+\addplot[color=itbablue, thick, dashed, forget plot] coordinates {
+    (0,3.11) (1,3.07) (2,3.02) (3,2.98)
+};
+\addlegendimage{color=itbablue, thick, dashed}
+\addlegendentry{Contrafáctico}
+
+\draw[decorate, decoration={brace, amplitude=5pt}, itbablue, thick]
+    (axis cs:3.18,2.98) -- (axis cs:3.18,2.50)
+    node[midway, right=6pt, font=\scriptsize, itbablue] {ATT};
+\end{axis}
+\end{tikzpicture}
+\caption{Esquema ilustrativo del diseño para un sitio tratado y su control emparejado. Los valores no son datos reales.}
+\label{fig:diseno}
+\end{figure}
+
+El panel se arma en BigQuery, mes a mes y por separado para móvil y escritorio. La cohorte se fija al inicio de la ventana, según el estado de cada sitio antes de cualquier migración, para no introducir sesgo de supervivencia. La tecnología se guarda como una dimensión de cambio lento (SCD tipo 2), con una fila por origen, tecnología y rango de vigencia, y el inicio de vigencia de un valor nuevo marca la fecha del evento.
+
+Una migración sostenida exige tres meses observados con el framework de origen y tres con el de destino, sin otro cambio en el medio. La detección combina Wappalyzer con \texttt{aurora}, y se prevé validar una muestra a mano contra copias históricas en Wayback Machine.
+
+Para cada sitio migrado se busca un control entre los que no migraron en la misma ventana. El emparejamiento usa un puntaje de propensión (gradient boosting y vecinos más cercanos) calculado solo con información anterior al evento: rango de tráfico, país predominante y trayectoria previa de las métricas. Las tendencias paralelas se contrastan en la ventana previa.
+
+El efecto se estima con el estimador de \textcite{callawaysantanna2021}, a través del paquete \texttt{did} de R invocado desde Python con \texttt{rpy2}. Se repite con el de \textcite{sunabraham2021} (\texttt{pyfixest}) como control de robustez y se contrasta con TWFE (\texttt{statsmodels}) para evaluar H3. Los errores estándar se agrupan por origen y, al comparar varios pares de tecnologías a la vez, se corrige con Benjamini y Hochberg. Para H2 se ajustan bosques causales \parencite{wagerathey2018} con \texttt{econml} o \texttt{grf}, y se mira cómo cambia el efecto según el par de migración, el tráfico y el país.
+
+% ============================================================================
+% 5. RESULTADOS PRELIMINARES
+% ============================================================================
+\section{Resultados preliminares sobre la cohorte fija de 2025}
+\label{sec:resultados}
+
+Hasta ahora están hechos el panel de 2025, la auditoría de la detección y la descripción de los cambios y las migraciones. La estimación causal no. Las cifras de esta sección son descriptivas y no son estimaciones del ATT.
+
+\subsection{Cohorte fija y detección}
+
+CrUX publica el rango de tráfico en tramos. Si se conserva solo el top 10.000 de cada mes, un sitio que baja de tramo desaparece del panel aunque siga existiendo, y con ese filtro solo el 26\,\% de los sitios quedaba los doce meses de 2025. Por eso fijamos la cohorte en las páginas raíz con rango $\leq 10.000$ en enero de 2025 (según la lista de CrUX de diciembre de 2024, anterior a la ventana) y las seguimos todo el año sin volver a filtrar. Resultan \textbf{7.717} orígenes en móvil y \textbf{6.390} en escritorio.
+
+Un mes sin tecnologías detectadas no se toma como abandono. En móvil hay 9.843 sitio-mes en esa situación y 6.287 conservan métricas en CrUX. Para 8.279 de ellos HTTP Archive no visitó el sitio ese mes, y el resto corresponde a visitas con la lista de Wappalyzer vacía.
+
+El catálogo de trabajo tiene 45 tecnologías frontend en siete familias (React, jQuery, Vue, WordPress, Svelte, Angular y Otros), armadas con la relación \texttt{implies} de Wappalyzer. Al auditar la detección vimos que la regla de React del fork de Wappalyzer que usa HTTP Archive no reconoce \texttt{hydrateRoot}, la API de React~18. Un caso es \texttt{netflix.com}, que aparece sin React desde octubre de 2025 por ese motivo. En una muestra de 10.000 páginas, Wappalyzer no detecta React en el 28,6\,\% de las páginas donde la métrica \texttt{aurora} sí lo encuentra. \texttt{aurora} lee en la página lo que ejecutan React, Next.js, Nuxt, Angular y Svelte, y la incorporamos como segunda fuente. Revisamos además otros campos de \texttt{custom\_metrics} (\texttt{cms}, \texttt{javascript}, \texttt{markup}, \texttt{css\_variables}) sobre esa muestra y para detectar frameworks solo sirven Wappalyzer y \texttt{aurora}.
+
+En la cohorte móvil de 2025, al sumar \texttt{aurora} los sitio-mes con React pasan de 15.794 a 21.565 ($+36{,}5$\,\%) y la proporción con versión de React conocida pasa del 12\,\% al 96\,\%. Los sitios con algún cambio registrado pasan de 1.900 a 2.103.
+
+\subsection{Cambios y migraciones sostenidas}
+
+En el registro crudo, sin regla de persistencia, un cambio es la entrada o salida de una tecnología del catálogo, o un cambio de versión mayor, entre dos meses observados consecutivos del mismo sitio. La Tabla~\ref{tab:cambios} resume el registro de 2025.
+
+\begin{table}[t]
+\centering
+\caption{Cambios de tecnología frontend en la cohorte fija de 2025 (Wappalyzer + \texttt{aurora}, sin regla de persistencia).}
+\label{tab:cambios}
+\scriptsize
+\begin{tabular}{@{}lrr@{}}
+\toprule
+\textbf{Indicador} & \textbf{Móvil} & \textbf{Escritorio} \\
+\midrule
+Sitios de la cohorte & 7.717 & 6.390 \\
+Sitios con algún cambio & 2.103 & 1.887 \\
+\quad con entrada o salida de una tecnología & 1.579 & 1.376 \\
+\quad solo con cambio de versión mayor & 524 & 511 \\
+Cambios de tecnología (eventos) & 2.784 & 2.433 \\
+Cambios solo de versión mayor (eventos) & 909 & 879 \\
+Cambios en los que sale React & 202 & 184 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Para las migraciones exigimos que el framework principal del sitio se sostenga tres meses antes y tres después. jQuery cuenta como framework principal solo si el sitio no tiene otro, y WordPress no se considera framework. Así quedan \textbf{501} migraciones sostenidas en móvil, repartidas en 55 pares de frameworks, y \textbf{420} en escritorio, en 54 pares. La Tabla~\ref{tab:migraciones} muestra los pares de mayor volumen que tocan las hipótesis, con la diferencia descriptiva de LCP (mediana del p75 de los tres meses posteriores menos la de los tres anteriores, sin grupo de control).
+
+\begin{table}[t]
+\centering
+\caption{Migraciones sostenidas de framework principal en la cohorte fija de 2025. $\Delta$LCP es la mediana del p75 posterior menos la del anterior, en ms y sin control.}
+\label{tab:migraciones}
+\scriptsize
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\textbf{Par de migración} & \textbf{Móvil} & \textbf{Escritorio} & \textbf{$\Delta$LCP móvil} & \textbf{$\Delta$LCP escritorio} \\
+\midrule
+jQuery $\to$ React          & 31 & 27 & $0$    & $+100$ \\
+React $\to$ Next.js         & 29 & 31 & $-100$ & $0$    \\
+jQuery $\to$ sin framework  & 71 & 36 & $0$    & $-100$ \\
+jQuery $\to$ Next.js        & 26 & 26 & $0$    & $+100$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+En jQuery a React, el par más cercano a H1, la mediana no muestra una mejora clara del LCP. Los volúmenes tampoco son comparables con los del chequeo de la Sección~\ref{sec:exploratorio}, que partía de todas las páginas raíz de dos meses, mientras que acá se trabaja con la cohorte fija, con persistencia de tres meses y con \texttt{aurora}.
+
+\subsection{Tecnologías asociadas a cada framework}
+
+Para ver cuánto de la diferencia de LCP que se atribuye a una tecnología viene en realidad del framework donde suele aparecer, cruzamos en diciembre de 2025 cada tecnología de Wappalyzer presente en al menos 30 sitios con el framework principal del sitio. Contamos una asociación cuando el lift es $\geq 2$ y hay al menos 15 sitios, y descartamos los pares que Wappalyzer infiere por \texttt{implies}. Quedan 313 tecnologías elegibles y 153 asociaciones en móvil (312 y 113 en escritorio).
+
+Medimos el $\Delta$LCP de cada tecnología de dos maneras, las dos sin control. El bruto resta la mediana de los sitios sin la tecnología a la de los sitios con ella en toda la cohorte. El interno hace la misma resta dentro de cada framework y promedia según los sitios que tienen la tecnología. Entre las tecnologías con $\Delta$ bruto $\geq +200$\,ms (80 en móvil y 65 en escritorio), 28 en móvil y 22 en escritorio bajan a la mitad o menos cuando se compara dentro del framework. Una parte de la diferencia bruta se debe, entonces, al framework y no a la tecnología.
+
+\subsection{Variación del LCP de punta a punta}
+
+Para comparar sitios con y sin cambio con una misma vara usamos el $\Delta$LCP de punta a punta: la mediana del p75 en los últimos meses con dato menos la de los primeros, con hasta tres meses de cada lado, sin compartir meses y con al menos dos de cada lado. Entran 2.089 sitios con cambio y 5.492 sin cambio en móvil (1.880 y 4.376 en escritorio). La Figura~\ref{fig:hist} muestra la distribución en móvil y la Tabla~\ref{tab:variacion} resume los dos dispositivos.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    ybar,
+    bar width=4.2pt,
+    width=0.92\textwidth, height=5.0cm,
+    ymin=0, ymax=44,
+    ylabel={\% del grupo},
+    ylabel style={font=\footnotesize},
+    symbolic x coords={a,b,c,d,e,f,g,h,i,j,k,l,m,n},
+    xtick=data,
+    xticklabels={{$<\!-1{,}5$},{-1{,}5},{-1{,}25},{-1},{-0{,}75},{-0{,}5},{-0{,}25},{0},{0{,}25},{0{,}5},{0{,}75},{1},{1{,}25},{$\geq 1{,}5$}},
+    x tick label style={font=\scriptsize, rotate=45, anchor=north east},
+    y tick label style={font=\scriptsize},
+    axis lines=left,
+    legend style={at={(0.5,-0.45)}, anchor=north, legend columns=2, font=\scriptsize, draw=gray!40},
+]
+\addplot[fill=itbablue, draw=none] coordinates {
+    (a,1.3) (b,1.4) (c,1.3) (d,3.6) (e,3.4) (f,12.9) (g,22.5)
+    (h,34.2) (i,8.2) (j,5.1) (k,2.2) (l,1.5) (m,0.5) (n,1.9)
+};
+\addplot[fill=itbagris, draw=none] coordinates {
+    (a,1.1) (b,0.5) (c,0.7) (d,1.9) (e,2.6) (f,12.3) (g,27.0)
+    (h,38.7) (i,7.2) (j,4.1) (k,1.1) (l,1.1) (m,0.3) (n,1.4)
+};
+\legend{Con cambio, Sin cambio}
+\end{axis}
+\end{tikzpicture}
+\caption{Distribución del $\Delta$LCP de punta a punta en la cohorte móvil de 2025, en segundos. Cada barra interior cubre $0{,}25$\,s y se rotula por su extremo inferior.}
+\label{fig:hist}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Variación de punta a punta del p75 de LCP en 2025, en segundos. La mediana es $0$\,s en todos los grupos salvo en escritorio con cambio ($-0{,}1$\,s).}
+\label{tab:variacion}
+\scriptsize
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{\textbf{Móvil}} & \multicolumn{2}{c}{\textbf{Escritorio}} \\
+\cmidrule(lr){2-3} \cmidrule(lr){4-5}
+ & \textbf{Con cambio} & \textbf{Sin cambio} & \textbf{Con cambio} & \textbf{Sin cambio} \\
+\midrule
+Sitios & 2.089 & 5.492 & 1.880 & 4.376 \\
+$\Delta < -0{,}5$\,s & 11,1\,\% & 6,9\,\% & 7,8\,\% & 5,2\,\% \\
+$-0{,}25 \leq \Delta < 0{,}25$\,s & 56,7\,\% & 65,6\,\% & 62,6\,\% & 71,0\,\% \\
+$\Delta \geq 0{,}5$\,s & 11,2\,\% & 8,0\,\% & 7,9\,\% & 6,3\,\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Los dos grupos se concentran alrededor de cero. Los sitios con cambio tienen colas algo más anchas: en móvil, el 11,1\,\% baja más de $0{,}5$\,s y el 11,2\,\% sube al menos $0{,}5$\,s, contra el 6,9\,\% y el 8,0\,\% de los sitios sin cambio. La diferencia es descriptiva y no separa el efecto del cambio de la trayectoria que el sitio habría seguido igual, que es lo que tiene que resolver el diseño de la Sección~\ref{sec:metodologia}.
+
+% ============================================================================
+% 6. AMENAZAS A LA VALIDEZ Y LIMITACIONES
+% ============================================================================
+\section{Limitaciones}
+\label{sec:amenazas}
+
+CrUX solo publica métricas de orígenes con suficiente tráfico de Chrome, así que la muestra deja afuera a los sitios de baja audiencia y los resultados valen para sitios de tráfico medio y alto.
+
+La detección de tecnología no es perfecta. Las reglas de Wappalyzer cambian con los años y un cambio detectado puede reflejar una regla nueva y no una migración real, o al revés, como pasa con \texttt{hydrateRoot} en React~18. Sumar \texttt{aurora}, pedir persistencia de tres meses y validar una muestra contra Wayback Machine reducen el problema, pero no lo eliminan. En móvil, 54 de los cambios sostenidos en los que sale React siguen sin validarse.
+
+Por último, migrar no es una decisión aleatoria. Como mostró el chequeo exploratorio (Tabla~\ref{tab:exploratorio}), los sitios que migran parten más lentos que los que no. El emparejamiento con covariables previas y la verificación de tendencias paralelas acotan ese sesgo, pero no cubren choques simultáneos a la migración que no observamos, como un rediseño completo o un cambio de hosting.
+
+% ============================================================================
+% 7. CONCLUSIONES Y TRABAJO FUTURO
+% ============================================================================
+\section{Conclusiones y trabajo futuro}
+\label{sec:conclusiones}
+
+Presentamos el diseño y los primeros resultados de un panel que cruza HTTP Archive y CrUX para estimar el efecto causal de las migraciones de tecnología frontend sobre Core Web Vitals. Con la cohorte fija de 2025 vimos tres cosas. Filtrar el rango mes a mes descarta al 74\,\% de los sitios antes de fin de año, y fijar la cohorte al inicio lo evita. Wappalyzer solo pierde frameworks modernos, así que hace falta \texttt{aurora}. Y las comparaciones descriptivas no muestran una mejora sistemática del LCP al migrar, aunque los sitios que cambian de tecnología tienen resultados más dispersos.
+
+Lo que sigue es validar a mano una muestra de migraciones contra Wayback Machine, extender el panel a la ventana estable 2023 a 2026, armar los controles emparejados, verificar las tendencias paralelas y correr los estimadores de Callaway y Sant'Anna y de Sun y Abraham, junto con los bosques causales.
+
+\begin{credits}
+\subsubsection{\ackname}
+Trabajo realizado en el marco de la Maestría en Ciencia de Datos del Instituto Tecnológico de Buenos Aires (ITBA).
+
+\subsubsection{\discintname}
+Los autores declaran no tener conflictos de intereses relevantes para el contenido de este artículo.
+\end{credits}
+
+% ---- Bibliografía (APA 7 vía biblatex) ----
+\printbibliography
+
+\end{document}
