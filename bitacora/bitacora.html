@@ -3308,7 +3308,7 @@ serieLcp("e6b-", true);
     const candidatos = hayFiltro(fSitios)
       ? panel.sitios.filter(s => matchSitios.has(s.origin))
       : panel.sitios;
-    refrescarOrigenes(candidatos);
+    refrescarOrigenes(candidatos, `${cliente}|${JSON.stringify(fSitios)}|${candidatos.length}`);
     const originSel = $("e7d-sitios-origin").value;
     const activos = originSel ? candidatos.filter(s => s.origin === originSel) : candidatos;
     const con = hayFiltro(fCmp)
@@ -3397,6 +3397,7 @@ serieLcp("e6b-", true);
     cliente = b.dataset.v;
     document.querySelectorAll("#e7d-cliente button").forEach(x => x.classList.toggle("on", x === b));
     $("e7d-sitios-origin").value = "";
+    origenesKey = "";
     refrescarTodos();
     pintar();
   }));
